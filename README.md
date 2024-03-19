@@ -1,4 +1,4 @@
-# tnt-e2e
+# tnt-web-admin-e2e
 ```
 Playwright install
 ด้วยคำสั่ง
