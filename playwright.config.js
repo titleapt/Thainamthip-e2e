@@ -22,14 +22,27 @@ module.exports = defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: [
+    ['html']
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-  use: {
-    /* Base URL to use in actions like `await page.goto('/')`. */
-    // baseURL: 'http://127.0.0.1:3000',
+  timeout: 180000,
+  expect: { timeout: 30000 },
 
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+  use: {
+    actionTimeout: 30_000,
+    navigationTimeout: 30_000,
+    testIdAttribute: "data-testid",                 // Playwright default is "data-testid"
+    headless: true,
+    viewport: { width: 768, height: 1000 },
+    baseURL: 'https://dev-mychannel.cdc.ais.th/',    // baseURL: process.env.BASE_URL,
+    trace: "on-first-retry",
+    ignoreHTTPSErrors: true,
+    video: "on",
+    screenshot: { mode: "only-on-failure", fullPage: true, omitBackground: false },
+    launchOptions: {
+      args: ['--no-sandbox', '--disable-setuid-sandbox'],
+    },
   },
 
   /* Configure projects for major browsers */

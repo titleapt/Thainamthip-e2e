@@ -1,0 +1,24 @@
+{
+    "users": {
+        "stockist-บางหลวงพานิช": {
+            "username": "stockist@aura.com",
+            "password": "Passw0rd"
+        },
+        "stockist-ร้านอนุชัยการค้า": {
+            "username": "stockist2@aura.com",
+            "password": "Passw0rd"
+        },
+        "retailer": {
+            "username": "retailer@aura.com",
+            "password": "Passw0rd"
+        },
+        "adminEBD": {
+            "username": "ebd1@aura.com",
+            "password": "P@ssw0rd"
+        },
+        "adminERD": {
+            "username": "erd1@aura.com",
+            "password": "P@ssw0rd"
+        }
+    }
+}
