@@ -23,67 +23,75 @@ module.exports = defineConfig({
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
-    ['html']
+    ['html'],
+    [
+      "allure-playwright",
+      {
+        detail: true,
+        outputFolder: "my-allure-results",
+        suiteTitle: false,
+      },
+    ],
   ],
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-  timeout: 180000,
+/* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+timeout: 180000,
   expect: { timeout: 30000 },
 
-  use: {
-    actionTimeout: 30_000,
+use: {
+  actionTimeout: 30_000,
     navigationTimeout: 30_000,
-    testIdAttribute: "data-testid",                 // Playwright default is "data-testid"
-    headless: true,
-    viewport: { width: 768, height: 1000 },
-    baseURL: 'https://dev-mychannel.cdc.ais.th/',    // baseURL: process.env.BASE_URL,
+      testIdAttribute: "data-testid",                 // Playwright default is "data-testid"
+        headless: false,
+          viewport: { width: 768, height: 1000 },
+  baseURL: 'https://dev-mychannel.cdc.ais.th/',    // baseURL: process.env.BASE_URL,
     trace: "on-first-retry",
-    ignoreHTTPSErrors: true,
-    video: "on",
-    screenshot: { mode: "only-on-failure", fullPage: true, omitBackground: false },
-    launchOptions: {
-      args: ['--no-sandbox', '--disable-setuid-sandbox'],
+      ignoreHTTPSErrors: true,
+        video: "on",
+          screenshot: { mode: "only-on-failure", fullPage: true, omitBackground: false },
+  launchOptions: {
+    args: ['--no-sandbox', '--disable-setuid-sandbox'],
+  },
+},
+
+/* Configure projects for major browsers */
+projects: [
+  {
+    name: 'chromium',
+    use: {
+      ...devices['Desktop Chrome'],
+      // viewport: { width: 768, height: 1000 },
     },
   },
+  // {
+  //   name: 'firefox',
+  //   use: { ...devices['Desktop Firefox'] },
+  // },
 
-  /* Configure projects for major browsers */
-  projects: [
-    {
-      name: 'chromium',
-      use: {
-        ...devices['Desktop Chrome'],
-        // viewport: { width: 768, height: 1000 },
-      },
-    },
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
+  // {
+  //   name: 'webkit',
+  //   use: { ...devices['Desktop Safari'] },
+  // },
 
-    // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
+  /* Test against mobile viewports. */
+  // {
+  //   name: 'Mobile Chrome',
+  //   use: { ...devices['Pixel 5'] },
+  // },
+  // {
+  //   name: 'Mobile Safari',
+  //   use: { ...devices['iPhone 12'] },
+  // },
 
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
-  ],
+  /* Test against branded browsers. */
+  // {
+  //   name: 'Microsoft Edge',
+  //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
+  // },
+  // {
+  //   name: 'Google Chrome',
+  //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+  // },
+],
 
   /* Run your local dev server before starting the tests */
   // webServer: {

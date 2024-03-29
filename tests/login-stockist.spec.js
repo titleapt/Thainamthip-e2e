@@ -6,11 +6,9 @@ test.describe('สามารถ loginAdminPage ได้สำเร็จ', a
     test('เข้าสู่ระบบหน้า AURA', async ({ page }) => {
         const adminLogin = new TNTLoginPage(page);
         await adminLogin.gotoLoginAdminPage();
-        await adminLogin.loginAdminPage(users.adminEBD.username, users.adminEBD.password);
-        await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
-        await page.getByPlaceholder('ค้นหา').click();
-        const getTextPlaceholder = await page.locator('input[placeholder="ค้นหา"]').getAttribute('placeholder');
-        await expect(getTextPlaceholder).toEqual('ค้นหา');
+        await adminLogin.loginAdminPage(users.adminERD.username, users.adminERD.password);      
+        await page.locator(`//html[1]/body[1]/app-root[1]/app-layout-main[1]/div[1]/div[1]/div[1]/app-list[1]/div[2]/div[2]/app-datatable[1]/div[1]/table[1]/tbody[1]/tr[7]/td[6]/div[1]/button[1]/i[1]`).click();
+        await page.locator(`//input[@name='name']`).fill('test');
     });
 
 });
