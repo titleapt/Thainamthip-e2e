@@ -3,3 +3,18 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+allure-results/
+allure-report/
+report.html
+report.json
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Editors
+.idea
+*.iml
+
+# OS metadata
+.DS_Store
