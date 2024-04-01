@@ -1,5 +1,4 @@
 const { defineConfig, devices } = require('@playwright/test');
-const { chromium, firefox, webkit } = require('@playwright/test');
 
 /**
  * Read environment variables from file.
@@ -25,9 +24,6 @@ module.exports = defineConfig({
     ['html']
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-  timeout: 180000,
-  expect: { timeout: 30000 },
-
   use: {
     actionTimeout: 30_000,
     navigationTimeout: 30_000,
@@ -57,15 +53,16 @@ module.exports = defineConfig({
         // viewport: { width: 768, height: 1000 },
       },
     },
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
 
-    // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
+    },
+
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+    },
 
     /* Test against mobile viewports. */
     // {
