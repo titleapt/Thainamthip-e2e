@@ -37,11 +37,13 @@ module.exports = defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'],
-      launchOptions: {
-        slowMo: 1000,
-        headless: false,
-      }, },
+      use: { 
+        ...devices['Desktop Chrome'],
+        launchOptions: {
+          slowMo: 1000,
+          headless: false,
+        },
+      },
     },
 
     // {
