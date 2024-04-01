@@ -1,6 +1,5 @@
 // @ts-check
 const { defineConfig, devices } = require('@playwright/test');
-const { chromium, firefox, webkit } = require('@playwright/test');
 
 /**
  * Read environment variables from file.
@@ -22,55 +21,33 @@ module.exports = defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [
-    ['html'],
-    [
-      "allure-playwright",
-      {
-        detail: true,
-        outputFolder: "my-allure-results",
-        suiteTitle: false,
-      },
-    ],
-  ],
+  reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-  timeout: 180000,
-  expect: { timeout: 30000 },
-
   use: {
-    actionTimeout: 30_000,
-    navigationTimeout: 30_000,
-    testIdAttribute: "data-testid",                 // Playwright default is "data-testid"
-    headless: true,
-    viewport: { width: 768, height: 1000 },
-    // baseURL: '',    // baseURL: process.env.BASE_URL,
-    trace: "on-first-retry",
-    ignoreHTTPSErrors: true,
-    video: "on",
-    screenshot: { mode: "only-on-failure", fullPage: true, omitBackground: false },
-    launchOptions: {
-      args: ['--no-sandbox', '--disable-setuid-sandbox'],
-    },
+    /* Base URL to use in actions like `await page.goto('/')`. */
+    // baseURL: 'http://127.0.0.1:3000',
+
+    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
+    trace: 'on-first-retry',
+    permissions: ['geolocation'],
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
       name: 'chromium',
-      use: {
-        ...devices['Desktop Chrome'],
-        // viewport: { width: 768, height: 1000 },
-      },
+      use: { ...devices['Desktop Chrome'] },
     },
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
 
-    // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
+    },
+
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+    },
 
     /* Test against mobile viewports. */
     // {
