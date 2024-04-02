@@ -8,11 +8,18 @@ exports.TNTLoginPage = class TNTLoginPage {
         this.fieldUsername = page.locator('id=username');
         this.fieldPassword = page.locator('id=password');
         this.buttonLogIn = page.getByRole('button', { name: 'Sign In' });
+        // this.dropLang = page.getByRole('list').getByRole('link', { name: 'ไทย' });
+        this.dropLang = page.locator('#kc-current-locale-link');
+        this.selectLang = page.getByRole('link', { name: 'English' });
     }
 
     async gotoLoginAdminPage() {
         await this.page.goto('https://tnt-admin-dev.odd.works/auth');
         await expect(this.textTitlePageName).toBeVisible();
+        // await this.dropLang.click();
+        // await this.selectLang.click();
+        
+
     }
 
     async gotoLoginRetailerPage() {

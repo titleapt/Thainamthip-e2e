@@ -33,7 +33,7 @@ module.exports = defineConfig({
     actionTimeout: 30_000,
     navigationTimeout: 30_000,
     testIdAttribute: "data-testid",                 // Playwright default is "data-testid"
-    headless: true,
+    headless: false,
     viewport: { width: 768, height: 1000 },
     baseURL: 'https://dev-mychannel.cdc.ais.th/',    // baseURL: process.env.BASE_URL,
     trace: "on-first-retry",

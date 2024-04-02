@@ -15,3 +15,5 @@ test('Generate random email addresses with @odds.team domain', async ({ page }) 
         console.log(`Generated email: ${email}`);
     }
 });
+
+
