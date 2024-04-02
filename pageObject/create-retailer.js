@@ -113,52 +113,12 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
 
         
 
-
-        // await this.sePoCodeEN.fill('74110');
-        // await this.checkAddress.check();// Adjust selector as needed
-        // await this.checkPoCode.toBeVisible();
-        // const value = await this.page.evaluate(() => {
-        //     const field = document.querySelector(this.checkPoCode); // Adjust selector as needed
-        //     return parseFloat(field.value); // Parse to float
-        // });
-
-        // expect(value).toBe('74110'); // Assert the entered number
     
 
 
 
 
 
-    //TH
-    // await this.statusBar.click;
-    // await this.statusSeTH.click();
-    // await this.shopNameTH.fill('Aurara');
-    // await this.firstNameTH.fill('anna');
-    // await this.lastNameTH.fill('macro');
-    // await this.idTaxTH.fill('1-2221-21212-22-22');
-    // await this.moblieTH.fill('09464636666')
-    // await this.moblieSecTH.fill('09464636666')
-    // await this.emailTH.fill('cakeTH@gmail.com')
-
-
-
-
-
-    // await page.getByTestId('storeTypeId').getByRole('textbox').click();
-    // await page.getByText('ร้านเบ็ดเตล็ด').click();
-    // await page.getByTestId('startHours').getByRole('combobox').click();
-    // await page.getByRole('option', { name: '01' }).click();
-    // await page.getByTestId('startMin').locator('span').first().click();
-    // await page.getByText('00').click();
-    // await page.getByTestId('endHours').getByRole('combobox').click();
-    // await page.getByText('03').click();
-    // await page.getByTestId('endMin').getByRole('combobox').click();
-    // await page.getByTestId('endMin').getByText('00').click();
-    // await page.getByText('Tue').click();
-    // await page.getByText('Wed').click();
-    // await page.getByText('Thu').click();
-    // await page.getByText('Fri').click();
-    // await page.getByText('Sat').click();
 
 
 }
