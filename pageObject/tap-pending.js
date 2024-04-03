@@ -65,36 +65,48 @@ exports.StatusPending = class StatusPending {
   }
   async editSelectFieldCustomerType() {
     await this.selectFieldCustomerType.click();
+    await page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
+    await page.getByTestId('customerTypeId').getByRole('textbox').click();
   }
   async inputFieldCustomerType() {
     await this.fieldCustomerType.click();
   }
   async editSelectFieldStoreType() {
     await this.selectFieldStoreType.click();
+    await page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
+    await page.getByTestId('storeTypeId').getByRole('textbox').click();
   }
   async inputFieldStoreType() {
     await this.fieldStoreType.click();
   }
   async editSelectFieldStarHours() {
     await this.selectFieldStarHours.click();
+    await page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
+    await page.getByTestId('startHours').getByRole('textbox').click();
   }
   async inputFieldStarHours() {
     await this.fieldStarHours.click();
   }
   async editSelectFieldStarMin() {
     await this.selectFieldStarMin.click();
+    await page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
+    await page.getByTestId('startMin').getByRole('textbox').click();
   }
   async inputFieldStarMin() {
     await this.fieldStartMin.click();
   }
   async editSelectFieldEndHours() {
     await this.selectFieldEndHours.click();
+    await page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
+    await page.getByTestId('endHours').getByRole('textbox').click();
   }
   async inputFieldEndHours() {
     await this.fieldEndHours.click();
   }
   async editSelectFieldEndMin() {
     await this.selectFieldEndMin.click();
+    await page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
+    await page.getByTestId('endMin').getByRole('textbox').click();
   }
   async inputFieldEndMin() {
     await this.fieldEndMin.click();
@@ -110,6 +122,8 @@ exports.StatusPending = class StatusPending {
   }
   async editSelectFieldSubdistrict() {
     await this.selectFieldSubdistrict.click();
+    await page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
+    await page.getByTestId('subdistrict').getByRole('textbox').click();
   }
   async inputFieldSubdistrict() {
     await this.fieldSubdistrict.click();
