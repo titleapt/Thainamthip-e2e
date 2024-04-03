@@ -7,7 +7,7 @@ exports.TNTLoginPage = class TNTLoginPage {
         this.textTitlePageName = page.getByText('Aura');
         this.fieldUsername = page.locator('id=username');
         this.fieldPassword = page.locator('id=password');
-        this.buttonLogIn = page.getByRole('button', { name: 'Sign In' });
+        this.buttonLogIn = page.getByRole('button', { name: 'เข้าสู่ระบบ' });
     }
 
     async gotoLoginAdminPage() {
