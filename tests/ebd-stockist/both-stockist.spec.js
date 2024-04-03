@@ -36,8 +36,8 @@ test.describe("ตรวจสอบการทำหน้าข้อมู�
             await page.locator(`//button[text()='ลบ']`).click();
             await expect(page).locator(`//div[@class='del']//img[1]`).not.toBeVisible();
         }
-        const filePath = '../../../data-test/image1.png';
-        await page.setInputFiles('input[type=file]', filePath);
+        const filePath = './data-test/image1.png';
+        await page.setInputFiles(`input[type=file]`, filePath);
         await page.pause();
     })
 
