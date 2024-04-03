@@ -4,8 +4,12 @@ exports.StatusPending = class StatusPending {
   constructor(page) {
     this.page = page;
     this.chooseId = page.locator(
-      "//html[1]/body[1]/app-root[1]/app-layout-main[1]/div[1]/div[1]/div[1]/app-list[1]/div[2]/div[2]/app-datatable[1]/div[1]/table[1]/tbody[1]/tr[4]/td[6]/div[1]/button[1]/i[1]"
+      "//html[1]/body[1]/app-root[1]/app-layout-main[1]/div[1]/div[1]/div[1]/app-list[1]/div[2]/div[2]/app-datatable[1]/div[1]/table[1]/tbody[1]/tr[8]/td[6]/div[1]/button[1]/i[1]"
     );
+    this.selectStatus = page.getByTestId('status').getByRole('combobox');
+    this.selectApprove = page.getByRole('option', { name: 'อนุมัติ', exact: true });
+    this.selectReject = page.getByRole('option', { name: 'ปฏิเสธ', exact: true });
+
     this.fieldStoreName = page.getByPlaceholder("กรอกชื่อร้านค้า")
     this.fieldName = page.getByTestId("firstName").getByPlaceholder("กรอกชื่อ");
     this.fieldSurname = page.getByPlaceholder("กรอกนามสกุล");
@@ -28,8 +32,8 @@ exports.StatusPending = class StatusPending {
     this.fieldEndHours = page.getByRole('option', { name: '03' })
     this.selectFieldEndMin = page.getByTestId('endMin').getByRole('combobox')
     this.fieldEndMin = page.getByRole('option', { name: '01' })
-    this.selectFieldDayOpen1 = page.getByText("อ", { exact: true })
-    this.selectFieldDayOpen2 = page.getByText("ศ", { exact: true })
+    this.selectFieldDayOpen1 = page.getByText('อ', { exact: true })
+    this.selectFieldDayOpen2 = page.getByText('ศ', { exact: true })
 
     this.fieldPostCode = page.getByTestId('postCode').getByPlaceholder('กรอกรหัสไปรษณีย์')
     this.selectFieldSubdistrict = page.getByTestId('subdistrict').getByRole('combobox')
@@ -41,6 +45,15 @@ exports.StatusPending = class StatusPending {
   }
   async chooseIds() {
     await this.chooseId.click();
+  }
+  async editSelectStatus() {
+    await this.selectStatus.click();
+  }
+  async selectStatusApprove() {
+    await this.selectApprove.click();
+  }
+  async selectStatusReject() {
+    await this.selectReject.click();
   }
   async editStoreName(storeName) {
     await this.fieldStoreName.fill(storeName);
@@ -65,48 +78,36 @@ exports.StatusPending = class StatusPending {
   }
   async editSelectFieldCustomerType() {
     await this.selectFieldCustomerType.click();
-    await page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
-    await page.getByTestId('customerTypeId').getByRole('textbox').click();
   }
   async inputFieldCustomerType() {
     await this.fieldCustomerType.click();
   }
   async editSelectFieldStoreType() {
     await this.selectFieldStoreType.click();
-    await page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
-    await page.getByTestId('storeTypeId').getByRole('textbox').click();
   }
   async inputFieldStoreType() {
     await this.fieldStoreType.click();
   }
   async editSelectFieldStarHours() {
     await this.selectFieldStarHours.click();
-    await page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
-    await page.getByTestId('startHours').getByRole('textbox').click();
   }
   async inputFieldStarHours() {
     await this.fieldStarHours.click();
   }
   async editSelectFieldStarMin() {
     await this.selectFieldStarMin.click();
-    await page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
-    await page.getByTestId('startMin').getByRole('textbox').click();
   }
   async inputFieldStarMin() {
     await this.fieldStartMin.click();
   }
   async editSelectFieldEndHours() {
     await this.selectFieldEndHours.click();
-    await page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
-    await page.getByTestId('endHours').getByRole('textbox').click();
   }
   async inputFieldEndHours() {
     await this.fieldEndHours.click();
   }
   async editSelectFieldEndMin() {
     await this.selectFieldEndMin.click();
-    await page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
-    await page.getByTestId('endMin').getByRole('textbox').click();
   }
   async inputFieldEndMin() {
     await this.fieldEndMin.click();
@@ -122,8 +123,6 @@ exports.StatusPending = class StatusPending {
   }
   async editSelectFieldSubdistrict() {
     await this.selectFieldSubdistrict.click();
-    await page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
-    await page.getByTestId('subdistrict').getByRole('textbox').click();
   }
   async inputFieldSubdistrict() {
     await this.fieldSubdistrict.click();
