@@ -45,8 +45,8 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
         this.startM = page.getByTestId('startMin').getByRole('combobox');
         this.startMin = page.getByRole('option', { name: '05' });
 
-        this.day1 = page.getByText('Tue');
-        this.day2 = page.getByText('Wed');
+        this.day1 = page.getByText('พ');
+        this.day2 = page.getByText('พฤ');
 
         this.dropPoCodeEN = page.getByTestId('postCode').getByPlaceholder('Enter post code');
         this.sePoCodeEN = page.locator('//*[@id="postCode"]');
@@ -92,13 +92,13 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
         await this.page.getByRole('option', { name: 'ร้านเบ็ดเตล็ด' }).click();
 
 
-        // await this.startH.click();
-        // await this.startHour.click();
-        // await this.startM.click();
-        // await this.startMin.click();
+        await this.startH.click();
+        await this.startHour.click();
+        await this.startM.click();
+        await this.startMin.click();
 
-        // await this.day1.click();
-        // await this.day2.click();
+        await this.day1.click();
+        await this.day2.click();
 
         // await this.dropPoCodeEN.click();
         await this.page.getByTestId('postCode').getByPlaceholder('กรอกรหัสไปรษณีย์').click();
@@ -110,7 +110,7 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
         await this.page.getByRole('option', { name: 'ตลาดกระทุ่มแบน' }).click();
         await this.page.getByTestId('address').getByPlaceholder('กรอกที่อยู่').fill('34/2');
         await this.page.getByTestId('isUseAddress').check();
-
+        await this.page.getByTestId('submit').click();
         
 
     
