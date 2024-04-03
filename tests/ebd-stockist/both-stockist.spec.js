@@ -6,9 +6,8 @@ test.describe("ตรวจสอบการทำหน้าข้อมู�
   test.beforeEach("ไปหน้าแก้ไขข้อมูลร้านค้าด้วยไอคอนดินสอแก้ไข",async ({ page }) => {
       const adminLogin = new TNTLoginPage(page);
       await adminLogin.gotoLoginAdminPage();
-      await page.locator("#kc-current-locale-link").hover();
-      await page.selectText("#kc-current-locale-link", "ไทย");
-      // await page.getByRole("link", { name: "ไทย" }).click();
+      await page.locator("#kc-current-locale-link").click();
+      await page.getByRole("link", { name: "ไทย" }).click();
       await adminLogin.loginAdminPage(
         users.adminEBD.username,
         users.adminEBD.password
@@ -35,7 +34,6 @@ test.describe("ตรวจสอบการทำหน้าข้อมู�
   test("แก้ไข Logo ของร้านค้า", async ({ page }) => {  
     const hasDeleteButton = await page.locator(`//div[@class='del']//img[1]`).count();
         await page.waitForTimeout(500);
-
         if (hasDeleteButton > 0) {
             await page.locator(`//div[@class='del']//img[1]`).click();
             await page.locator(`//button[text()='ลบ']`).click();
@@ -43,6 +41,12 @@ test.describe("ตรวจสอบการทำหน้าข้อมู�
             const filePath = '../../../data-test/image1.png';
             await page.setInputFiles('input[type=file]', filePath);
         }
+    })
+
+    test("เลือกธนาคาร", async ({ page }) => {
+        await page.getByTitle('Clear all').first().click();
+        await page.locator('.ng-arrow-wrapper').first().click();
+        await page.getByRole('option', { name: 'ธนาคารทหารไทยธนชาต'}).click();
     })
 
 
