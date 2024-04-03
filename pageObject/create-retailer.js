@@ -98,7 +98,10 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
         await this.startMin.click();
 
         // await this.day1.click();
-        await this.day2.click();
+        // await this.day2.click();
+        await this.page.getByText('พ', { exact: true }).click();
+        await this.page.getByText('พฤ').click();
+        await this.page.getByText('ศ', { exact: true }).click();
 
         // await this.dropPoCodeEN.click();
         await this.page.getByTestId('postCode').getByPlaceholder('กรอกรหัสไปรษณีย์').click();
