@@ -33,30 +33,48 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
         this.moblieSecEN = page.getByPlaceholder('Enter second mobile phone no.');
         this.emailEN = page.getByPlaceholder('Enter email');
 
-        this.dropShop = page.getByTestId('customerTypeId').getByRole('combobox');
-        this.shopSelect = page.getByRole('option', { name: 'TT-DS', exact: true });
-        this.dorpType = page.getByTestId('storeTypeId').getByRole('combobox');
- 
-        this.typeSelect = page.getByRole('option', { name: 'ร้านเบ็ดเตล็ด' });
+        this.dropCus = page.getByTestId('customerTypeId').getByRole('combobox');
+        this.CusSelect = page.getByRole('option', { name: 'TT-DS', exact: true });
+
+        this.dorpStore = page.getByTestId('storeTypeId').getByRole('combobox');
+        this.storeSelect = page.getByRole('option', { name: 'ร้านเบ็ดเตล็ด' });
+
+        // this.typeSelect = page.getByRole('option', { name: 'ร้านเบ็ดเตล็ด' });
         // this.typeSelect = page.locator(`//*[@id="ab1bd42f8aff-0"]`);
 
         this.startH = page.getByTestId('startHours').getByRole('combobox');
-        this.startHour = page.getByText('05');
+        this.selectH = page.getByRole('option', { name: '02' });
         this.startM = page.getByTestId('startMin').getByRole('combobox');
-        this.startMin = page.getByRole('option', { name: '05' });
+        this.selectM = page.getByRole('option', { name: '04' });
 
-        this.day1 = page.getByText('พ');
-        this.day2 = page.getByText('พฤ');
+        this.tueDay = page.getByText('พ', { exact: true });
+        this.thurDay = page.getByText('พฤ', { exact: true })
+        this.firDay = page.getByText('ศ', { exact: true })
 
-        this.dropPoCodeEN = page.getByTestId('postCode').getByPlaceholder('Enter post code');
-        this.sePoCodeEN = page.locator('//*[@id="postCode"]');
+
+        this.poCode1 = page.locator('//*[@id="postCode"]');
+        this.subDistrict = page.getByTestId('subdistrict').getByRole('combobox');
+        this.selectDistrict = page.getByRole('option', { name: 'ตลาดกระทุ่มแบน' });
 
         this.checkAddress = page.getByTestId('isUseAddress');
         //*[@id="billingPostCode"]
         this.checkPoCode = page.locator('//*[@id="billingPostCode"]');
+        this.address1 = page.locator('//*[@id="address"]');
+        //*[@id="address"]
 
-        // this.checkA = page.getByTestId('billingSubdistrict').getByRole('textbox');
+        this.checkAddress = page.getByTestId('isUseAddress');
 
+        //ที่อยู่จัดส่ง
+        this.pocode2 = page.locator('//*[@id="billingPostCode"]');
+        this.subDistrictBill = page.getByTestId('billingSubdistrict').getByRole('combobox');
+        this.selectDistrictBill = page.getByRole('option', { name: 'คลองมะเดื่อ' });
+        this.billAddress = page.locator('//*[@id="billingAddress"]');
+
+
+
+        this.subMit = page.locator('//*[@id="retailerName"]'); //*[@id="retailerName"]/div[2]/a[2]
+        
+        
 
 
     }
@@ -65,65 +83,71 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
         // await this.addReTH.click();
         await this.addReTH.click();
 
-
-
-        // await this.AA.click();
     }
 
 
-    async fillAllStatus() {
+    async selectStatus() {
 
         await this.statusBar.click();
         await this.statusSeTH.click();
-        await this.shopNameTH.fill('Aurara');
-        await this.firstNameTH.fill('anna');
-        await this.lastNameTH.fill('macro');
+ 
+    }
+    async fillRetailerInfo(shopname,firsname,lastname) {
+        await this.shopNameTH.fill(shopname);
+        await this.firstNameTH.fill(firsname);
+        await this.lastNameTH.fill(lastname);
         await this.idTaxTH.fill('1-2221-21212-22-22');
-        await this.moblieTH.fill('0898989892');
+        await this.moblieTH.fill('0969594944');
         await this.moblieSecTH.fill('0898989898');
         await this.emailTH.fill('test1@gmail.com');
-        //ประเภทลูกค้า
-        await this.dropShop.click( { timeout: 30000 });
-        await this.shopSelect.click();
-        //Dropdown ประเภทร้านค้า
-        await this.page.getByTestId('storeTypeId').getByRole('combobox').click();
-        await this.page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
-        await this.page.getByTestId('storeTypeId').getByRole('textbox').click();
-        await this.page.getByRole('option', { name: 'ร้านเบ็ดเตล็ด' }).click();
+    }
+    async fillStoreInfo() {
+          //ประเภทลูกค้า
+          await this.dropCus.click();
+          await this.CusSelect.click();
+          //Dropdown ประเภทร้านค้า
+          await this.dorpStore.click();
+          await this.page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
+          await this.dorpStore.click();
+          await this.storeSelect.click();
+          //time
+          await this.startH.click();
+          await this.selectH.click();
+          await this.startM.click();
+          await this.selectM.click();
+  
+  
+          await this.tueDay.click();
+          await this.thurDay.click();
+          await this.firDay.click();
+    }
+    async fillAddress1Info() {
+        await this.poCode1.fill('74110');
+        await this.poCode1.press('Enter');
+        await this.subDistrict.click();
 
-
-        await this.startH.click();
-        await this.startHour.click();
-        await this.startM.click();
-        await this.startMin.click();
-
-        // await this.day1.click();
-        // await this.day2.click();
-        await this.page.getByText('พ', { exact: true }).click();
-        await this.page.getByText('พฤ').click();
-        await this.page.getByText('ศ', { exact: true }).click();
-
-        // await this.dropPoCodeEN.click();
-        await this.page.getByTestId('postCode').getByPlaceholder('กรอกรหัสไปรษณีย์').click();
-        await this.page.getByTestId('postCode').getByPlaceholder('กรอกรหัสไปรษณีย์').fill('74110');
-        await this.page.getByTestId('postCode').getByPlaceholder('กรอกรหัสไปรษณีย์').press('Enter');
-        await this.page.getByTestId('subdistrict').getByRole('combobox').click();
-        await this.page.getByText('ที่อยู่สำหรับออกเอกสารทางการเงิน').click();
-        await this.page.getByTestId('subdistrict').getByRole('combobox').click();
-        await this.page.getByRole('option', { name: 'ตลาดกระทุ่มแบน' }).click();
-        await this.page.getByTestId('address').getByPlaceholder('กรอกที่อยู่').fill('34/2');
-        await this.page.getByTestId('isUseAddress').check();
-        await this.page.getByTestId('submit').click();
-        
-
+        await this.page.getByText('ที่อยู่สำหรับการจัดส่ง').click();
+        await this.subDistrict.click();
+        await this.selectDistrict.click();
+        await this.address1.fill('39/5 หมู่ 3');
     
+    }
+    async chooseSameAd() {
+        await this.checkAddress.check();
+    }
 
-
-
-
-
-
-
-}
+    async fillAddressBill() {
+        await this.pocode2.fill('74110');
+        await this.subDistrictBill.click();
+        await this.page.getByText('ที่อยู่สำหรับออกเอกสารทางการเงิน').click();
+        await this.subDistrictBill.click();
+        await this.selectDistrictBill.click();
+        await this.billAddress.fill('39/5 หมู่ 3');
+           
+    }
+    async subMitNew() {
+        await this.subMit
+           
+    }
 }
 
