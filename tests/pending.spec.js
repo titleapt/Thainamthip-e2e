@@ -19,7 +19,7 @@ const testData = {
 
 test.describe("Role ERD ต้องการแก้ไขข้อมูลแท็ปรอดำเนินการ", async () => {
 
-  test("ต้องการแก้ไขข้อมูลแท็ปรอดำเนินการ", async ({ page }) => {
+  test("ต้องการแก้ไขข้อมูลแท็ปรอดำเนินการ โดยไม่เปลี่ยนสถานะ", async ({ page }) => {
     const erdLogin = new LoginPage(page);
     const editPending = new StatusPending(page);
 
