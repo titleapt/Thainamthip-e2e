@@ -97,7 +97,7 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
         await this.startM.click();
         await this.startMin.click();
 
-        await this.day1.click();
+        // await this.day1.click();
         await this.day2.click();
 
         // await this.dropPoCodeEN.click();
