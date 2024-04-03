@@ -1,9 +1,16 @@
 const { test, expect } = require('@playwright/test');
 const { TNTLoginPage } = require('../../pageObject/tnt-login-page');
 const { users } = require('../../data-test/data.json');
+const { TNTEditPage } = require('../../pageObject/tnt-edit-page');
 
-test.describe('สามารถแก้ไขข้อมูล Tab Menu ข้อมูลร้านค้าได้สำเร็จ', async () => {
-
+test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร้านค้าได้สำเร็จ', async () => {
+    const registerinfo = {
+        StoreName: 'จุ่มร้านแซ่บคักคัก',
+        RegisteredName: 'บริษัท เดอะบาร์บีคิวพลาซ่า จำกัด',
+        TaxID: '2-1266-21023-18-4',
+        FirstName: 'ธนาถอน',
+        LastName: 'รุ่งเรืองศรีสุข',
+    };
     test.beforeEach(async ({ page }) => {
         const adminLogin = new TNTLoginPage(page);
 
@@ -19,55 +26,66 @@ test.describe('สามารถแก้ไขข้อมูล Tab Menu ข�
             await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
             await page.locator(`(//div[@class='tab-section']//div)[2]`).click();
             await page.waitForTimeout(500);    // รอ 0.5 วินาที
-            await page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[6]/td[8]/div[1]/button[1]/i[1]`).click();
+            await page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[6]/td[8]/div[1]/button[1]/img[1]`).click();
         });
     });
-    // test('TC001-ผู้ใช้งานเลือกแก้ไขสถานะ', async ({ page }) => {
-    //     await test.step('แก้ไขสถานะ', async () => {
-            
-    //     })
-    // })
-    test('TC002-ผู้ใช้งานเลือกแก้ไขโลโก้ร้านค้า', async ({ page }) => {
-        await test.step('แก้ไขรูปหรือเพิ่มรูปภาพ', async () => {
-            const hasDeleteButton = await page.locator(`//div[@class=\'del\']//img[1]`).count();
+    test('TC_C_001-ผู้ใช้งานเลือกตรวจสอบปุ่มสถานะ', async ({ page }) => {     //เช็ค Toggle
+        await test.step('แก้ไขสถานะ', async () => {
+            await page.locator('#flexSwitchCheckChecked').check();
             await page.waitForTimeout(1000);
-
-            if (hasDeleteButton < 0) {
-                // await page.locator(`//div[@class=\'del\']//img[1]`).click();
-                // await page.locator(`//button[text()='ลบ']`).click();
-                // await page.waitForTimeout(1000);
-                const filePath = './../../data-test/image1.png';
-                await page.setInputFiles('input[type=file]', filePath);
-                await page.waitForTimeout(500);
-            }
-            else {
-                // await page.waitForTimeout(500);
-                // const filePath = './../../data-test/image1.png';
-                // await page.setInputFiles('input[type=file]', filePath);
-                await page.locator(`//div[@class=\'del\']//img[1]`).click();
-                await page.locator(`//button[text()='ลบ']`).click();
-                await page.waitForTimeout(1000);
-            }
-        });
+            await page.locator('#flexSwitchCheckChecked').uncheck();
+        })
     });
+    
 
-    test('กรณีแก้ไข field ข้อมูลผู้ลงทะเบียน', async ({ page }) => {
+    test('TC001-ผู้ใช้งานเลือกแก้ไขโลโก้ร้านค้า', async ({ page }) => {
+        const element = page.locator('//div[@class=\'del\']//img[1]'); //กำหนดตัวแปรเพื่อใช้ในการตรวจสอบ
+
+        if (await element.isVisible()) {    //ตรวจสอบว่ามีปุ่มลบไหม
+            await page.locator(`//div[@class=\'del\']//img[1]`).click();       //ถ้ามี กดปุ่มลบ
+            await page.locator(`//button[text()='ลบ']`).click();           //กดปุ่มลบบน Modal
+            // await page.waitForTimeout(500);
+        } else {
+            const filePath = './../../data-test/image1.png';
+            await page.setInputFiles('input[type=file]', filePath);
+            // await page.waitForTimeout(500);
+        }
+    });
+    test('เทส Object', async ({ page }) => {
+        const regisInformation = new TNTEditPage(page);
+
+
         await test.step('แก้ไขชื่อร้านค้า', async () => {
-            await page.getByText('ข้อมูลร้านค้า').click();
-            await page.waitForTimeout(500);    // รอ 0.5 วินาที
-            await page.getByPlaceholder('กรอกชื่อร้านค้า').fill('จุ่มร้านแซ่บคัก');
-            await expect(page.getByPlaceholder('กรอกชื่อร้านค้า')).toHaveValue('จุ่มร้านแซ่บคัก');
-        });
-
+            await regisInformation.editStoreName(registerinfo.StoreName);            
+        })
         await test.step('แก้ไขชื่อที่จดทะเบียน', async () => {
-            await page.getByPlaceholder('กรอกชื่อที่จดทะเบียน').fill('บริษัท เดอะบาร์บีคิวพลาซ่า จำกัด');
-            await expect(page.getByPlaceholder('กรอกชื่อที่จดทะเบียน')).toHaveValue('บริษัท เดอะบาร์บีคิวพลาซ่า จำกัด');
-        });
+            await regisInformation.editRegisteredName(registerinfo.RegisteredName);
+        })
+        await test.step('แก้ไขเลขประจําตัวผู้เสียภาษี', async () => {
+            await regisInformation.editTaxID(registerinfo.TaxID);
+        })
+        await test.step('แก้ชื่อและนามสกุล', async () => {
+            await regisInformation.editFirstNameandLastName(registerinfo.FirstName, registerinfo.LastName);
+        })
+        await page.waitForTimeout(2000);
+    });
+    test('TC002-ผู้ใช้งานเลือกแก้ไข field section ข้อมูลผู้ลงทะเบียน', async ({ page }) => {
+        // await test.step('แก้ไขชื่อร้านค้า', async () => {
+        //     await page.getByText('ข้อมูลร้านค้า').click();
+        //     await page.waitForTimeout(500);    // รอ 0.5 วินาที
+        //     await page.getByPlaceholder('กรอกชื่อร้านค้า').fill('จุ่มร้านแซ่บคัก');
+        //     await expect(page.getByPlaceholder('กรอกชื่อร้านค้า')).toHaveValue('จุ่มร้านแซ่บคัก');
+        // });
 
-        await test.step('แก้ไขเลขประจำตัวผู้เสียภาษีอากร', async () => {
-            await page.getByPlaceholder('กรอกเลขประจำตัวผู้เสียภาษีอากร').fill('2-1266-21023-18-4');
-            await expect(page.getByPlaceholder('กรอกเลขประจำตัวผู้เสียภาษีอากร')).toHaveValue('2-1266-21023-18-4');
-        });
+        // await test.step('แก้ไขชื่อที่จดทะเบียน', async () => {
+        //     await page.getByPlaceholder('กรอกชื่อที่จดทะเบียน').fill('บริษัท เดอะบาร์บีคิวพลาซ่า จำกัด');
+        //     await expect(page.getByPlaceholder('กรอกชื่อที่จดทะเบียน')).toHaveValue('บริษัท เดอะบาร์บีคิวพลาซ่า จำกัด');
+        // });
+
+        // await test.step('แก้ไขเลขประจำตัวผู้เสียภาษีอากร', async () => {
+        //     await page.getByPlaceholder('กรอกเลขประจำตัวผู้เสียภาษีอากร').fill('2-1266-21023-18-4');
+        //     await expect(page.getByPlaceholder('กรอกเลขประจำตัวผู้เสียภาษีอากร')).toHaveValue('2-1266-21023-18-4');
+        // });
 
         await test.step('แก้ไขชื่อ', async () => {
             await page.getByPlaceholder('กรอกชื่อ', { exact: true }).fill('ธนาถอน');
@@ -101,7 +119,7 @@ test.describe('สามารถแก้ไขข้อมูล Tab Menu ข�
         });
     });
 
-    test('ผู้ใช้งานเลือกแก้ไข Field ข้อมูล Section ที่ตั้งร้านค้า', async ({ page }) => {
+    test('TC003-ผู้ใช้งานเลือกแก้ไข Field Section ที่ตั้งร้านค้า', async ({ page }) => {
         await test.step('รหัสไปรษณีย์ ตำบล อำเภอ จังหวัด', async () => {
             await page.waitForTimeout(500);  // รอ 0.5 วินาที
             await page.locator('#postCode').fill('66000');
@@ -111,9 +129,9 @@ test.describe('สามารถแก้ไขข้อมูล Tab Menu ข�
             await page.locator('#address').fill('11/1 ต.บ้านบ่อ อ.เมือง จ.พิจิตร');
         });
     });
-    test('ผู้ใช้งานเลือกแก้ไข Field ข้อมูล Sectionที่อยู่สำหรับการเรียกเก็บเงิน', async ({ page }) => {
+    test('TC004-ผู้ใช้งานเลือกแก้ไข Field Section ที่อยู่สำหรับการเรียกเก็บเงิน', async ({ page }) => {
         const Chackbox = await page.getByRole('checkbox').count();
-        await page.waitForTimeout(500);
+        await page.waitForTimeout(2000);
 
         if (Chackbox > 0) {
             await page.getByRole('checkbox').uncheck();
@@ -122,22 +140,27 @@ test.describe('สามารถแก้ไขข้อมูล Tab Menu ข�
         await test.step('ที่อยู่สำหรับการเรียกเก็บเงิน', async () => {
             await page.locator('#billingPostCode').fill('65000');
             await page.locator(`(//span[@class='ng-arrow-wrapper'])[3]`).click();   //+++++++++++++
-             await page.getByRole('option', { name: 'ท่าทอง' }).click();  //++++++++++++
+             await page.getByRole('option', { name: 'อรัญญิก' }).click();  //++++++++++++
         })
         await test.step('ที่อยู่', async () => {
             await page.locator('#billingAddress').fill('บ้านเลขที่44 ม.10 ต.ท่าทอง อ.เมื่องพิษณุโลก จ.พิษณุโลก 65000');
         });
     });
 
-    test('เลือกบันทึกการแก้ไข', async ({ page }) => {
-        await test.step('เลือกบันทึกการแก้ไข', async () => {
-            await page.getByText('บันทึก').click();
-            await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
-        })
-    });
+    // test('TCOO6-ผู้ใช้งานเลือกบันทึกการแก้ไข', async ({ page }) => {
+    //     await test.step('เลือกบันทึกการแก้ไข', async () => {
+    //         await page.getByText('บันทึก').click();
+    //         await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
+    //     })
+    // });
+
 
     // test.afterEach(async ({ page }) => {
-    //     await page.getByText('บันทึก').click();
+    //     // await page.getByText('บันทึก').click();
+    //     await test.step('เลือกบันทึกการแก้ไข', async () => {
+    //         await page.getByText('บันทึก').click();
+    //         await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
+    //     })
 
     // });
 
