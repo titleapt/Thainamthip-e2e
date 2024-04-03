@@ -4,10 +4,10 @@ exports.StatusPending = class StatusPending {
   constructor(page) {
     this.page = page;
     this.chooseId = page.locator(
-      "//html[1]/body[1]/app-root[1]/app-layout-main[1]/div[1]/div[1]/div[1]/app-list[1]/div[2]/div[2]/app-datatable[1]/div[1]/table[1]/tbody[1]/tr[8]/td[6]/div[1]/button[1]/i[1]"
+      "//html[1]/body[1]/app-root[1]/app-layout-main[1]/div[1]/div[1]/div[1]/app-list[1]/div[2]/div[2]/app-datatable[1]/div[1]/table[1]/tbody[1]/tr[1]/td[6]/div[1]/button[1]/i[1]"
     );
     this.selectStatus = page.getByTestId('status').getByRole('combobox');
-    this.selectApprove = page.getByRole('option', { name: 'อนุมัติ', exact: true });
+    this.selectApprove = page.getByRole('option', { name: 'อนุมัติ' });
     this.selectReject = page.getByRole('option', { name: 'ปฏิเสธ', exact: true });
 
     this.fieldStoreName = page.getByPlaceholder("กรอกชื่อร้านค้า")
@@ -46,14 +46,15 @@ exports.StatusPending = class StatusPending {
   async chooseIds() {
     await this.chooseId.click();
   }
-  async editSelectStatus() {
-    await this.selectStatus.click();
-  }
   async selectStatusApprove() {
-    await this.selectApprove.click();
+    await expect(this.page.getByTestId('status').getByRole('combobox')).toBeVisible();
+    await this.page.getByTestId('status').getByRole('combobox').click();
+    await this.page.getByRole('option', { name: 'อนุมัติ' }).click();
   }
   async selectStatusReject() {
-    await this.selectReject.click();
+    await expect(this.page.getByTestId('status').getByRole('combobox')).toBeVisible();
+    await this.page.getByTestId('status').getByRole('combobox').click();
+    await this.page.getByRole('option', { name: 'ปฏิเสธ' }).click();
   }
   async editStoreName(storeName) {
     await this.fieldStoreName.fill(storeName);
@@ -135,5 +136,20 @@ exports.StatusPending = class StatusPending {
   }
   async clickButton() {
     await this.buttonSubmit.click();
+  }
+
+  async popupReject() {
+    await expect(this.page.getByTestId('rejectCategory').getByRole('combobox')).toBeVisible();
+    await this.page.getByTestId('rejectCategory').getByRole('combobox').click();
+    await this.page.getByRole('option', { name: 'ประสิทธิภาพ' }).click();
+    await this.page.getByTestId('subRejectCategory').getByRole('combobox').click();
+    await this.page.getByRole('option', { name: 'เสร็จสิ้นการสั่งซื้อที่ยังไม่ได้ส่ง' }).click();
+    await this.page.getByTestId('Rejected').click();
+  }
+
+  async buttonLogout(){
+    await this.page.locator('app-nav-bar i').nth(2).click();
+    await this.page.getByText('ออกจากระบบ').click();
+    await this.page.getByRole('button', { name: 'ตกลง' }).click();
   }
 };

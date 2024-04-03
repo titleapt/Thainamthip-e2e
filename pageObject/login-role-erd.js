@@ -4,6 +4,8 @@ exports.LoginPage = class LoginPage {
             this.fieldUsername = page.locator('#username');
             this.fieldPassword = page.locator('#password');
             this.buttonLogIn =  page.getByRole('button', { name: 'เข้าสู่ระบบ' });
+            this.selectLanguage = page.locator("#kc-current-locale-link")
+            this.selectTH = page.getByRole("link", { name: "ไทย" })
         }
     
         async gotoLoginPage() {
@@ -15,4 +17,9 @@ exports.LoginPage = class LoginPage {
             await this.fieldPassword.fill(password);
             await this.buttonLogIn.click();
         }
+
+        async selectLanguageTH() {
+            await this.selectLanguage.click();
+            await this.selectTH.click();
+          }
     }

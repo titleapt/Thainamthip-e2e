@@ -1,4 +1,4 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect, beforeEach, afterEach } = require("@playwright/test");
 const { LoginPage } = require("../pageObject/login-role-erd");
 const { users } = require("../data-test/data.json");
 const { StatusPending } = require("../pageObject/tap-pending");
@@ -18,17 +18,26 @@ const testData = {
 };
 
 test.describe("Role ERD ต้องการแก้ไขข้อมูลแท็ปรอดำเนินการ", async () => {
-
-  test("ต้องการแก้ไขข้อมูลแท็ปรอดำเนินการ โดยไม่เปลี่ยนสถานะ", async ({ page }) => {
+  beforeEach(async ({ page }) => {
     const erdLogin = new LoginPage(page);
+    await erdLogin.gotoLoginPage();
+    await erdLogin.selectLanguageTH();
+    await erdLogin.loginRoleERD(
+      users.adminERD.username,
+      users.adminERD.password
+    );
+  });
+
+  afterEach(async ({ page }) => {
+    const editPending = new StatusPending(page);
+    await editPending.buttonLogout();
+  });
+
+  test("กรณีแก้ไขข้อมูลแท็ปรอดำเนินการ โดยไม่เปลี่ยนสถานะ", async ({
+    page,
+  }) => {
     const editPending = new StatusPending(page);
 
-    await test.step("ล็อกอินเข้าสู่ระบบ role ERD", async () => {
-      await erdLogin.gotoLoginPage();
-      await page.locator("#kc-current-locale-link").click();
-      await page.getByRole("link", { name: "ไทย" }).click();
-      await erdLogin.loginRoleERD(users.adminERD.username, users.adminERD.password);
-    });
     await test.step("แก้ไขข้อมูลแท็ปรอดำเนินการ หัวข้อข้อมูลผู้ลงทะเบียน", async () => {
       await editPending.chooseIds();
       await editPending.editStoreName(testData.storeName);
@@ -53,7 +62,7 @@ test.describe("Role ERD ต้องการแก้ไขข้อมูล�
       await editPending.editSelectFieldEndMin();
       await editPending.inputFieldEndMin();
       await editPending.editSelectFieldDayOpen1();
-      await editPending.editSelectFieldDayOpen2();  
+      await editPending.editSelectFieldDayOpen2();
     });
     await test.step("แก้ไขข้อมูลแท็ปรอดำเนินการ หัวข้อที่อยู่สำหรับการจัดส่ง", async () => {
       await editPending.editFieldPostCode(testData.postCode);
@@ -64,22 +73,29 @@ test.describe("Role ERD ต้องการแก้ไขข้อมูล�
       await editPending.clickButton();
     });
   });
-  test("ต้องการแก้ไขข้อมูลแท็ปรอดำเนินการ โดยเปลี่ยนสถานะเป็นอนุมัติ", async ({ page }) => {
-    const erdLogin = new LoginPage(page);
+
+  test("กรณีแก้ไขข้อมูลแท็ปรอดำเนินการ โดยเปลี่ยนสถานะเป็นอนุมัติ", async ({
+    page,
+  }) => {
     const editPending = new StatusPending(page);
 
-    await test.step("ล็อกอินเข้าสู่ระบบ role ERD", async () => {
-      await erdLogin.gotoLoginPage();
-      await page.locator("#kc-current-locale-link").click();
-      await page.getByRole("link", { name: "ไทย" }).click();
-      await erdLogin.loginRoleERD(users.adminERD.username, users.adminERD.password);
-    });
     await test.step("แก้ไขข้อมูลแท็ปรอดำเนินการ หัวข้อสถานะ", async () => {
       await editPending.chooseIds();
-      await editPending.editSelectStatus();
-      await editPending.selectApprove();
+      await editPending.selectStatusApprove();
+      await editPending.clickButton();
     });
-    await test.step("แก้ไขข้อมูลแท็ปรอดำเนินการ หัวข้อข้อมูลผู้ลงทะเบียน", async () => {
+  });
+
+  test("กรณีแก้ไขข้อมูลแท็ปรอดำเนินการ โดยเปลี่ยนสถานะเป็นอนุมัติ และกรอกข้อมูลไม่ครบ", async ({
+    page,
+  }) => {
+    const editPending = new StatusPending(page);
+
+    await test.step("เลือกสถานะเป็น อนุมัติ", async () => {
+      await editPending.chooseIds();
+      await editPending.selectStatusApprove();
+    });
+    await test.step("แก้ไขข้อมูลแท็ปรอดำเนินการ เฉพาะหัวข้อข้อมูลผู้ลงทะเบียน", async () => {
       await editPending.editStoreName(testData.storeName);
       await editPending.editName(testData.name);
       await editPending.editSurname(testData.surname);
@@ -87,29 +103,24 @@ test.describe("Role ERD ต้องการแก้ไขข้อมูล�
       await editPending.editMobileNo(testData.mobileNo);
       await editPending.editSecondMobile(testData.secondMobile);
       await editPending.editMail(testData.email);
+      await editPending.clickButton();
+      await expect(
+        page.locator(
+          "//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div[3]/div[2]/div[1]/div[1]/app-select/div/div"
+        )
+      ).toHaveText("กรุณากรอกข้อมูล");
     });
-    await test.step("แก้ไขข้อมูลแท็ปรอดำเนินการ หัวข้อข้อมูลร้านค้า", async () => {
-      await editPending.editSelectFieldCustomerType();
-      await editPending.inputFieldCustomerType();
-      await editPending.editSelectFieldStoreType();
-      await editPending.inputFieldStoreType();
-      await editPending.editSelectFieldStarHours();
-      await editPending.inputFieldStarHours();
-      await editPending.editSelectFieldStarMin();
-      await editPending.inputFieldStarMin();
-      await editPending.editSelectFieldEndHours();
-      await editPending.inputFieldEndHours();
-      await editPending.editSelectFieldEndMin();
-      await editPending.inputFieldEndMin();
-      await editPending.editSelectFieldDayOpen1();
-      await editPending.editSelectFieldDayOpen2();  
-    });
-    await test.step("แก้ไขข้อมูลแท็ปรอดำเนินการ หัวข้อที่อยู่สำหรับการจัดส่ง", async () => {
-      await editPending.editFieldPostCode(testData.postCode);
-      await editPending.editSelectFieldSubdistrict();
-      await editPending.inputFieldSubdistrict();
-      await editPending.editFieldAddress(testData.address);
-      await editPending.editCheckBlockAddress();
+  });
+
+  test("กรณีแก้ไขข้อมูลแท็ปรอดำเนินการ โดยเปลี่ยนสถานะเป็นปฏิเสธ", async ({
+    page,
+  }) => {
+    const editPending = new StatusPending(page);
+
+    await test.step("เลือกสถานะเป็น ปฏิเสธ", async () => {
+      await editPending.chooseIds();
+      await editPending.selectStatusReject();
+      await editPending.popupReject();
       await editPending.clickButton();
     });
   });
