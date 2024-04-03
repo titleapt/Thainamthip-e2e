@@ -14,11 +14,7 @@ test.describe("ตรวจสอบการทำหน้าข้อมู�
       );
       await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
       await page.getByText("ทั้งหมด").click();
-      await page
-        .locator(
-          `//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[1]/td[8]/div[1]/button[1]/i[1]`
-        )
-        .click();
+      await page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[1]/td[8]/div[1]/button[1]/i[1]`).click();
       await page.locator(`//button[text()='ข้อมูลร้านค้า']`).click();
     }
   );
@@ -32,15 +28,17 @@ test.describe("ตรวจสอบการทำหน้าข้อมู�
   });
 
   test("แก้ไข Logo ของร้านค้า", async ({ page }) => {  
-    const hasDeleteButton = await page.locator(`//div[@class='del']//img[1]`).count();
-        await page.waitForTimeout(500);
-        if (hasDeleteButton > 0) {
+    test.slow(100000);
+    const hasDeleteButton = await page.locator(`//div[@class='del']//img[1]`).isVisible();
+        await page.waitForTimeout(1000);
+        if (hasDeleteButton) {
             await page.locator(`//div[@class='del']//img[1]`).click();
             await page.locator(`//button[text()='ลบ']`).click();
-        }else{
-            const filePath = '../../../data-test/image1.png';
-            await page.setInputFiles('input[type=file]', filePath);
+            await expect(page).locator(`//div[@class='del']//img[1]`).not.toBeVisible();
         }
+        const filePath = '../../../data-test/image1.png';
+        await page.setInputFiles('input[type=file]', filePath);
+        await page.pause();
     })
 
     test("เลือกธนาคาร", async ({ page }) => {
