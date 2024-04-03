@@ -36,4 +36,5 @@ test.describe('สร้างข้อมูลร้านค้า ได้�
         await page.waitForTimeout(2000)
         await page.getByRole('checkbox').check();
     });
+    
 });
