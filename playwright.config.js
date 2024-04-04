@@ -1,4 +1,3 @@
-// @ts-check
 const { defineConfig, devices } = require('@playwright/test');
 const { chromium, firefox, webkit } = require('@playwright/test');
 

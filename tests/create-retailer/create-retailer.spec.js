@@ -25,26 +25,26 @@ const testData_1 = {
   billaddress: "9999 หมู่ 3",
 };
 
-test.beforeEach("suite setup", async ({ page }) => {
-  const adminLogin = new TNTLoginPage(page);
+// test.beforeEach("suite setup", async ({ page }) => {
+//   const adminLogin = new TNTLoginPage(page);
 
-  await adminLogin.gotoLoginAdminPage();
-  await adminLogin.loginAdminPage(
-    users.adminERD.username,
-    users.adminERD.password
-  );
+//   await adminLogin.gotoLoginAdminPage();
+//   await adminLogin.loginAdminPage(
+//     users.adminERD.username,
+//     users.adminERD.password
+//   );
 
   test.describe("User สามารถสร้างร้านค้าได้ สำเร็จ", async () => {
     test('ERD เลือก สถานะเป็น "ดำเนินการ/ดราฟท์" และกรอก ข้อมูลบางส่วน', async ({
       page,
     }) => {
-      //   const adminLogin = new TNTLoginPage(page);
+        const adminLogin = new TNTLoginPage(page);
 
-      //   await adminLogin.gotoLoginAdminPage();
-      //   await adminLogin.loginAdminPage(
-      //       users.adminERD.username,
-      //       users.adminERD.password
-      //   );
+        await adminLogin.gotoLoginAdminPage();
+        await adminLogin.loginAdminPage(
+            users.adminERD.username,
+            users.adminERD.password
+        );
 
       const createRetailer = new TNTCreateRetail(page);
       await createRetailer.gotoCreateRePage();
@@ -79,13 +79,13 @@ test.beforeEach("suite setup", async ({ page }) => {
     test('ERD เพิ่มข้อมูลร้านค้า สำเร็จ โดยเลือก สถานะเป็น "ดำเนินการ/ดราฟท์" และกรอก ข้อมูลครบถ้วน', async ({
       page,
     }) => {
-      //   const adminLogin = new TNTLoginPage(page);
+        const adminLogin = new TNTLoginPage(page);
 
-      //   await adminLogin.gotoLoginAdminPage();
-      //   await adminLogin.loginAdminPage(
-      //       users.adminERD.username,
-      //       users.adminERD.password
-      //   );
+        await adminLogin.gotoLoginAdminPage();
+        await adminLogin.loginAdminPage(
+            users.adminERD.username,
+            users.adminERD.password
+        );
 
       const createRetailer = new TNTCreateRetail(page);
       await createRetailer.gotoCreateRePage();
@@ -121,109 +121,109 @@ test.beforeEach("suite setup", async ({ page }) => {
       // await createRetailer.subMitNew();
       //เหลือ expect ผลลัพ
     });
-  });
-  //   test('ERD เพิ่มข้อมูลร้านค้า สำเร็จ โดยเลือก สถานะเป็น ดำเนินการ/ดราฟท์ และกดบันทึก', async ({ page }) => {
-  //       const adminLogin = new TNTLoginPage(page);
+  // });
+    test('ERD เพิ่มข้อมูลร้านค้า สำเร็จ โดยเลือก สถานะเป็น ดำเนินการ/ดราฟท์ และกดบันทึก', async ({ page }) => {
+        const adminLogin = new TNTLoginPage(page);
 
-  //       await adminLogin.gotoLoginAdminPage();
-  //       await adminLogin.loginAdminPage(users.adminERD.username, users.adminERD.password);
+        await adminLogin.gotoLoginAdminPage();
+        await adminLogin.loginAdminPage(users.adminERD.username, users.adminERD.password);
 
-  //       const createRetailer = new TNTCreateRetail(page);
-  //       await createRetailer.gotoCreateRePage();
-  //       await createRetailer.selectPending();
+        const createRetailer = new TNTCreateRetail(page);
+        await createRetailer.gotoCreateRePage();
+        await createRetailer.selectPending();
 
-  //       // await createRetailer.subMitNew();
-  //   });
-  //   test("ERD เพิ่มข้อมูลร้านค้า  สำเร็จโดยเลือก สถานะเป็น อนุมัติ และกรอก ข้อมูลครบถ้วน", async ({
-  //     page,
-  //   }) => {
-  //     const adminLogin = new TNTLoginPage(page);
+        // await createRetailer.subMitNew();
+    });
+    test("ERD เพิ่มข้อมูลร้านค้า  สำเร็จโดยเลือก สถานะเป็น อนุมัติ และกรอก ข้อมูลครบถ้วน", async ({
+      page,
+    }) => {
+      const adminLogin = new TNTLoginPage(page);
 
-  //     await adminLogin.gotoLoginAdminPage();
-  //     await adminLogin.loginAdminPage(
-  //       users.adminERD.username,
-  //       users.adminERD.password
-  //     );
+      await adminLogin.gotoLoginAdminPage();
+      await adminLogin.loginAdminPage(
+        users.adminERD.username,
+        users.adminERD.password
+      );
 
-  //     const createRetailer = new TNTCreateRetail(page);
-  //     await createRetailer.gotoCreateRePage();
-  //     await createRetailer.selectApprove();
-  //     await createRetailer.fillRetailerInfo(
-  //       testData_1.ShopName,
-  //       testData_1.firstName,
-  //       testData_1.lastName,
-  //       testData_1.idTax,
-  //       testData_1.mobileNo,
-  //       testData_1.mobileSec,
-  //       testData_1.email
-  //     );
-  //     await createRetailer.fillStoreInfo(
-  //       testData_1.cusType,
-  //       testData_1.storeType,
-  //       testData_1.openHours,
-  //       testData_1.openMin,
-  //       testData_1.closeH,
-  //       testData_1.closeM
-  //     );
-  //     await createRetailer.fillAddress1Info(
-  //       testData_1.postCode,
-  //       testData_1.subdistrict,
-  //       testData_1.address
-  //     );
-  //     // await createRetailer.chooseSameAd();
-  //     await createRetailer.fillAddressBill(
-  //       testData_1.billpoCode,
-  //       testData_1.billsubdistrict,
-  //       testData_1.billaddress
-  //     );
-  //     // await createRetailer.notSubmit();
-  //     await createRetailer.subMitNew();
-  //     //เหลือ expect ผลลัพ
-  //   });
-  //   test("เพิ่มร้านค้าปลีก กรอกข้อมูลครบ แล้วกดปุ่มยกเลิก", async ({
-  //     page,
-  //   }) => {
-  //     const adminLogin = new TNTLoginPage(page);
+      const createRetailer = new TNTCreateRetail(page);
+      await createRetailer.gotoCreateRePage();
+      await createRetailer.selectApprove();
+      await createRetailer.fillRetailerInfo(
+        testData_1.ShopName,
+        testData_1.firstName,
+        testData_1.lastName,
+        testData_1.idTax,
+        testData_1.mobileNo,
+        testData_1.mobileSec,
+        testData_1.email
+      );
+      await createRetailer.fillStoreInfo(
+        testData_1.cusType,
+        testData_1.storeType,
+        testData_1.openHours,
+        testData_1.openMin,
+        testData_1.closeH,
+        testData_1.closeM
+      );
+      await createRetailer.fillAddress1Info(
+        testData_1.postCode,
+        testData_1.subdistrict,
+        testData_1.address
+      );
+      // await createRetailer.chooseSameAd();
+      await createRetailer.fillAddressBill(
+        testData_1.billpoCode,
+        testData_1.billsubdistrict,
+        testData_1.billaddress
+      );
+      // await createRetailer.notSubmit();
+      await createRetailer.subMitNew();
+      //เหลือ expect ผลลัพ
+    });
+    test("เพิ่มร้านค้าปลีก กรอกข้อมูลครบ แล้วกดปุ่มยกเลิก", async ({
+      page,
+    }) => {
+      const adminLogin = new TNTLoginPage(page);
 
-  //     await adminLogin.gotoLoginAdminPage();
-  //     await adminLogin.loginAdminPage(
-  //       users.adminERD.username,
-  //       users.adminERD.password
-  //     );
+      await adminLogin.gotoLoginAdminPage();
+      await adminLogin.loginAdminPage(
+        users.adminERD.username,
+        users.adminERD.password
+      );
 
-  //     const createRetailer = new TNTCreateRetail(page);
-  //     await createRetailer.gotoCreateRePage();
-  //     await createRetailer.selectApprove();
-  //     await createRetailer.fillRetailerInfo(
-  //       testData_1.ShopName,
-  //       testData_1.firstName,
-  //       testData_1.lastName,
-  //       testData_1.idTax,
-  //       testData_1.mobileNo,
-  //       testData_1.mobileSec,
-  //       testData_1.email
-  //     );
-  //     await createRetailer.fillStoreInfo(
-  //       testData_1.cusType,
-  //       testData_1.storeType,
-  //       testData_1.openHours,
-  //       testData_1.openMin,
-  //       testData_1.closeH,
-  //       testData_1.closeM
-  //     );
-  //     await createRetailer.fillAddress1Info(
-  //       testData_1.postCode,
-  //       testData_1.subdistrict,
-  //       testData_1.address
-  //     );
-  //     // await createRetailer.chooseSameAd();
-  //     await createRetailer.fillAddressBill(
-  //       testData_1.billpoCode,
-  //       testData_1.billsubdistrict,
-  //       testData_1.billaddress
-  //     );
-  //     await createRetailer.notSubmit();
-  //     // await createRetailer.subMitNew();
-  //     //เหลือ expect ผลลัพ
-  //   });
+      const createRetailer = new TNTCreateRetail(page);
+      await createRetailer.gotoCreateRePage();
+      await createRetailer.selectApprove();
+      await createRetailer.fillRetailerInfo(
+        testData_1.ShopName,
+        testData_1.firstName,
+        testData_1.lastName,
+        testData_1.idTax,
+        testData_1.mobileNo,
+        testData_1.mobileSec,
+        testData_1.email
+      );
+      await createRetailer.fillStoreInfo(
+        testData_1.cusType,
+        testData_1.storeType,
+        testData_1.openHours,
+        testData_1.openMin,
+        testData_1.closeH,
+        testData_1.closeM
+      );
+      await createRetailer.fillAddress1Info(
+        testData_1.postCode,
+        testData_1.subdistrict,
+        testData_1.address
+      );
+      // await createRetailer.chooseSameAd();
+      await createRetailer.fillAddressBill(
+        testData_1.billpoCode,
+        testData_1.billsubdistrict,
+        testData_1.billaddress
+      );
+      await createRetailer.notSubmit();
+      // await createRetailer.subMitNew();
+      //เหลือ expect ผลลัพ
+    });
 });
