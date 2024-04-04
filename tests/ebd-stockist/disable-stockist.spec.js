@@ -4,6 +4,10 @@ const { users } = require('../../data-test/data.json');
 const { TNTEditPage } = require('../../pageObject/tnt-edit-page');
 
 test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร้านค้าได้สำเร็จ', async () => {
+    // const dataCreationInfo = {
+    //     logo: './../../data-test/image1.png',
+    // }
+    // const filePath = "./../../data-test/image1.png";
     const dataRegisInfo = {
         StoreName: 'จุ่มร้านแซ่บคักคัก',
         RegisteredName: 'บริษัท เดอะบาร์บีคิวพลาซ่า จำกัด',
@@ -21,7 +25,9 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
         Address: 'บ้านเลขที่ 10 หมู่ 3 ต.บ้านบ่อ เขตห้วยขวาง กรุงเทพมหานคร 10310'
     }
     const dataBillingAddress = {
-        BillingPostCode: '82110',
+        BillingPostCode: '66000',
+        BillingSubdistrict: 'ในเมือง',
+        BillingAddress: 'บ้านเลขที่44 ม.10 ต.ท่าทอง อ.เมื่องพิษณุโลก จ.พิษณุโลก 65000'
     }
 
     test.beforeEach(async ({ page }) => {
@@ -53,6 +59,14 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
     
 
     test('TC001-ผู้ใช้งานเลือกแก้ไขโลโก้ร้านค้า', async ({ page }) => {
+        const save = new TNTEditPage(page);
+        // const regisInformation = new TNTEditPage(page);
+        // await regisInformation.editLogo();
+        // await page.waitForTimeout(2000);
+        // const AccountCreationInformation = new TNTEditPage(page);
+        // await 
+        // await AccountCreationInformation.editLogo(dataCreationInfo.logo);
+        // await page.waitForTimeout(2000);
         const element = page.locator('//div[@class=\'del\']//img[1]'); //กำหนดตัวแปรเพื่อใช้ในการตรวจสอบ
 
         if (await element.isVisible()) {    //ตรวจสอบว่ามีปุ่มลบไหม
@@ -66,10 +80,11 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
             await page.setInputFiles('input[type=file]', filePath);
             // await page.waitForTimeout(500);
         }
+        await save.buttonSavesdit();
     });
     test('TC002-ผู้ใช้งานเลือกแก้ไข field section ข้อมูลผู้ลงทะเบียน', async ({ page }) => {
         const regisInformation = new TNTEditPage(page);
-
+        const save = new TNTEditPage(page);
 
         await test.step('แก้ไขชื่อร้านค้า', async () => {
             await regisInformation.editStoreName(dataRegisInfo.StoreName);            
@@ -95,54 +110,42 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
         await test.step('แก้ไขเลขบัญชีบัญชีรับเงิน', async () => {
             await regisInformation.editBankAccountNo(dataRegisInfo.BankAccountNo);
         })
-        await page.waitForTimeout(2000);
+        // await page.waitForTimeout(2000);
+        await save.buttonSavesdit();
     });
 
     test('TC003-ผู้ใช้งานเลือกแก้ไข Field Section ที่ตั้งร้านค้า', async ({ page }) => {
         const storeAddress = new TNTEditPage(page);
+        const save = new TNTEditPage(page);
 
-        await test.step('รหัสไปรษณีย์ ตำบล อำเภอ จังหวัด', async () => {
+        await test.step('แก้ไขรหัสไปรษณีย์ ตำบล', async () => {
             await storeAddress.editPostCode(dataStoreAddress.PostCode);
             await storeAddress.editSubdistrict(dataStoreAddress.Subdistrict);
         });
-        await test.step('ที่อยู่', async () => {
+        await test.step('แก้ไขที่อยู่', async () => {
             await storeAddress.editAddress(dataStoreAddress.Address);
         });
-        await page.waitForTimeout(2000);
+        await save.buttonSavesdit();
+        // await page.waitForTimeout(2000);
     });
 
     test('TC004-ผู้ใช้งานเลือกแก้ไข Field Section ที่อยู่สำหรับการเรียกเก็บเงินโดยไม่อิงตามที่ตั้งร้านค้า', async ({ page }) => {
         const billingAddress = new TNTEditPage(page);
+        const save = new TNTEditPage(page);
+
         await test.step('ที่อยู่สำหรับการเรียกเก็บเงินโดยไม่อิงตามที่ตั้งร้านค้า', async () => {
             await billingAddress.checkbox(dataBillingAddress.BillingPostCode);
-        })
-
-        await page.waitForTimeout(2000);
-        // const Checkbox = await page.getByRole('checkbox').count();
-        // await page.waitForTimeout(2000);
-
-        // if (Checkbox > 0) {
-        //     await page.getByRole('checkbox').uncheck();
-        // }
+            await billingAddress.editbillingPostCode(dataBillingAddress.BillingSubdistrict);
+            await billingAddress.editbillingAddress(dataBillingAddress.BillingAddress);
+        });
+        await save.buttonSavesdit();
  
-        // await test.step('ที่อยู่สำหรับการเรียกเก็บเงิน', async () => {
-        //     await page.locator('#billingPostCode').fill('65000');
-        //     await page.locator(`(//span[@class='ng-arrow-wrapper'])[3]`).click();   //+++++++++++++
-        //      await page.getByRole('option', { name: 'อรัญญิก' }).click();  //++++++++++++
-        // })
-        // await test.step('ที่อยู่', async () => {
-        //     await page.locator('#billingAddress').fill('บ้านเลขที่44 ม.10 ต.ท่าทอง อ.เมื่องพิษณุโลก จ.พิษณุโลก 65000');
-        // });
+
     });
 
-    // test('TCOO6-ผู้ใช้งานเลือกบันทึกการแก้ไข', async ({ page }) => {
-    //     await test.step('เลือกบันทึกการแก้ไข', async () => {
-    //         await page.getByText('บันทึก').click();
-    //         await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
-    //     })
-    // });
-
-
+    test('TC005-ผู้ใช้งานเลือกแก้ไข Field Section อื่นๆ', async ({ page }) => {
+        
+    })
     // test.afterEach(async ({ page }) => {
     //     // await page.getByText('บันทึก').click();
     //     await test.step('เลือกบันทึกการแก้ไข', async () => {
