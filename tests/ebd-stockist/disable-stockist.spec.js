@@ -119,14 +119,14 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
         //     await page.getByRole('checkbox').uncheck();
         // }
  
-        await test.step('ที่อยู่สำหรับการเรียกเก็บเงิน', async () => {
-            await page.locator('#billingPostCode').fill('65000');
-            await page.locator(`(//span[@class='ng-arrow-wrapper'])[3]`).click();   //+++++++++++++
-             await page.getByRole('option', { name: 'อรัญญิก' }).click();  //++++++++++++
-        })
-        await test.step('ที่อยู่', async () => {
-            await page.locator('#billingAddress').fill('บ้านเลขที่44 ม.10 ต.ท่าทอง อ.เมื่องพิษณุโลก จ.พิษณุโลก 65000');
-        });
+        // await test.step('ที่อยู่สำหรับการเรียกเก็บเงิน', async () => {
+        //     await page.locator('#billingPostCode').fill('65000');
+        //     await page.locator(`(//span[@class='ng-arrow-wrapper'])[3]`).click();   //+++++++++++++
+        //      await page.getByRole('option', { name: 'อรัญญิก' }).click();  //++++++++++++
+        // })
+        // await test.step('ที่อยู่', async () => {
+        //     await page.locator('#billingAddress').fill('บ้านเลขที่44 ม.10 ต.ท่าทอง อ.เมื่องพิษณุโลก จ.พิษณุโลก 65000');
+        // });
     });
 
     // test('TCOO6-ผู้ใช้งานเลือกบันทึกการแก้ไข', async ({ page }) => {

@@ -17,10 +17,14 @@ exports.TNTEditPage = class TNTEditPage {
         this.fieldBankAccountNo = page.getByPlaceholder('กรอกเลขที่บัญชีรับเงิน');
         this.fieldPostCode = page.locator('#postCode');
         this.fieldAddress = page.locator('#address');
-        this.buttoncheck = page.getByRole('checkbox').check();
-        this.buttonuncheck = page.getByRole('checkbox').uncheck();
-        // this.buttonFilterTumbol = page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]`);
+        this.buttoncheck = page.getByRole('checkbox');
+        this.billingPostCode = page.locator('#billingPostCode');
+        // this.buttonuncheck = page.getByRole('checkbox'); else {
+        
     }
+        
+        // this.buttonFilterTumbol = page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]`);
+    
     async editStoreName(StoreName) {
         await this.tabInformation.click();
         await this.fieldStoreName.fill(StoreName);
@@ -65,14 +69,17 @@ exports.TNTEditPage = class TNTEditPage {
         await expect(this.fieldAddress).toHaveValue(Address);
     }
     async checkbox() {
-        if (!this.buttoncheck) {
+        const checked = this.buttoncheck.isChecked();
+        if (!checked) {
             // await this.page.waitForTimeout(1000);
-            await this.buttonuncheck.check();
+            await this.billingPostCode.fill('65000');
+        } else {
+            await this.buttoncheck.check();
         }
-
-    }
+    
     // async selectButtonFilterTumbol() {
     //     await expect(this.buttonFilterTumbol).toBeVisible();
     //     await this.buttonFilterTumbol.click();
     // }
+    }
 }
