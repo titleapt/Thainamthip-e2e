@@ -1,3 +1,6 @@
+const { time } = require("console");
+const { expect } = require("playwright/test");
+
 exports.eRDrejectTab = class eRDrejectTab {
     constructor (page) {
         this.page = page;
@@ -29,7 +32,7 @@ exports.eRDrejectTab = class eRDrejectTab {
     }
 
     async gotoRow() {
-        await this.page.locator('xpath=/html/body/app-root/app-layout-main/div/div/div/app-list/div[2]/div[2]/app-datatable/div[1]/table/tbody/tr[3]/td[6]/div/button[1]').click();
+        await this.page.locator('xpath=/html/body/app-root/app-layout-main/div/div/div/app-list/div[2]/div[2]/app-datatable/div[1]/table/tbody/tr[8]/td[6]/div/button[1]').click();
     }
     
     async gotoChangeStatus() {
@@ -68,12 +71,17 @@ exports.eRDrejectTab = class eRDrejectTab {
 
     async gotoEditStoreInformation() {
         await this.page.getByTestId('customerTypeId').getByRole('textbox').click();
-        await this.page.getByRole('option', { name: 'TT-DS' }).click();
+        await this.page.getByRole('option', { name: 'TT-DS' , exact: true }).click();
+        // await this.page.getByTestId('storeTypeId').getByRole('combobox').click();
+        await this.page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
         await this.page.getByTestId('storeTypeId').getByRole('textbox').click();
-        await this.page.getByRole('option', { name: 'สถานศึกษา' }).click();
+        await this.page.getByRole('option', { name: 'ร้านอาหาร', exact: true }).click();
+  
+        // await this.page.getByTestId('storeTypeId').getByRole('combobox').click();
+        // await this.page.getByRole('option', { name: 'ร้านเบ็ดเตล็ด' }).click();
         await this.page.getByTestId('startHours').locator('span').first().click();
         await this.page.getByRole('option', { name: '03' }).click();
-        await this.page.getByTestId('startMin').locator('div').filter({ hasText: 'Min' }).nth(1).click();
+        await this.page.getByTestId('startMin').locator('div').filter({ hasText: 'นาที' }).nth(1).click();
         await this.page.getByRole('option', { name: '00' }).click();
         await this.page.getByTestId('endHours').locator('span').first().click();
         await this.page.getByRole('option', { name: '19' }).click();
@@ -82,22 +90,25 @@ exports.eRDrejectTab = class eRDrejectTab {
         await this.page.getByText('จ', { exact: true }).click();
         await this.page.getByText('อ', { exact: true }).click();
         await this.page.getByText('พ', { exact: true }).click();
-        await this.page.getByText('พฤ').click();
+        await this.page.getByText('พฤ', { exact: true }).click();
         await this.page.getByText('ศ', { exact: true }).click();
     }
 
     async gotoEditAddress() {
 
-        await this.page.getByTestId('postCode').getByPlaceholder('Post Code').click();
-        await page.getByTestId('postCode').getByPlaceholder('Post Code').fill('20000');
-        await page.getByTestId('subdistrict').getByRole('textbox').click();
-        await page.getByRole('option', { name: 'บ้านโขด' }).click();
-        await page.getByTestId('address').getByPlaceholder('Address').click();
-        await page.getByTestId('address').getByPlaceholder('Address').fill('34/1');
-        await page.getByText('ใช้ที่อยู่เดียวกันกับที่อยู่จัดส่ง').click();
-        await page.locator('form div').filter({ hasText: 'Use the same address as the shipping address' }).nth(3).click();
-        await page.getByTestId('isUseAddress').check();
-        await page.getByTestId('submit').click();
+        await this.page.getByTestId('postCode').getByPlaceholder('กรอกรหัสไปรษณีย์').click();
+        await this.page.getByTestId('postCode').getByPlaceholder('กรอกรหัสไปรษณีย์').fill('20000');
+        await this.page.getByTestId('subdistrict').getByText('ตำบล *').click();
+        await this.page.getByTestId('subdistrict').getByRole('textbox').click();
+        await this.page.getByRole('option', { name: 'บ้านโขด' }).click();
+        await this.page.getByTestId('address').getByPlaceholder('กรอกที่อยู่').click();
+        await this.page.getByTestId('address').getByPlaceholder('กรอกที่อยู่').fill('34/1');
+        await this.page.getByText('ใช้ที่อยู่เดียวกันกับที่อยู่จัดส่ง').click();
+        await this.page.locator('form div').filter({ hasText: 'ใช้ที่อยู่เดียวกันกับที่อยู่จัดส่ง' }).nth(3).click();
+        await this.page.getByTestId('isUseAddress').check();
+    }
+    async gotoSubmit(){
+        await this.page.getByTestId('submit').click();
     }
 
         // await page.getByPlaceholder('กรอกชื่อร้านค้า').click();

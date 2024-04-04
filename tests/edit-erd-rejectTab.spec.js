@@ -34,6 +34,16 @@ test.describe('แก้ไขข้อมูลร้านค้าแถบ�
             await   RejectTab.gotoEditStoreInformation();
         });
 
+        await test.step('แก้ไขข้อมูลที่อยู่' , async () => {
+            await   RejectTab.gotoEditAddress();
+
+        });
+
+        await test.step('กดบันทึก' , async () => {
+            await   RejectTab.gotoSubmit();
+
+        });
+
     });
 
     });
