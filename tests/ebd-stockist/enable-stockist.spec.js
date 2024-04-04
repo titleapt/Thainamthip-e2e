@@ -35,7 +35,7 @@ test.describe('ผู้ใช้งานสามารถแก้ไขข�
         const locator = page.locator(`//div[@id='stockistName']//label[1]`);
 
         await test.step('กดปุ่มแก้ไขที่หน้ารายการ', async () => {
-            await page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[1]/td[8]/div[1]/button[1]/i[1]`).click();
+            await page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[1]/td[8]/div[1]/button[1]/img[1]`).click();
             await expect(locator).toContainText('รายละเอียดร้านค้าส่ง');
         });
 
