@@ -3,7 +3,7 @@ const { expect } = require("@playwright/test");
 exports.AddStockistPage = class AddStockistPage {
   constructor(page) {
     this.page = page;
-    this.button_add_stockist = page.getByText('เพิ่มร้านค้าส่ง');
+    this.button_edit_stockist = page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[1]/td[8]/div[1]/button[1]/img[1]`).click();
     this.input_email = page.getByPlaceholder('กรอกอีเมล');
     this.upload_image = page.locator('//*[@id="1"]')
     this.input_store_name = page.getByPlaceholder("กรอกชื่อร้านค้า");
@@ -21,7 +21,7 @@ exports.AddStockistPage = class AddStockistPage {
     // this.address =
   }
   async clickButtonAddStockist() {
-    await this.button_add_stockist.click(); // add
+    await this.button_edit_stockist.click(); // add
     // await expect(page.locator('//html[1]/body[1]/app-root[1]/app-layout-main[1]/div[1]/div[1]/div[1]/app-create[1]/app-form[1]/app-form-detail[1]/form[1]/div[1]/div[1]/div[2]/div[2]/div[3]')).toHaveText('-');
   }
   async inputEmail(text) {
