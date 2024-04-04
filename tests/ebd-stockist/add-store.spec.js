@@ -55,8 +55,6 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
       await page.waitForTimeout(2000);
       await addStockist.chooseYourDistrict();
       await page.waitForTimeout(2000);
-
-  
     });
     await test.step("ตรวจสอบการกด check box เมื่อเป็นที่อยู่เดียวกัน", async () => {
       await addStockist.checkboxSameAddress();
