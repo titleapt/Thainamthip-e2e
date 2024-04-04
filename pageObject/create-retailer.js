@@ -69,12 +69,15 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     // this.selectDistrictBill = page.getByRole('option', { name: 'คลองมะเดื่อ' });
     this.billAddress = page.locator('//*[@id="billingAddress"]');
 
-    this.subMit = page.locator('//*[@id="retailerName"]'); //*[@id="retailerName"]/div[2]/a[2]
+    this.subMit = page.getByTestId('submit'); //*[@id="retailerName"]/div[2]/a[2]
   }
 
   async gotoCreateRePage() {
     // await this.addReTH.click();
     await this.addReTH.click();
+  }
+  async backToHomePAge() {
+    await this.page.locator('app-side-bar div').filter({ hasText: /^ร้านค้าปลีก$/ }).click();
   }
 
   async selectApprove() {
@@ -104,7 +107,7 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await this.moblieSecTH.fill(mobliesec);
     await this.emailTH.fill(email);
   }
-  async fillStoreInfo(custype, storetype, startHour, startMin ,endhours,endmin) {
+  async fillStoreInfo(custype, storetype, startHour, startMin, endhours, endmin) {
     //ประเภทลูกค้า
     await this.dropCus.click();
     await this.page.getByRole("option", { name: custype, exact: true }).click();
@@ -151,7 +154,8 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await this.billAddress.fill(address);
   }
   async subMitNew() {
-    await this.subMit;
+    await this.subMit.click();
+    // await this.page.getByTestId('submit').click();
   }
   async notSubmit() {
     await this.page.getByTestId('cancel').click();

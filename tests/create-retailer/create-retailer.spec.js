@@ -34,17 +34,17 @@ const testData_1 = {
 //     users.adminERD.password
 //   );
 
-  test.describe("User สามารถสร้างร้านค้าได้ สำเร็จ", async () => {
-    test('ERD เลือก สถานะเป็น "ดำเนินการ/ดราฟท์" และกรอก ข้อมูลบางส่วน', async ({
-      page,
-    }) => {
-        const adminLogin = new TNTLoginPage(page);
+test.describe("User สามารถสร้างร้านค้าได้ สำเร็จ", async () => {
+  test("ALL test", async ({ page }) => {
+    //1
+    await test.step("ERD เลือก 'สถานะเป็น ดำเนินการ/ดราฟท์' และกรอก ข้อมูลบางส่วน", async () => {
+      const adminLogin = new TNTLoginPage(page);
 
-        await adminLogin.gotoLoginAdminPage();
-        await adminLogin.loginAdminPage(
-            users.adminERD.username,
-            users.adminERD.password
-        );
+      await adminLogin.gotoLoginAdminPage();
+      await adminLogin.loginAdminPage(
+        users.adminERD.username,
+        users.adminERD.password
+      );
 
       const createRetailer = new TNTCreateRetail(page);
       await createRetailer.gotoCreateRePage();
@@ -71,22 +71,12 @@ const testData_1 = {
         testData_1.subdistrict,
         testData_1.address
       );
-      // await createRetailer.chooseSameAd();
+      await createRetailer.chooseSameAd();
       await createRetailer.subMitNew();
-      //เหลือ expect ผลลัพ
+      await createRetailer.backToHomePAge();
     });
-
-    test('ERD เพิ่มข้อมูลร้านค้า สำเร็จ โดยเลือก สถานะเป็น "ดำเนินการ/ดราฟท์" และกรอก ข้อมูลครบถ้วน', async ({
-      page,
-    }) => {
-        const adminLogin = new TNTLoginPage(page);
-
-        await adminLogin.gotoLoginAdminPage();
-        await adminLogin.loginAdminPage(
-            users.adminERD.username,
-            users.adminERD.password
-        );
-
+    //2
+    await test.step("ERD เพิ่มข้อมูลร้านค้า สำเร็จ โดยเลือก สถานะเป็น 'ดำเนินการ/ดราฟท์' และกรอก ข้อมูลครบถ้วน", async () => {
       const createRetailer = new TNTCreateRetail(page);
       await createRetailer.gotoCreateRePage();
       await createRetailer.selectPending();
@@ -118,33 +108,20 @@ const testData_1 = {
         testData_1.billsubdistrict,
         testData_1.billaddress
       );
-      // await createRetailer.subMitNew();
-      //เหลือ expect ผลลัพ
+      await createRetailer.subMitNew();
+      await createRetailer.backToHomePAge();
     });
-  // });
-    test('ERD เพิ่มข้อมูลร้านค้า สำเร็จ โดยเลือก สถานะเป็น ดำเนินการ/ดราฟท์ และกดบันทึก', async ({ page }) => {
-        const adminLogin = new TNTLoginPage(page);
+    //3
+    await test.step("ERD เพิ่มข้อมูลร้านค้า สำเร็จ โดยเลือกเพียง สถานะ และกดบันทึก", async () => {
+      const createRetailer = new TNTCreateRetail(page);
+      await createRetailer.gotoCreateRePage();
+      await createRetailer.selectPending();
 
-        await adminLogin.gotoLoginAdminPage();
-        await adminLogin.loginAdminPage(users.adminERD.username, users.adminERD.password);
-
-        const createRetailer = new TNTCreateRetail(page);
-        await createRetailer.gotoCreateRePage();
-        await createRetailer.selectPending();
-
-        // await createRetailer.subMitNew();
+      await createRetailer.subMitNew();
+      await createRetailer.backToHomePAge();
     });
-    test("ERD เพิ่มข้อมูลร้านค้า  สำเร็จโดยเลือก สถานะเป็น อนุมัติ และกรอก ข้อมูลครบถ้วน", async ({
-      page,
-    }) => {
-      const adminLogin = new TNTLoginPage(page);
-
-      await adminLogin.gotoLoginAdminPage();
-      await adminLogin.loginAdminPage(
-        users.adminERD.username,
-        users.adminERD.password
-      );
-
+    //4
+    await test.step("ERD เพิ่มข้อมูลร้านค้า  สำเร็จโดยเลือก สถานะเป็น อนุมัติ และกรอก ข้อมูลครบถ้วน", async () => {
       const createRetailer = new TNTCreateRetail(page);
       await createRetailer.gotoCreateRePage();
       await createRetailer.selectApprove();
@@ -178,19 +155,11 @@ const testData_1 = {
       );
       // await createRetailer.notSubmit();
       await createRetailer.subMitNew();
+      await createRetailer.backToHomePAge();
       //เหลือ expect ผลลัพ
     });
-    test("เพิ่มร้านค้าปลีก กรอกข้อมูลครบ แล้วกดปุ่มยกเลิก", async ({
-      page,
-    }) => {
-      const adminLogin = new TNTLoginPage(page);
-
-      await adminLogin.gotoLoginAdminPage();
-      await adminLogin.loginAdminPage(
-        users.adminERD.username,
-        users.adminERD.password
-      );
-
+    //5
+    await test.step("เพิ่มร้านค้าปลีก กรอกข้อมูลครบ แล้วกดปุ่มยกเลิก", async () => {
       const createRetailer = new TNTCreateRetail(page);
       await createRetailer.gotoCreateRePage();
       await createRetailer.selectApprove();
@@ -226,4 +195,5 @@ const testData_1 = {
       // await createRetailer.subMitNew();
       //เหลือ expect ผลลัพ
     });
+  });
 });
