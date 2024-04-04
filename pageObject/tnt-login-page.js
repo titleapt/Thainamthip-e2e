@@ -12,6 +12,8 @@ exports.TNTLoginPage = class TNTLoginPage {
 
     async gotoLoginAdminPage() {
         await this.page.goto('https://tnt-admin-dev.odd.works/auth');
+        await this.page.locator('#kc-current-locale-link').click();
+        await this.page.getByRole('link', { name: 'ไทย' }).click();
         await expect(this.textTitlePageName).toBeVisible();
      
     }
@@ -22,6 +24,7 @@ exports.TNTLoginPage = class TNTLoginPage {
     }
     async gotoLoginStockistPage() {
         await this.page.goto('https://tnt-stockist-dev.odd.works/');
+
         // await expect(this.aura).toBeVisible();
     }
 
@@ -31,5 +34,6 @@ exports.TNTLoginPage = class TNTLoginPage {
         await this.fieldPassword.fill(password);
         await this.buttonLogIn.click();
     }
+
 }
 
