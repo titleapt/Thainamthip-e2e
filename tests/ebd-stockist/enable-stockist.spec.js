@@ -20,7 +20,7 @@ const testData = {
 }
 test.beforeEach('เข้าสู่ระบบด้วย eBD ได้สำเร็จ', async ({ page }) => {
     const login = new TNTLoginPage(page);
-
+    
     await login.gotoLoginAdminPage();
     await page.locator('#kc-current-locale-link').click();
     await page.getByRole('link', { name: 'ไทย' }).click();
@@ -29,17 +29,15 @@ test.beforeEach('เข้าสู่ระบบด้วย eBD ได้ส�
 });
 
 test.describe('ผู้ใช้งานสามารถแก้ไขข้อมูลร้านค้าส่งได้สำเร็จ', async () => {
-
+    const editStockist = new TNTEditPage(page);
+    const locator = page.locator(`//div[@class='text-title']//h4[1]`);
+    await expect(locator).toContainText('ร้านค้าส่ง');
 
     test('ผู้ใช้งานต้องการแก้ไขข้อมูลร้านค้าส่ง', async () => {
-        const editStockist = new TNTEditPage();
-        const locator = page.locator(`//div[@class='text-title']//h4[1]`);
-        await expect(locator).toContainText('ร้านค้าส่ง');
 
         await test.step('กดปุ่มแก้ไขที่หน้ารายการ', async () => {
             const locator = page.locator(`//div[@id='stockistName']//label[1]`);
             await page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[1]/td[8]/div[1]/button[1]/img[1]`).click();
-            //table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[1]/td[8]/div[1]/button[1]/img[1]
             await expect(locator).toContainText('รายละเอียดร้านค้าส่ง');
         });
 

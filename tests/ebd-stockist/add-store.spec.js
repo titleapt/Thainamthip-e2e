@@ -13,8 +13,11 @@ const testData = {
   last_name: "ลืมเมือง",
   tel_no: "0879876654",
   bank_account_name: "มีสุข ลืมเมือง",
+  bank: "ธนาคารกรุงศรีอยุธยา",
   account_no: "111111111111111111",
-  postcode: "20000",
+  postcode: "10400",
+  sub_district: "ดินแดง"
+  
 };
 test.describe("สร้างข้อมูลร้านค้า ได้สำเร็จ", async () => {
   test("เพิ่มข้อมูลร้านค้า", async ({ page }) => {
@@ -47,15 +50,12 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
       await addStockist.inputLastName(testData.last_name);
       await addStockist.inputTelNo(testData.tel_no);
       await addStockist.inputNameAccount(testData.bank_account_name);
-      await addStockist.chooseYourBank();
+      await addStockist.chooseYourBank(testData.bank);
       await addStockist.inputNoAccount(testData.account_no);
     });
     await test.step("ตรวจสอบการกรอกข้อมูลที่ตั้งร้านค้า", async () => {
       await addStockist.inputPostCode(testData.postcode);
-      await expect(addStockist)
-      await page.waitForTimeout(2000);
-      await addStockist.chooseYourDistrict();
-      await page.waitForTimeout(2000);
+      await addStockist.chooseYourSubDistrict(testData.sub_district);
     });
     // await test.step("ตรวจสอบการกด check box เมื่อเป็นที่อยู่เดียวกัน", async () => {
     //   await addStockist.checkboxSameAddress();
