@@ -1,7 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const { users } = require("../../data-test/data.json");
 const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
-const { AddStockistPage } = require("../../pageObject/add-stockist-page");
+const { AddStockistPage } = require("../../pageObject/tnt-add-stockist-page");
 
 const testData = {
   email: "g@gmail.com",
