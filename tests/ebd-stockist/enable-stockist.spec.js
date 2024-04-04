@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
-const { TNTLoginPage } = require('/Users/takky.p/Documents/work/thai-nam-thip-e2e/pageObject/tnt-login-page');
-const { users } = require('/Users/takky.p/Documents/work/thai-nam-thip-e2e/data-test/data.json');
+const { TNTLoginPage } = require('../../pageObject/tnt-login-page');
+const { users } = require('../../data-test/data.json');
 
 
 const testData = {
