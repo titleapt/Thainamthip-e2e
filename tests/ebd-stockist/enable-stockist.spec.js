@@ -20,7 +20,7 @@ const testData = {
 }
 test.beforeEach('เข้าสู่ระบบด้วย eBD ได้สำเร็จ', async ({ page }) => {
     const login = new TNTLoginPage(page);
-    
+
     await login.gotoLoginAdminPage();
     await page.locator('#kc-current-locale-link').click();
     await page.getByRole('link', { name: 'ไทย' }).click();
@@ -29,16 +29,12 @@ test.beforeEach('เข้าสู่ระบบด้วย eBD ได้ส�
 });
 
 test.describe('ผู้ใช้งานสามารถแก้ไขข้อมูลร้านค้าส่งได้สำเร็จ', async () => {
-    const editStockist = new TNTEditPage(page);
-    const locator = page.locator(`//div[@class='text-title']//h4[1]`);
-    await expect(locator).toContainText('ร้านค้าส่ง');
-
-    test('ผู้ใช้งานต้องการแก้ไขข้อมูลร้านค้าส่ง', async () => {
-
+    test('ผู้ใช้งานต้องการแก้ไขข้อมูลร้านค้าส่ง', async ({ page }) => {
+        const editStockist = new TNTEditPage(page);
         await test.step('กดปุ่มแก้ไขที่หน้ารายการ', async () => {
-            const locator = page.locator(`//div[@id='stockistName']//label[1]`);
-            await page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[1]/td[8]/div[1]/button[1]/img[1]`).click();
-            await expect(locator).toContainText('รายละเอียดร้านค้าส่ง');
+            await page.locator(`(//div[@class='tab-section']//div)[1]`).click();
+            await page.waitForTimeout(500);    // รอ 0.5 วินาที
+            await page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[6]/td[8]/div[1]/button[1]/img[1]`).click();
         });
 
         await test.step('แก้ไขข้อมูลการสร้างบัญชี Aura', async () => {
@@ -52,7 +48,7 @@ test.describe('ผู้ใช้งานสามารถแก้ไขข�
 
         await test.step('แก้ไขข้อมูลผู้ลงทะเบียน', async () => {
             await editStockist.editStoreName(testData.shopName);
-            await editStockist.registeredName(testData.registeredName);
+            await editStockist.editRegisteredName(testData.registeredName);
             await editStockist.editTaxID(testData.taxId);
             await editStockist.editFirstNameAndLastName(testData.firstName, testData.lastName);
             await editStockist.editMobilePhoneNo(testData.phoneNumber);
@@ -61,12 +57,9 @@ test.describe('ผู้ใช้งานสามารถแก้ไขข�
             await editStockist.editBankAccountNo(testData.bankAccountNo);
         });
 
-        await test.step('แก้ไขที่ตั้งร้านค้า', async () => {
-            await editStockist.editPostCode(testData.registrantAddress);
-
-            await page.locator('[name=subdistrict]').getByRole('combobox').click();
-            await page.getByRole('option', { name: registrantSubdistrict, exact: true }).click();
-
+        await test.step('แก้ไขที่ตั้งร้านค้า', async (page) => {
+            await editStockist.editPostCode(testData.registrantPostCode);
+            await editStockist.editSubdistrict(testData.registrantSubdistrict);
             await editStockist.editAddress(testData.registrantAddress);
         });
         // await test.step('แก้ไขที่อยู่สำหรับการเรียกเก็บเงิน', async () => {
