@@ -36,8 +36,8 @@ exports.eRDrejectTab = class eRDrejectTab {
         
         await this.page.getByTestId('status').getByRole('combobox').click();
         await this.StatusTH.click();
-        await page.getByTestId('approveCategory').locator('span').first().click();
-        await this.page.getByRole('option', { name: 'เอกสารที่อัปโหลดหายไป' }).click();
+        await this.page.getByTestId('approveCategory').getByRole('textbox').click();
+        await this.page.getByText('เอกสารที่อัปโหลดหายไป').click();
     
     
     }
@@ -53,14 +53,14 @@ exports.eRDrejectTab = class eRDrejectTab {
         await this.NameTH.fill('สบายดี');
         await this.page.getByTestId('firstName').getByPlaceholder('กรอกชื่อ').click();
         await this.page.getByTestId('firstName').getByPlaceholder('กรอกชื่อ').fill('นัน');
-        await this.page.getByPlaceholder('Last Name').click();
-        await this.page.getByPlaceholder('Last Name').fill('กันนา');
-        await this.page.getByPlaceholder('TAX ID').click();
-        await this.page.getByPlaceholder('TAX ID').fill('1-1111-11111-119');
+        await this.page.getByPlaceholder('กรอกนามสกุล').click();
+        await this.page.getByPlaceholder('กรอกนามสกุล').fill('กันนา');
+        await this.page.getByPlaceholder('กรอกเลขประจำตัวผู้เสียภาษีอากร').click();
+        await this.page.getByPlaceholder('กรอกเลขประจำตัวผู้เสียภาษีอากร').fill('1-1111-11111-119');
         await this.page.getByTestId('mobilePhoneNumber').getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือ').click();
         await this.page.getByTestId('mobilePhoneNumber').getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือ').fill('091-2345678');
-        await this.page.getByTestId('secondaryPhoneNumber').locator('div').filter({ hasText: 'หมายเลขโทรศัพท์สำรอง' }).click();
-        await this.page.getByPlaceholder('หมายเลขโทรศัพท์สำรอง').fill('091-3456789');
+        await this.page.getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือสำรอง').click();
+        await this.page.getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือสำรอง').fill('091-3456678');
         await this.page.getByPlaceholder('กรอกอีเมล').click();
         await this.page.getByPlaceholder('กรอกอีเมล').fill('test@test.com');
 
@@ -68,8 +68,8 @@ exports.eRDrejectTab = class eRDrejectTab {
 
     async gotoEditStoreInformation() {
         await this.page.getByTestId('customerTypeId').getByRole('textbox').click();
-        await this.spage.getByRole('option', { name: 'TT-DS', exact: true }).click();
-        await this.spage.getByTestId('storeTypeId').getByRole('textbox').click();
+        await this.page.getByRole('option', { name: 'TT-DS' }).click();
+        await this.page.getByTestId('storeTypeId').getByRole('textbox').click();
         await this.page.getByRole('option', { name: 'สถานศึกษา' }).click();
         await this.page.getByTestId('startHours').locator('span').first().click();
         await this.page.getByRole('option', { name: '03' }).click();
