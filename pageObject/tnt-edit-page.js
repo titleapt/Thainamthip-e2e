@@ -23,24 +23,9 @@ exports.TNTEditPage = class TNTEditPage {
         this.fieldbillingSubdistrict = page.locator('[name=billingSubdistrict]').getByRole('combobox');
         this.fieldbillingAddress = page.locator('#billingAddress');
         this.buttonSave = page.getByText('บันทึก');
-        // this.logo = page.locator('input[type=file]');
-        // this.deleteBtn = page.locator(`//div[@class=\'del\']//img[1]`);
-        // this.comfirmDeleteBtn = page.locator(`//button[text()='ลบ']`)
-
-    }
-        
-    async editLogo(filePath) {
-        // const element = this.deleteBtn; //กำหนดตัวแปรเพื่อใช้ในการตรวจสอบ
-        
-        // if (await element.isVisible()) {    //ตรวจสอบว่ามีปุ่มลบไหม
-        //     await this.deleteBtn.click();       //ถ้ามี กดปุ่มลบ
-        //     await this.comfirmDeleteBtn.click();           //กดปุ่มลบบน Modal
-        //     await this.logo.setInputFiles(filePath)
-        //     await expect(this.page.locator(`//p[text()=' โลโก้ร้านค้า ']`)).toHaveText('โลโก้ร้านค้า');
-        //     //await page.waitForTimeout(10000);
-        // } else {
-        //     await this.logo.setInputFiles(filePath)
-        // }
+        this.logo = page.locator('input[type=file]');
+        this.deleteBtn = page.locator(`//div[@class=\'del\']//img[1]`);
+        this.comfirmDeleteBtn = page.locator(`//button[text()='ลบ']`)
 
     }
     
@@ -72,6 +57,7 @@ exports.TNTEditPage = class TNTEditPage {
         await expect(this.fieldBankAccountName).toHaveValue(BankAccountName);
     }
     async editBankServiceProvider(RegistrantSubdistrict) {  // ตัวอย่าง RegistrantSubdistrict = ธนาคารทหารไทยธนชาต
+        // await this.page.getByTitle('Clear all').click();
         await this.fieldBankServiceProvider.click();
         await this.page.getByRole('option', { name: RegistrantSubdistrict, exact: true }).click();
     }
@@ -84,6 +70,7 @@ exports.TNTEditPage = class TNTEditPage {
         await expect(this.fieldPostCode).toHaveValue(PostCode);
     }
     async editSubdistrict(Subdistrict) {    // ตัวอย่าง Subdistrict = สามเสนนอก
+        await this.page.getByTitle('Clear all').nth(1).click();
         await this.fieldSubdistrict.click();
         await this.page.getByRole('option', { name: Subdistrict, exact: true }).click();
     }
@@ -111,4 +98,32 @@ exports.TNTEditPage = class TNTEditPage {
         await this.buttonSave.click();
         await expect(this.page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
     }
+
+    async editLogo(filePath) {
+        const element = await this.deleteBtn.isVisible(); //กำหนดตัวแปรเพื่อใช้ในการตรวจสอบ
+
+        if (element) {    //ตรวจสอบว่ามีปุ่มลบไหม
+            await this.deleteBtn.click();       //ถ้ามี กดปุ่มลบ
+            await this.comfirmDeleteBtn.click();           //กดปุ่มลบบน Modal
+            await this.logo.setInputFiles(filePath)
+            await expect(this.page.locator(`//p[text()=' โลโก้ร้านค้า ']`)).toHaveText('โลโก้ร้านค้า');
+            await this.page.waitForTimeout(20000);
+        } else {
+            await this.logo.setInputFiles(filePath)
+        }
+    }
+        // async editLogo(filePath) {
+    //     // const element = this.deleteBtn; //กำหนดตัวแปรเพื่อใช้ในการตรวจสอบ
+        
+    //     // if (await element.isVisible()) {    //ตรวจสอบว่ามีปุ่มลบไหม
+    //     //     await this.deleteBtn.click();       //ถ้ามี กดปุ่มลบ
+    //     //     await this.comfirmDeleteBtn.click();           //กดปุ่มลบบน Modal
+    //     //     await this.logo.setInputFiles(filePath)
+    //     //     await expect(this.page.locator(`//p[text()=' โลโก้ร้านค้า ']`)).toHaveText('โลโก้ร้านค้า');
+    //     //     //await page.waitForTimeout(10000);
+    //     // } else {
+    //     //     await this.logo.setInputFiles(filePath)
+    //     // }
+
+    // }
 }

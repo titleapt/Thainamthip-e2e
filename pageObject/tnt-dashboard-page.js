@@ -5,7 +5,7 @@ exports.TNTDashboardPage = class TNTDashboardPage {
     constructor(page) {
         this.page = page;
         this.button_add_stockist = page.getByText('เพิ่มร้านค้าส่ง');
-        this.button_edit_stockist = page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[1]/td[8]/div[1]/button[1]/img[1]`).click();
+        this.button_edit_stockist = page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[1]/td[8]/div[1]/button[1]/img[1]`);
     }
 
     async gotoStockistPage() {

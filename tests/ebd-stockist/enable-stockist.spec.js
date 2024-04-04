@@ -1,8 +1,7 @@
-const { test, expect } = require('@playwright/test');
-const { TNTLoginPage } = require('../../pageObject/tnt-login-page');
-const { users } = require('../../data-test/data.json');
-const { TNTEditPage } = require('../../pageObject/tnt-edit-page');
-
+const { test, expect } = require("@playwright/test");
+const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
+const { users } = require("../../data-test/data.json");
+const { TNTEditPage } = require("../../pageObject/tnt-edit-page");
 
 const testData = {
     shopName: 'ร้านนี้รวย',
@@ -37,14 +36,13 @@ test.describe('ผู้ใช้งานสามารถแก้ไขข�
             await page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[6]/td[8]/div[1]/button[1]/img[1]`).click();
         });
 
-        await test.step('แก้ไขข้อมูลการสร้างบัญชี Aura', async () => {
-            // await page.locator(`//img[@src='assets/icons/SVG/Trash.svg']`).click();
-            // await page.locator(`//button[text()='ลบ']`).click();
-            const filePath = './../../data-test/upload-file.png';
-            await page.setInputFiles('input[type=file]', filePath);
-            await page.waitForTimeout(5000);
-
-        });
+    await test.step("แก้ไขข้อมูลการสร้างบัญชี Aura", async () => {
+      // await page.locator(`//img[@src='assets/icons/SVG/Trash.svg']`).click();
+      // await page.locator(`//button[text()='ลบ']`).click();
+      const filePath = "./../../data-test/upload-file.png";
+      await page.setInputFiles("input[type=file]", filePath);
+      await page.waitForTimeout(5000);
+    });
 
         await test.step('แก้ไขข้อมูลผู้ลงทะเบียน', async () => {
             await editStockist.editStoreName(testData.shopName);
@@ -64,6 +62,6 @@ test.describe('ผู้ใช้งานสามารถแก้ไขข�
         });
         // await test.step('แก้ไขที่อยู่สำหรับการเรียกเก็บเงิน', async () => {
 
-        // });
-    });
+    // });
+  });
 });
