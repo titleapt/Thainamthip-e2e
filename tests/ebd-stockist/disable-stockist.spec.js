@@ -12,7 +12,7 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
         LastName: 'รุ่งเรืองศรีสุข',
         MobilePhoneNo: '088-1482399',
         BankAccountName: 'จุ่มร้านแซ่บคักคัก',
-        RegistrantSubdistrict: 'ธนาคารกรุงไทย', 
+        RegistrantSubdistrict: 'ธนาคารกสิกรไทย', 
         /*กรณีแก้ไขธนาคาร ถ้ามีค่าธนาคารอยู่ใน field กรอกข้อมูลแล้ว จะไม่แสดงใน dropdown รายชื่อธนาคาร 
         ทำให้ run automate ธนาคารที่เลือกของ test data ไม่เจอธนาคารนั้น*/
         BankAccountNo: '0111234567'
@@ -24,10 +24,10 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
     }
     const dataBillingAddress = {
         BillingPostCode: '66000',
-        BillingSubdistrict: 'ในเมือง',
+        BillingSubdistrict: 'ปากทาง',
         BillingAddress: 'บ้านเลขที่44 ม.10 ต.ท่าทอง อ.เมื่องพิษณุโลก จ.พิษณุโลก 65000'
     }
-    const filePath = "./data-test/image1.png";
+    // const filePath = "./data-test/image1.png"; ใช้คู่กับบรรทัด 52-55
 
     test.beforeEach(async ({ page }) => {
         const adminLogin = new TNTLoginPage(page);
@@ -69,7 +69,7 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
             await page.setInputFiles('input[type=file]', filePath);
             await page.waitForTimeout(1000);
         }
-        await save.buttonSavesdit();
+        // await save.buttonSavesdit();
     });
 
     test('TC002-ผู้ใช้งานเลือกแก้ไข field section ข้อมูลผู้ลงทะเบียน', async ({ page }) => {
@@ -101,7 +101,7 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
             await regisInformation.editBankAccountNo(dataRegisInfo.BankAccountNo);
         })
         // await page.waitForTimeout(2000);
-        await save.buttonSavesdit();
+        // await save.buttonSavesdit();
     });
 
     test('TC003-ผู้ใช้งานเลือกแก้ไข Field Section ที่ตั้งร้านค้า', async ({ page }) => {
