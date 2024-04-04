@@ -13,8 +13,12 @@ exports.TNTEditPage = class TNTEditPage {
         this.fieldLastName = page.getByPlaceholder('กรอกนามสกุล');
         this.fieldMobilePhoneNo = page.getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือ');
         this.fieldBankAccountName = page.getByPlaceholder('กรอกชื่อบัญชีรับเงิน');
-        // this.fieldBankServiceProvider = page.getByRole('option', { name: `${registrantSubdistrict}`, exact: true });
-        this.fieldBankServiceProvider = page.locator('[name=code]').getByRole('combobox'); 
+        this.fieldBankServiceProvider = page.locator('[name=code]').getByRole('combobox');
+        this.fieldBankAccountNo = page.getByPlaceholder('กรอกเลขที่บัญชีรับเงิน');
+        this.fieldPostCode = page.locator('#postCode');
+        this.fieldAddress = page.locator('#address');
+        this.buttoncheck = page.getByRole('checkbox').check();
+        this.buttonuncheck = page.getByRole('checkbox').uncheck();
         // this.buttonFilterTumbol = page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]`);
     }
     async editStoreName(StoreName) {
@@ -44,19 +48,29 @@ exports.TNTEditPage = class TNTEditPage {
         await this.fieldBankAccountName.fill(BankAccountName);
         await expect(this.fieldBankAccountName).toHaveValue(BankAccountName);
     }
-    // async editBankServiceProvider(BankServiceProvider) {
-    //     const regisInformation = page.locator('[name=code]').getByRole('combobox').click();
-    //     await regisInformation.fieldBankServiceProvider.fill(BankServiceProvider);
-    //     // await this.fieldBankServiceProvider.fill(BankServiceProvider);
-    // }
-    async editBankServiceProvider(BankServiceProvider) {
+    async editBankServiceProvider(RegistrantSubdistrict) {
         await this.fieldBankServiceProvider.click();
-        await page.getByRole('option', { name: `${BankServiceProvider}`, exact: true }).click();
-        // await this.fieldBankServiceProvider.fill(BankServiceProvider);
-        // await expect(this.fieldBankServiceProvider).toHaveValue(BankServiceProvider);
+        await this.page.getByRole('option', { name: RegistrantSubdistrict, exact: true }).click();
     }
-    
+    async editBankAccountNo(BankAccountNo) {
+        await this.fieldBankAccountNo.fill(BankAccountNo);
+        await expect(this.fieldBankAccountNo).toHaveValue(BankAccountNo);
+    }
+    async editPostCode(PostCode) {
+        await this.fieldPostCode.fill(PostCode);
+        await expect(this.fieldPostCode).toHaveValue(PostCode);
+    }
+    async editAddress(Address) {
+        await this.fieldAddress.fill(Address);
+        await expect(this.fieldAddress).toHaveValue(Address);
+    }
+    async checkbox() {
+        if (!this.buttoncheck) {
+            // await this.page.waitForTimeout(1000);
+            await this.buttonuncheck.check();
+        }
 
+    }
     // async selectButtonFilterTumbol() {
     //     await expect(this.buttonFilterTumbol).toBeVisible();
     //     await this.buttonFilterTumbol.click();

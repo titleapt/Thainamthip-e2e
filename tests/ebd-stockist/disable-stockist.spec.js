@@ -4,17 +4,23 @@ const { users } = require('../../data-test/data.json');
 const { TNTEditPage } = require('../../pageObject/tnt-edit-page');
 
 test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร้านค้าได้สำเร็จ', async () => {
-    const registerinfo = {
+    const dataRegisInfo = {
         StoreName: 'จุ่มร้านแซ่บคักคัก',
         RegisteredName: 'บริษัท เดอะบาร์บีคิวพลาซ่า จำกัด',
         TaxID: '2-1266-21023-18-4',
         FirstName: 'ธนาถอน',
         LastName: 'รุ่งเรืองศรีสุข',
         MobilePhoneNo: '088-1482399',
-        bank: 'ธนาคารกรุงไทย',
         BankAccountName: 'จุ่มร้านแซ่บคักคัก',
-        RegistrantSubdistrict: 'ธนาคารกรุงไทย',
+        RegistrantSubdistrict: 'ธนาคารทหารไทยธนชาต',
+        BankAccountNo: '0111234567'
     };
+    const dataStoreAddress = {
+        PostCode: '10310',
+        Subdistrict: 'สามเสนนอก',
+        Address: 'บ้านเลขที่ 10 หมู่ 3 ต.บ้านบ่อ เขตห้วยขวาง กรุงเทพมหานคร 10310'
+    }
+
     test.beforeEach(async ({ page }) => {
         const adminLogin = new TNTLoginPage(page);
 
@@ -58,108 +64,60 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
             // await page.waitForTimeout(500);
         }
     });
-    test('เทส Object', async ({ page }) => {
+    test('TC002-ผู้ใช้งานเลือกแก้ไข field section ข้อมูลผู้ลงทะเบียน', async ({ page }) => {
         const regisInformation = new TNTEditPage(page);
 
 
         await test.step('แก้ไขชื่อร้านค้า', async () => {
-            await regisInformation.editStoreName(registerinfo.StoreName);            
+            await regisInformation.editStoreName(dataRegisInfo.StoreName);            
         })
         await test.step('แก้ไขชื่อที่จดทะเบียน', async () => {
-            await regisInformation.editRegisteredName(registerinfo.RegisteredName);
+            await regisInformation.editRegisteredName(dataRegisInfo.RegisteredName);
         })
         await test.step('แก้ไขเลขประจําตัวผู้เสียภาษี', async () => {
-            await regisInformation.editTaxID(registerinfo.TaxID);
+            await regisInformation.editTaxID(dataRegisInfo.TaxID);
         })
         await test.step('แก้ชื่อและนามสกุล', async () => {
-            await regisInformation.editFirstNameAndLastName(registerinfo.FirstName, registerinfo.LastName);
+            await regisInformation.editFirstNameAndLastName(dataRegisInfo.FirstName, dataRegisInfo.LastName);
         })
         await test.step('แก้ไขหมายเลขโทรศัพท์มือถือ', async () => {
-            await regisInformation.editMobilePhoneNo(registerinfo.MobilePhoneNo);
+            await regisInformation.editMobilePhoneNo(dataRegisInfo.MobilePhoneNo);
         })
         await test.step('แก้ไขชื่อบัญชีรับเงิน', async () => {
-            await regisInformation.editBankAccountName(registerinfo.BankAccountName);
+            await regisInformation.editBankAccountName(dataRegisInfo.BankAccountName);
         })
-        await test.step('แก้ไขธนาคารบัญชีรับเงิน "ธนาคารทหารไทยธนชาต"', async () => {
-            await regisInformation.editBankServiceProvider(registerinfo.RegistrantSubdistrict);
+        await test.step('แก้ไขธนาคารบัญชีรับเงิน', async () => {
+            await regisInformation.editBankServiceProvider(dataRegisInfo.RegistrantSubdistrict);
+        })
+        await test.step('แก้ไขเลขบัญชีบัญชีรับเงิน', async () => {
+            await regisInformation.editBankAccountNo(dataRegisInfo.BankAccountNo);
         })
         await page.waitForTimeout(2000);
     });
-    test('TC01-ผู้ใช้งานเลือกแก้ไขโลโก้ร้านค้า', async ({ page }) => {
-        const regisInformation = new TNTEditPage(page);
-        await page.waitForTimeout(1000);
-        await test.step('แก้ไขธนาคารบัญชีรับเงิน "ธนาคารทหารไทยธนชาต"', async () => {
-            await regisInformation.editBankServiceProvider(registerinfo.RegistrantSubdistrict);
-        })
-        await page.waitForTimeout(2000);
-    })
 
-    test('TC002-ผู้ใช้งานเลือกแก้ไข field section ข้อมูลผู้ลงทะเบียน', async ({ page }) => {
-        // await test.step('แก้ไขชื่อร้านค้า', async () => {
-        //     await page.getByText('ข้อมูลร้านค้า').click();
-        //     await page.waitForTimeout(500);    // รอ 0.5 วินาที
-        //     await page.getByPlaceholder('กรอกชื่อร้านค้า').fill('จุ่มร้านแซ่บคัก');
-        //     await expect(page.getByPlaceholder('กรอกชื่อร้านค้า')).toHaveValue('จุ่มร้านแซ่บคัก');
-        // });
-
-        // await test.step('แก้ไขชื่อที่จดทะเบียน', async () => {
-        //     await page.getByPlaceholder('กรอกชื่อที่จดทะเบียน').fill('บริษัท เดอะบาร์บีคิวพลาซ่า จำกัด');
-        //     await expect(page.getByPlaceholder('กรอกชื่อที่จดทะเบียน')).toHaveValue('บริษัท เดอะบาร์บีคิวพลาซ่า จำกัด');
-        // });
-
-        // await test.step('แก้ไขเลขประจำตัวผู้เสียภาษีอากร', async () => {
-        //     await page.getByPlaceholder('กรอกเลขประจำตัวผู้เสียภาษีอากร').fill('2-1266-21023-18-4');
-        //     await expect(page.getByPlaceholder('กรอกเลขประจำตัวผู้เสียภาษีอากร')).toHaveValue('2-1266-21023-18-4');
-        // });
-
-        // await test.step('แก้ไขชื่อ', async () => {
-        //     await page.getByPlaceholder('กรอกชื่อ', { exact: true }).fill('ธนาถอน');
-        //     await expect(page.getByPlaceholder('กรอกชื่อ', { exact: true })).toHaveValue('ธนาถอน');
-        // });
-
-        // await test.step('แก้ไขนามสกุล', async () => {
-        //     await page.getByPlaceholder('กรอกนามสกุล').fill('ณ กรุงธนบุรี');
-        //     await expect(page.getByPlaceholder('กรอกนามสกุล')).toHaveValue('ณ กรุงธนบุรี');
-        // });
-
-        // await test.step('แก้ไขหมายเลขโทรศัพท์มือถือ', async () => {
-        //     await page.getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือ').fill('088-1482399');
-        //     await expect(page.getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือ')).toHaveValue('088-1482399');
-        // });
-
-        // await test.step('ชื่อบัญชีรับเงิน', async () => {
-        //     await page.getByPlaceholder('กรอกชื่อบัญชีรับเงิน').fill('จุ่มร้านแซ่บคัก');
-        //     await expect(page.getByPlaceholder('กรอกชื่อบัญชีรับเงิน')).toHaveValue('จุ่มร้านแซ่บคัก');
-        // });
-
-        await test.step('ธนาคารบัญชีรับเงิน "ธนาคารทหารไทยธนชาต"', async () => {
-            await page.getByTitle('Clear all').first().click();
-            await page.locator('.ng-arrow-wrapper').first().click();    //+++++++++++++++++++++++++++++
-            await page.getByRole('option', { name: 'ธนาคารทหารไทยธนชาต' }).click(); //++++++++++++++++++++++++
-        });
-
-        await test.step('เลขบัญชีบัญชีรับเงิน', async () => {
-            await page.getByPlaceholder('กรอกเลขที่บัญชีรับเงิน').fill('0111234567');
-            await expect(page.getByPlaceholder('กรอกเลขที่บัญชีรับเงิน')).toHaveValue('0111234567');
-        });
-    });
     test('TC003-ผู้ใช้งานเลือกแก้ไข Field Section ที่ตั้งร้านค้า', async ({ page }) => {
+        const storeAddress = new TNTEditPage(page);
+
         await test.step('รหัสไปรษณีย์ ตำบล อำเภอ จังหวัด', async () => {
-            await page.waitForTimeout(500);  // รอ 0.5 วินาที
-            await page.locator('#postCode').fill('66000');
-            await expect(page.locator('#postCode')).toHaveValue('66000');
+            await storeAddress.editPostCode(dataStoreAddress.PostCode);
         });
         await test.step('ที่อยู่', async () => {
-            await page.locator('#address').fill('11/1 ต.บ้านบ่อ อ.เมือง จ.พิจิตร');
+            await storeAddress.editAddress(dataStoreAddress.Address);
         });
-    });
-    test('TC004-ผู้ใช้งานเลือกแก้ไข Field Section ที่อยู่สำหรับการเรียกเก็บเงินโดยไม่อิงตามที่ตั้งร้านค้า', async ({ page }) => {
-        const Checkbox = await page.getByRole('checkbox').count();
         await page.waitForTimeout(2000);
+    });
 
-        if (Checkbox > 0) {
-            await page.getByRole('checkbox').uncheck();
-        }
+    test('TC004-ผู้ใช้งานเลือกแก้ไข Field Section ที่อยู่สำหรับการเรียกเก็บเงินโดยไม่อิงตามที่ตั้งร้านค้า', async ({ page }) => {
+        const billingAddress = new TNTEditPage(page);
+        await test.step('ที่อยู่สำหรับการเรียกเก็บเงินโดยไม่อิงตามที่ตั้งร้านค้า', async () => {
+            await billingAddress.checkbox();
+        })
+        // const Checkbox = await page.getByRole('checkbox').count();
+        // await page.waitForTimeout(2000);
+
+        // if (Checkbox > 0) {
+        //     await page.getByRole('checkbox').uncheck();
+        // }
  
         await test.step('ที่อยู่สำหรับการเรียกเก็บเงิน', async () => {
             await page.locator('#billingPostCode').fill('65000');
