@@ -1,7 +1,8 @@
-xconst { test, expect } = require("@playwright/test");
+const { test, expect } = require("@playwright/test");
 const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
 const { TNTCreateRetail } = require("../../pageObject/create-retailer");
 const { users } = require("../../data-test/data.json");
+
 
 const testData_1 = {
   ShopName: "COcocake",
@@ -34,10 +35,10 @@ const testData_1 = {
 //     users.adminERD.password
 //   );
 
-test.describe("User สามารถสร้างร้านค้าได้ สำเร็จ", async () => {
+test.describe("ตรวจสอบการเพิ่มที่อยู่ โดยใส่รหัสไปษณีย์ได้", async () => {
   test("ALL test", async ({ page }) => {
     //1
-    await test.step("ERD เลือก 'สถานะเป็น ดำเนินการ/ดราฟท์' และกรอก ข้อมูลบางส่วน", async () => {
+    await test.step("User สามารถกรอกหรัสไปษณีย์เพื่อ Filter ตำบลได้", async () => {
       const adminLogin = new TNTLoginPage(page);
 
       await adminLogin.gotoLoginAdminPage();
@@ -49,31 +50,11 @@ test.describe("User สามารถสร้างร้านค้าได
       const createRetailer = new TNTCreateRetail(page);
       await createRetailer.gotoCreateRePage();
       await createRetailer.selectPending();
-      await createRetailer.fillRetailerInfo(
-        testData_1.ShopName,
-        testData_1.firstName,
-        testData_1.lastName,
-        testData_1.idTax,
-        testData_1.mobileNo,
-        testData_1.mobileSec,
-        testData_1.email
-      );
-      await createRetailer.fillStoreInfo(
-        testData_1.cusType,
-        testData_1.storeType,
-        testData_1.openHours,
-        testData_1.openMin,
-        testData_1.closeH,
-        testData_1.closeM
-      );
-      await createRetailer.fillAddress1Info(
-        testData_1.postCode,
-        testData_1.subdistrict,
-        testData_1.address
-      );
-      await createRetailer.chooseSameAd();
-      await createRetailer.subMitNew();
-      await createRetailer.backToHomePAge();
+      await createRetailer.fillPostCode_1('74110');
+      await createRetailer.fillSubdistrict_1();
+      await test.expect(page).toHaveTitle('คลองมะเดื่อ');
+    //   await createRetailer.fillSubdistrict_1('คลองมะเดื่อ');
+    //   await expect(f)
     });
    
   });

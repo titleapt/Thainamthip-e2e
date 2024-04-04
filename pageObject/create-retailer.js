@@ -141,6 +141,18 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await this.page.getByRole('option', { name: subdis }).click();
     await this.address1.fill(address);
   }
+  async fillPostCode_1(posecode) {
+    await this.poCode1.fill(posecode);
+    await this.poCode1.press("Enter");
+  
+  }
+  async fillSubdistrict_1() {
+    await this.subDistrict.click();
+    await this.page.getByText("ที่อยู่สำหรับการจัดส่ง").click();
+    await this.subDistrict.click();
+    // await this.page.getByRole('option', { name: subdis }).click();
+  
+  }
   async chooseSameAd() {
     await this.checkAddress.check();
   }
