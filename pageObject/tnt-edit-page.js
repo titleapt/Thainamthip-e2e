@@ -79,8 +79,10 @@ exports.TNTEditPage = class TNTEditPage {
         await expect(this.fieldAddress).toHaveValue(Address);
     }
     async checkbox(BillingPostCode) {
-        const Checkbox = await this.buttoncheck.count();
-        if (Checkbox > 0) {
+        const Checkbox = await this.buttoncheck.isChecked();
+        if (Checkbox) {
+        // const Checkbox = await this.buttoncheck.count();
+        // if (Checkbox > 0) {
             await this.buttoncheck.uncheck();
         }
         await this.fieldbillingPostCode.fill(BillingPostCode);
