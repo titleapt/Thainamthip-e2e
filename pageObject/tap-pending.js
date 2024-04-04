@@ -4,7 +4,7 @@ exports.StatusPending = class StatusPending {
   constructor(page) {
     this.page = page;
     this.chooseId = page.locator(
-      "//html[1]/body[1]/app-root[1]/app-layout-main[1]/div[1]/div[1]/div[1]/app-list[1]/div[2]/div[2]/app-datatable[1]/div[1]/table[1]/tbody[1]/tr[1]/td[6]/div[1]/button[1]/i[1]"
+      "//html/body/app-root/app-layout-main/div/div/div/app-list/div[2]/div[2]/app-datatable/div[1]/table/tbody/tr[1]/td[6]/div/button[1]"
     );
     this.selectStatus = page.getByTestId('status').getByRole('combobox');
     this.selectApprove = page.getByRole('option', { name: 'อนุมัติ' });
@@ -151,5 +151,10 @@ exports.StatusPending = class StatusPending {
     await this.page.locator('app-nav-bar i').nth(2).click();
     await this.page.getByText('ออกจากระบบ').click();
     await this.page.getByRole('button', { name: 'ตกลง' }).click();
+  }
+
+  async buttonCancel(){
+    await this.page.getByTestId('cancel').click();
+    await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
   }
 };
