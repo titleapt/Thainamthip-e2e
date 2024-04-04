@@ -1,6 +1,12 @@
 const { test, expect } = require("@playwright/test");
 const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
+const { TNTDashboardPage } = require("../../pageObject/tnt-dashboard-page");
+const { TNTEditPage } = require("../../pageObject/tnt-edit-page");
 const { users } = require("../../data-test/data.json");
+
+// test.afterAll("บันทึกการตั้งค่า", async ({ page }) => {
+//   await page.getByRole("button", { name: "บันทึก" }).click();
+// });
 
 test.describe("ตรวจสอบการทำงานหน้าข้อมูลร้านค้าของผู้ใช้งาน", async () => {
   test("ไปหน้าแก้ไขข้อมูลร้านค้าด้วยไอคอนดินสอแก้ไข", async ({ page }) => {
@@ -14,13 +20,13 @@ test.describe("ตรวจสอบการทำงานหน้าข้�
     );
     await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
     await page.getByText("ทั้งหมด").click();
-    await page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[1]/td[8]/div[1]/button[1]/img[1]`).click();
+    await page
+      .locator(
+        `//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[1]/td[8]/div[1]/button[1]/img[1]`
+      )
+      .click();
     await page.locator(`//button[text()='ข้อมูลร้านค้า']`).click();
   });
-
-  // test.afterAll("บันทึกการตั้งค่า", async ({ page }) => {
-  //   await page.getByRole("button", { name: "บันทึก" }).click();
-  // });
 
   test("แก้ไขสถานะ", async ({ page }) => {
     test.step("กรณีกดใช้งาน toggle ให้เปิดการใช้งาน", async ({ page }) => {
