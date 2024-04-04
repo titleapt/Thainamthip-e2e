@@ -52,13 +52,18 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
     });
     await test.step("ตรวจสอบการกรอกข้อมูลที่ตั้งร้านค้า", async () => {
       await addStockist.inputPostCode(testData.postcode);
+      await expect(addStockist)
       await page.waitForTimeout(2000);
       await addStockist.chooseYourDistrict();
       await page.waitForTimeout(2000);
     });
-    await test.step("ตรวจสอบการกด check box เมื่อเป็นที่อยู่เดียวกัน", async () => {
-      await addStockist.checkboxSameAddress();
-      await page.waitForTimeout(2000);
+    // await test.step("ตรวจสอบการกด check box เมื่อเป็นที่อยู่เดียวกัน", async () => {
+    //   await addStockist.checkboxSameAddress();
+    //   await page.waitForTimeout(2000);
+    // });
+    await test.step("ตรวจสอบการกดปุ่มตกลงเมื่อกรอกข้อมูลครบแล้ว", async () => {
+      await addStockist.clickOkButton();
+        await page.waitForTimeout(2000);
     });
   });
 });
