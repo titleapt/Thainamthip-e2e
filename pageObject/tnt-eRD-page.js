@@ -15,7 +15,7 @@ exports.eRDrejectTab = class eRDrejectTab {
         this.StatusTH = page.getByRole('option', { name: 'อนุมัติ' });
         this.RemarkTH = page.getByPlaceholder('แสดงความคิดเห็น');
         this.NameTH = page.getByPlaceholder('กรอกชื่อร้านค้า');
-        this.FirstNameTH = page.getByTestId('firstName').getByPlaceholder('กรอกชื่อ');
+        this.FirstNameTH = page.getByTestId('firstName').getByPlaceholder('กรอกชื่อ'); 
 
     }
 
@@ -88,7 +88,7 @@ exports.eRDrejectTab = class eRDrejectTab {
 
     async gotoEditAddress() {
 
-        await page.getByTestId('postCode').getByPlaceholder('Post Code').click();
+        await this.page.getByTestId('postCode').getByPlaceholder('Post Code').click();
         await page.getByTestId('postCode').getByPlaceholder('Post Code').fill('20000');
         await page.getByTestId('subdistrict').getByRole('textbox').click();
         await page.getByRole('option', { name: 'บ้านโขด' }).click();
