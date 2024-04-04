@@ -16,8 +16,7 @@ test.describe("ตรวจสอบการทำหน้าข้อมู�
       );
       await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
       await page.getByText("ทั้งหมด").click();
-      await page
-        .locator(
+      await page.locator(
           `//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[1]/td[8]/div[1]/button[1]/img[1]`
         )
         .click();
