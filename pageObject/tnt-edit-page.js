@@ -16,10 +16,10 @@ exports.TNTEditPage = class TNTEditPage {
         this.fieldBankServiceProvider = page.locator('[name=code]').getByRole('combobox');
         this.fieldBankAccountNo = page.getByPlaceholder('กรอกเลขที่บัญชีรับเงิน');
         this.fieldPostCode = page.locator('#postCode');
+        this.fieldSubdistrict = page.locator('[name=subdistrict]').getByRole('combobox');
         this.fieldAddress = page.locator('#address');
         this.buttoncheck = page.getByRole('checkbox');
-        this.billingPostCode = page.locator('#billingPostCode');
-        // this.buttonuncheck = page.getByRole('checkbox'); else {
+        this.fieldbillingPostCode = page.locator('#billingPostCode');
         
     }
         
@@ -52,7 +52,7 @@ exports.TNTEditPage = class TNTEditPage {
         await this.fieldBankAccountName.fill(BankAccountName);
         await expect(this.fieldBankAccountName).toHaveValue(BankAccountName);
     }
-    async editBankServiceProvider(RegistrantSubdistrict) {
+    async editBankServiceProvider(RegistrantSubdistrict) {  // ตัวอย่าง RegistrantSubdistrict = ธนาคารทหารไทยธนชาต
         await this.fieldBankServiceProvider.click();
         await this.page.getByRole('option', { name: RegistrantSubdistrict, exact: true }).click();
     }
@@ -64,18 +64,20 @@ exports.TNTEditPage = class TNTEditPage {
         await this.fieldPostCode.fill(PostCode);
         await expect(this.fieldPostCode).toHaveValue(PostCode);
     }
+    async editSubdistrict(Subdistrict) {    // ตัวอย่าง Subdistrict = สามเสนนอก
+        await this.fieldSubdistrict.click();
+        await this.page.getByRole('option', { name: Subdistrict, exact: true }).click();
+    }
     async editAddress(Address) {
         await this.fieldAddress.fill(Address);
         await expect(this.fieldAddress).toHaveValue(Address);
     }
-    async checkbox() {
-        const checked = this.buttoncheck.isChecked();
-        if (!checked) {
-            // await this.page.waitForTimeout(1000);
-            await this.billingPostCode.fill('65000');
-        } else {
-            await this.buttoncheck.check();
+    async checkbox(BillingPostCode) {
+        const Checkbox = await this.buttoncheck.count();
+        if (Checkbox > 0) {
+            await this.buttoncheck.uncheck();
         }
+        await this.fieldbillingPostCode.fill(BillingPostCode);
     
     // async selectButtonFilterTumbol() {
     //     await expect(this.buttonFilterTumbol).toBeVisible();

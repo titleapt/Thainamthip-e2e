@@ -16,9 +16,12 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
         BankAccountNo: '0111234567'
     };
     const dataStoreAddress = {
-        PostCode: '10310',
-        Subdistrict: 'สามเสนนอก',
+        PostCode: '66000',
+        Subdistrict: 'ในเมือง',
         Address: 'บ้านเลขที่ 10 หมู่ 3 ต.บ้านบ่อ เขตห้วยขวาง กรุงเทพมหานคร 10310'
+    }
+    const dataBillingAddress = {
+        BillingPostCode: '82110',
     }
 
     test.beforeEach(async ({ page }) => {
@@ -57,7 +60,7 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
             await page.locator(`//button[text()='ลบ']`).click();           //กดปุ่มลบบน Modal
             const filePath = './../../data-test/image1.png';
             await page.setInputFiles('input[type=file]', filePath);
-            // await page.waitForTimeout(2000);
+            await page.waitForTimeout(2000);
         } else {
             const filePath = './../../data-test/image1.png';
             await page.setInputFiles('input[type=file]', filePath);
@@ -87,7 +90,7 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
             await regisInformation.editBankAccountName(dataRegisInfo.BankAccountName);
         })
         await test.step('แก้ไขธนาคารบัญชีรับเงิน', async () => {
-            await regisInformation.editBankServiceProvider(dataRegisInfo.RegistrantSubdistrict);
+            await regisInformation.editBankServiceProvider(dataRegisInfo.RegistrantSubdistrict); //ชื่อธนาคาร
         })
         await test.step('แก้ไขเลขบัญชีบัญชีรับเงิน', async () => {
             await regisInformation.editBankAccountNo(dataRegisInfo.BankAccountNo);
@@ -100,6 +103,7 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
 
         await test.step('รหัสไปรษณีย์ ตำบล อำเภอ จังหวัด', async () => {
             await storeAddress.editPostCode(dataStoreAddress.PostCode);
+            await storeAddress.editSubdistrict(dataStoreAddress.Subdistrict);
         });
         await test.step('ที่อยู่', async () => {
             await storeAddress.editAddress(dataStoreAddress.Address);
@@ -110,8 +114,10 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
     test('TC004-ผู้ใช้งานเลือกแก้ไข Field Section ที่อยู่สำหรับการเรียกเก็บเงินโดยไม่อิงตามที่ตั้งร้านค้า', async ({ page }) => {
         const billingAddress = new TNTEditPage(page);
         await test.step('ที่อยู่สำหรับการเรียกเก็บเงินโดยไม่อิงตามที่ตั้งร้านค้า', async () => {
-            await billingAddress.checkbox();
+            await billingAddress.checkbox(dataBillingAddress.BillingPostCode);
         })
+
+        await page.waitForTimeout(2000);
         // const Checkbox = await page.getByRole('checkbox').count();
         // await page.waitForTimeout(2000);
 
