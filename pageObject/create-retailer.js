@@ -116,6 +116,9 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
   async checkErrorTx(text) {
     await expect(this.page.getByText(text)).toBeVisible();
   }
+  async checkErrorById(id,text) {
+    await expect(this.page.getByTestId(id).getByText(text)).toBeVisible();
+  }
   async fillMoblieSec(mobliesec) {
     await this.moblieSecTH.fill(mobliesec);
   }
@@ -183,6 +186,9 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await this.poCode1.press("Enter");
   
   }
+  async dorpDownEmpty(a,b){
+    await expect(this.page.getByTestId(a).getByRole(b)).toBeEmpty();
+  }
   async fillSubDistrict_1(subdis) {
     await this.subDistrict.click();
     await this.page.getByText("ที่อยู่สำหรับการจัดส่ง").click();
@@ -198,7 +204,7 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await expect(this.page.getByRole('option', { name: a })).toBeVisible();
     await this.page.getByText("ที่อยู่สำหรับการจัดส่ง").click();
   }
-  async filterByDistrict(a,b) {
+  async checkFilterByDistrict(a,b) {
     await expect(this.page.locator('//*[@id="district"]')).toHaveValue(a);
     await expect(this.page.locator('//*[@id="province"]')).toHaveValue(b);
   }
