@@ -107,6 +107,18 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await this.moblieSecTH.fill(mobliesec);
     await this.emailTH.fill(email);
   }
+  async fillidTax(idtax) {
+    await this.idTaxTH.fill(idtax);
+  }
+  async fillMoblie(moblie) {
+    await this.moblieTH.fill(moblie);
+  }
+  async fillMoblieSec(mobliesec) {
+    await this.moblieSecTH.fill(mobliesec);
+  }
+  async fillEmail(email) {
+    await this.emailTH.fill(email);
+  }
   async fillStoreInfo(custype, storetype, startHour, startMin, endhours, endmin) {
     //ประเภทลูกค้า
     await this.dropCus.click();
@@ -141,18 +153,33 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await this.page.getByRole('option', { name: subdis }).click();
     await this.address1.fill(address);
   }
+
   async fillPostCode_1(posecode) {
     await this.poCode1.fill(posecode);
     await this.poCode1.press("Enter");
   
   }
-  async fillSubdistrict_1() {
+  async fillSubDistrict_1(subdis) {
     await this.subDistrict.click();
     await this.page.getByText("ที่อยู่สำหรับการจัดส่ง").click();
     await this.subDistrict.click();
-    // await this.page.getByRole('option', { name: subdis }).click();
+    await this.page.getByRole('option', { name: subdis }).click();
   
   }
+  async fillAddress_1(address) {
+    await this.address1.fill(address);
+  }
+  async checkFilterSubdistrict(a) {
+    await this.subDistrict.click();
+    await expect(this.page.getByRole('option', { name: a })).toBeVisible();
+    await this.page.getByText("ที่อยู่สำหรับการจัดส่ง").click();
+  }
+  async filterByDistrict(a,b) {
+    await expect(this.page.locator('//*[@id="district"]')).toHaveValue(a);
+    await expect(this.page.locator('//*[@id="province"]')).toHaveValue(b);
+  }
+
+  
   async chooseSameAd() {
     await this.checkAddress.check();
   }

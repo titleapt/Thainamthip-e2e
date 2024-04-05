@@ -49,13 +49,74 @@ test.describe("ตรวจสอบการเพิ่มที่อยู�
 
       const createRetailer = new TNTCreateRetail(page);
       await createRetailer.gotoCreateRePage();
-      await createRetailer.selectPending();
+      await createRetailer.selectApprove();
       await createRetailer.fillPostCode_1('74110');
-      await createRetailer.fillSubdistrict_1();
-      await test.expect(page).toHaveTitle('คลองมะเดื่อ');
-    //   await createRetailer.fillSubdistrict_1('คลองมะเดื่อ');
-    //   await expect(f)
+      await createRetailer.checkFilterSubdistrict('คลองมะเดื่อ');
+    //   await createRetailer.checkFilterSubdistrict('บางยาง');
+    //   await createRetailer.checkFilterSubdistrict('ตลาดกระทุ่มแบน');
+    //   await createRetailer.checkFilterSubdistrict('สวนหลวง');
+
     });
+    await test.step("User ไม่สามารถเพิ่มเลขภาษีอากรน้อยกว่า 13 หลักได้", async () => {
+       
+        const createRetailer = new TNTCreateRetail(page);
+        // await createRetailer.gotoCreateRePage();
+        // await createRetailer.selectPending();
+        await createRetailer.fillidTax('123');
+        // await createRetailer.subMitNew();
+        
+      
+      });
+      await test.step("User ไม่สามารถเพิ่มหมายเลขโทรศัพท์น้อยกว่า 10 หลักได้", async () => {
+       
+        const createRetailer = new TNTCreateRetail(page);
+        // await createRetailer.gotoCreateRePage();
+        // await createRetailer.selectPending();
+        await createRetailer.fillMoblie('09000');
+        // await createRetailer.subMitNew();
+        
+      
+      });
+      await test.step("User ไม่สามารถเพิ่มหมายเลขโทรศัพท์สำรองน้อยกว่า 10 หลักได้", async () => {
+       
+        const createRetailer = new TNTCreateRetail(page);
+        // await createRetailer.gotoCreateRePage();
+        // await createRetailer.selectPending();
+        await createRetailer.fillMoblieSec('08123');
+        // await createRetailer.subMitNew();
+      });
+    //   await test.step("User ไม่สามารถกรอกหมายเลขโทรศัพท์ซ้ำเบอร์ที่มีอยู่ในระบบได้", async () => {
+       
+    //     const createRetailer = new TNTCreateRetail(page);
+    //     // await createRetailer.gotoCreateRePage();
+    //     // await createRetailer.selectPending();
+    //     await createRetailer.fillMoblie('0812');
+    //     // await createRetailer.subMitNew();
+        
+      
+    //   });
+    await test.step("User ไม่สามารถเพิ่มอีเมลไม่ถูกต้อง", async () => {
+       
+        const createRetailer = new TNTCreateRetail(page);
+        // await createRetailer.gotoCreateRePage();
+        // await createRetailer.selectPending();
+        await createRetailer.fillEmail('jjjjj');
+        await createRetailer.subMitNew();
+      });
+
+    //2
+    // await test.step("User สามารถเลือกตำบล เพื่อ auto fill อำเภอและจังหวัดได้", async () => {
+       
+    //     const createRetailer = new TNTCreateRetail(page);
+    //     // await createRetailer.gotoCreateRePage();
+    //     // await createRetailer.selectPending();
+    //     await createRetailer.fillPostCode_1('74110');
+    //     await createRetailer.fillSubDistrict_1('คลองมะเดื่อ');
+    //     await createRetailer.filterByDistrict('กระทุ่มแบน','สมุทรสาคร');
+      
+    //   });
+     
+
    
   });
 });
