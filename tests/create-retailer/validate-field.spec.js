@@ -36,7 +36,7 @@ const testData_1 = {
 //   );
 
 test.describe("ตรวจสอบการเพิ่มที่อยู่ โดยใส่รหัสไปษณีย์ได้", async () => {
-  test("ALL test", async ({ page }) => {
+  test("Check Validate Field & Auto Field", async ({ page }) => {
     //1
     await test.step("User สามารถกรอกหรัสไปษณีย์เพื่อ Filter ตำบลได้", async () => {
       const adminLogin = new TNTLoginPage(page);
@@ -105,16 +105,16 @@ test.describe("ตรวจสอบการเพิ่มที่อยู�
       });
 
     //2
-    // await test.step("User สามารถเลือกตำบล เพื่อ auto fill อำเภอและจังหวัดได้", async () => {
+    await test.step("User สามารถเลือกตำบล เพื่อ auto fill อำเภอและจังหวัดได้", async () => {
        
-    //     const createRetailer = new TNTCreateRetail(page);
-    //     // await createRetailer.gotoCreateRePage();
-    //     // await createRetailer.selectPending();
-    //     await createRetailer.fillPostCode_1('74110');
-    //     await createRetailer.fillSubDistrict_1('คลองมะเดื่อ');
-    //     await createRetailer.filterByDistrict('กระทุ่มแบน','สมุทรสาคร');
+        const createRetailer = new TNTCreateRetail(page);
+        // await createRetailer.gotoCreateRePage();
+        // await createRetailer.selectPending();
+        await createRetailer.fillPostCode_1('74110');
+        await createRetailer.fillSubDistrict_1('คลองมะเดื่อ');
+        await createRetailer.filterByDistrict('กระทุ่มแบน','สมุทรสาคร');
       
-    //   });
+      });
      
 
    

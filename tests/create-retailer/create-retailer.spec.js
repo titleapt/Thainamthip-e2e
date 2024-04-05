@@ -34,8 +34,8 @@ const testData_1 = {
 //     users.adminERD.password
 //   );
 
-test.describe("User สามารถสร้างร้านค้าได้ สำเร็จ", async () => {
-  test("ALL test", async ({ page }) => {
+test.describe("Case : User สามารถสร้างร้านค้าได้ สำเร็จ", async () => {
+  test("User สามารถสร้างร้านค้าได้ สำเร็", async ({ page }) => {
     //1
     await test.step("ERD เลือก 'สถานะเป็น ดำเนินการ/ดราฟท์' และกรอก ข้อมูลบางส่วน", async () => {
       const adminLogin = new TNTLoginPage(page);
