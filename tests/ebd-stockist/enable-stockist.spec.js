@@ -3,7 +3,7 @@ const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
 const { users } = require("../../data-test/data.json");
 const { TNTEditPage } = require("../../pageObject/tnt-edit-page");
 
-const testData = {
+const dataInformation = {
     shopName: 'ร้านนี้รวย',
     registeredName: 'ร้านนี้รวย',
     taxId: '1-1111-11111-11-1',
@@ -13,9 +13,16 @@ const testData = {
     bankAccountName: 'มารวย',
     bank: 'ธนาคารกรุงไทย',
     bankAccountNo: '1110001111',
-    registrantPostCode: '10400',
-    registrantSubdistrict: 'ดินแดง',
-    registrantAddress: '11111',
+}
+const dataShopAddress = {
+    shopPostCode: '10400',
+    shopSubdistrict: 'ดินแดง',
+    shopAddress: '11111',
+}
+const dataBillingAddress = {
+    billngPostcode: '10400',
+    billngSubdistrict: 'ดินแดง',
+    billingAddress: '11111',
 }
 test.beforeEach('เข้าสู่ระบบด้วย eBD ได้สำเร็จ', async ({ page }) => {
     const login = new TNTLoginPage(page);
@@ -29,39 +36,43 @@ test.beforeEach('เข้าสู่ระบบด้วย eBD ได้ส�
 
 test.describe('ผู้ใช้งานสามารถแก้ไขข้อมูลร้านค้าส่งได้สำเร็จ', async () => {
     test('ผู้ใช้งานต้องการแก้ไขข้อมูลร้านค้าส่ง', async ({ page }) => {
-        const editStockist = new TNTEditPage(page);
+        const InformationStockist = new TNTEditPage(page);
         await test.step('กดปุ่มแก้ไขที่หน้ารายการ', async () => {
             await page.locator(`(//div[@class='tab-section']//div)[1]`).click();
             await page.waitForTimeout(500);    // รอ 0.5 วินาที
             await page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[6]/td[8]/div[1]/button[1]/img[1]`).click();
         });
 
-    await test.step("แก้ไขข้อมูลการสร้างบัญชี Aura", async () => {
-      // await page.locator(`//img[@src='assets/icons/SVG/Trash.svg']`).click();
-      // await page.locator(`//button[text()='ลบ']`).click();
-      const filePath = "./../../data-test/upload-file.png";
-      await page.setInputFiles("input[type=file]", filePath);
-      await page.waitForTimeout(5000);
-    });
+        await test.step("แก้ไขข้อมูลการสร้างบัญชี Aura", async () => {
+            // await page.locator(`//img[@src='assets/icons/SVG/Trash.svg']`).click();
+            // await page.locator(`//button[text()='ลบ']`).click();
+            const filePath = "./../../data-test/upload-file.png";
+            await page.setInputFiles("input[type=file]", filePath);
+            await page.waitForTimeout(5000);
+        });
 
         await test.step('แก้ไขข้อมูลผู้ลงทะเบียน', async () => {
-            await editStockist.editStoreName(testData.shopName);
-            await editStockist.editRegisteredName(testData.registeredName);
-            await editStockist.editTaxID(testData.taxId);
-            await editStockist.editFirstNameAndLastName(testData.firstName, testData.lastName);
-            await editStockist.editMobilePhoneNo(testData.phoneNumber);
-            await editStockist.editBankAccountName(testData.bankAccountName);
-            await editStockist.editBankServiceProvider(testData.bank);
-            await editStockist.editBankAccountNo(testData.bankAccountNo);
+            await InformationStockist.editStoreName(dataInformation.shopName);
+            await InformationStockist.editRegisteredName(dataInformation.registeredName);
+            await InformationStockist.editTaxID(dataInformation.taxId);
+            await InformationStockist.editFirstNameAndLastName(dataInformation.firstName, dataInformation.lastName);
+            await InformationStockist.editMobilePhoneNo(dataInformation.phoneNumber);
+            await InformationStockist.editBankAccountName(dataInformation.bankAccountName);
+            await InformationStockist.editBankServiceProvider(dataInformation.bank);
+            await InformationStockist.editBankAccountNo(dataInformation.bankAccountNo);
         });
 
-        await test.step('แก้ไขที่ตั้งร้านค้า', async (page) => {
-            await editStockist.editPostCode(testData.registrantPostCode);
-            await editStockist.editSubdistrict(testData.registrantSubdistrict);
-            await editStockist.editAddress(testData.registrantAddress);
+        await test.step('แก้ไขที่ตั้งร้านค้า', async () => {
+            const shopAddressStockist = new TNTEditPage(page);
+            await shopAddressStockist.editPostCode(dataShopAddress.shopPostCode);
+            await shopAddressStockist.editSubdistrict(dataShopAddress.shopSubdistrict);
+            await shopAddressStockist.editAddress(dataShopAddress.shopAddress);
         });
-        // await test.step('แก้ไขที่อยู่สำหรับการเรียกเก็บเงิน', async () => {
-
-    // });
-  });
+        await test.step('แก้ไขที่อยู่สำหรับการเรียกเก็บเงิน', async () => {
+            const billingAddressStockist = new TNTEditPage(page);
+            await billingAddressStockist.checkbox(dataBillingAddress.billngPostcode);
+            await billingAddressStockist.editbillingPostCode(dataBillingAddress.billngSubdistrict);
+            await billingAddressStockist.editbillingAddress(dataBillingAddress.billingAddress);
+        });
+    });
 });
