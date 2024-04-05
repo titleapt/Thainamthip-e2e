@@ -43,8 +43,8 @@ exports.TNTEditPage = class TNTEditPage {
   }
   async editFirstNameAndLastName(FirstName, LastName) {
     await this.fieldFirstName.fill(FirstName);
-    await this.fieldLastName.fill(LastName);
     await expect(this.fieldFirstName).toHaveValue(FirstName);
+    await this.fieldLastName.fill(LastName);
     await expect(this.fieldLastName).toHaveValue(LastName);
   }
   async editMobilePhoneNo(MobilePhoneNo) {

@@ -2,6 +2,7 @@ const { test, expect } = require('@playwright/test');
 const { TNTLoginPage } = require('../../pageObject/tnt-login-page');
 const { users } = require('../../data-test/data.json');
 const { TNTEditPage } = require('../../pageObject/tnt-edit-page');
+const { TNTDashboardPage } = require('../../pageObject/tnt-dashboard-page')
 
 test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร้านค้าได้สำเร็จ', async () => {
     const dataRegisInfo = {
@@ -31,6 +32,7 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
 
     test.beforeEach(async ({ page }) => {
         const adminLogin = new TNTLoginPage(page);
+        const gotoeditpage = new TNTDashboardPage(page);
 
         await test.step('ผู้ใช้งาน login ด้วย Role eBD', async () => {
             await adminLogin.gotoLoginAdminPage();
@@ -42,10 +44,10 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
 
         await test.step('เลือกร้านค้าที่ต้องการแก้ไขผ่าน Tab Menu ปิดการใช้งาน', async () => {
             await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
-            await page.locator(`(//div[@class='tab-section']//div)[2]`).click();
+            await gotoeditpage.gotoStockistPageEditByDisable();
             await page.waitForTimeout(500);    // รอ 0.5 วินาที
-
-            await page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[6]/td[8]/div[1]/button[1]/img[1]`).click();
+            await gotoeditpage.gotoStockistPageByEditBtn();
+        
         });
     });
 
@@ -61,11 +63,11 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
         if (await element.isVisible()) {    //ตรวจสอบว่ามีปุ่มลบไหม
             await page.locator(`//div[@class=\'del\']//img[1]`).click();       //ถ้ามี กดปุ่มลบ
             await page.locator(`//button[text()='ลบ']`).click();           //กดปุ่มลบบน Modal
-            const filePath = './data-test/image1.png';
+            const filePath = './../..data-test/image1.png';
             await page.setInputFiles('input[type=file]', filePath);
             await page.waitForTimeout(2000);
         } else {
-            const filePath = './data-test/image1.png';
+            const filePath = './../../data-test/image1.png';
             await page.setInputFiles('input[type=file]', filePath);
             await page.waitForTimeout(1000);
         }
@@ -133,7 +135,7 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
 
     });
 
-    test('TC005-ผู้ใช้งานเลือกแก้ไข Field Section อื่นๆ', async ({ page }) => {
+    test('TC005-Logout', async ({ page }) => {
         
     })
     // test.afterEach(async ({ page }) => {
