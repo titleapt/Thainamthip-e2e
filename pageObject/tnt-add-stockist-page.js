@@ -3,60 +3,84 @@ const { expect } = require("@playwright/test");
 exports.AddStockistPage = class AddStockistPage {
   constructor(page) {
     this.page = page;
-    this.button_add_stockist = page.getByText('เพิ่มร้านค้าส่ง');
-    this.input_email = page.getByPlaceholder('กรอกอีเมล');
-    this.upload_image = page.locator('//*[@id="1"]')
+    this.button_add_stockist = page.getByText("เพิ่มร้านค้าส่ง");
+    this.input_email = page.getByPlaceholder("กรอกอีเมล");
+    this.upload_logo = page.locator('//*[@id="1"]');
     this.input_store_name = page.getByPlaceholder("กรอกชื่อร้านค้า");
-    this.registered_name = page.getByPlaceholder("กรอกชื่อที่จดทะเบียน")
-    this.tax_id = page.getByPlaceholder("กรอกเลขประจำตัวผู้เสียภาษีอากร")
-    this.first_name = page.getByPlaceholder("กรอกชื่อ", { exact: true })
-    this.last_name = page.getByPlaceholder("กรอกนามสกุล")
-    this.tel_no = page.getByPlaceholder("กรอกหมายเลขโทรศัพท์มือถือ")
-    this.name_account = page.getByPlaceholder("กรอกชื่อบัญชีรับเงิน")
-    this.bank_account = page.locator('ng-value-container').filter({ hasText: /^เลือกธนาคารบัญชีรับเงิน$/ })//.first().click();
-    this.bank_name = page.getByRole("option", { name: "ธนาคารกรุงศรีอยุธยา" })
-    this.number_account = page.getByPlaceholder("กรอกเลขที่บัญชีรับเงิน")
-    // this.passcode = 
-    // this.district =
-    // this.address =
+    this.registered_name = page.getByPlaceholder("กรอกชื่อที่จดทะเบียน");
+    this.tax_id = page.getByPlaceholder("กรอกเลขประจำตัวผู้เสียภาษีอากร");
+    this.first_name = page.getByPlaceholder("กรอกชื่อ", { exact: true });
+    this.last_name = page.getByPlaceholder("กรอกนามสกุล");
+    this.tel_no = page.getByPlaceholder("กรอกหมายเลขโทรศัพท์มือถือ");
+    this.name_account = page.getByPlaceholder("กรอกชื่อบัญชีรับเงิน");
+    this.bank_account = page.locator('[name=code]').getByRole('combobox');
+    this.no_account = page.getByPlaceholder("กรอกเลขที่บัญชีรับเงิน");
+    this.post_code = page.locator("#postCode");
+    this.sub_district = page.locator('[name=subdistrict]').getByRole('combobox');
+    this.address = page.locator('#address')
+    this.checkbox_same_address = page.getByRole("checkbox");
+    this.ok_button = page.getByText('บันทึก')
   }
   async clickButtonAddStockist() {
-    await this.button_add_stockist.click(); // add
-    // await expect(page.locator('//html[1]/body[1]/app-root[1]/app-layout-main[1]/div[1]/div[1]/div[1]/app-create[1]/app-form[1]/app-form-detail[1]/form[1]/div[1]/div[1]/div[2]/div[2]/div[3]')).toHaveText('-');
+    await this.button_add_stockist.click();
   }
   async inputEmail(text) {
-    await expect(this.input_email).toBeVisible;
     await this.input_email.fill(text);
+    await expect(this.input_email).toHaveValue(text);
   }
-  async uploadImage(image) {
-    await this.upload_image.setInputFiles(image);
+  async uploadLogo(image) {
+    await this.upload_logo.setInputFiles(image);
   }
   async inputStoreName(text) {
     await this.input_store_name.fill(text);
+    await expect(this.input_store_name).toHaveValue(text);
   }
-  async inputRegisteredName(text){
+  async inputRegisteredName(text) {
     await this.registered_name.fill(text);
+    await expect(this.registered_name).toHaveValue(text);
   }
-  async inputTaxId(text){
+  async inputTaxId(text) {
     await this.tax_id.fill(text);
+    await expect(this.tax_id).toHaveValue(text);
   }
-  async inputFirstName(text){
+  async inputFirstName(text) {
     await this.first_name.fill(text);
+    await expect(this.first_name).toHaveValue(text);
   }
-  async inputLastName(text){
+  async inputLastName(text) {
     await this.last_name.fill(text);
+    await expect(this.last_name).toHaveValue(text);
   }
-  async inputTelNo(text){
+  async inputTelNo(text) {
     await this.tel_no.fill(text);
   }
-  async inputNameAccount(text){
+  async inputNameAccount(text) {
     await this.name_account.fill(text);
+    await expect(this.name_account).toHaveValue(text);
   }
-  async chooseYourBank(){
+  async chooseYourBank(bank) {
     await this.bank_account.click();
-    await this.bank_name.click();
-  }  
-  async inputNumberAccount(text){
-    await this.number_account(text)
+    await this.page.getByRole("option", { name: bank, exact: true }).click();
+  }
+  async inputNoAccount(text) {
+    await this.no_account.fill(text);
+    await expect(this.no_account).toHaveValue(text);
+  }
+  async inputPostCode(text) {
+    await this.post_code.fill(text);
+    await expect(this.post_code).toHaveValue(text);
+  }
+  async chooseYourSubDistrict(subDistrict) {
+    await this.sub_district.click();
+    await this.page.getByRole('option', { name: subDistrict, exact: true }).click();
+  }
+  async inputAddress(text){
+    await this.address.fill(text);
+  }
+  async checkboxSameAddress() {
+    await this.checkbox_same_address.click();
+  }
+  async clickOkButton(){
+    await this.ok_button.click();
   }
 };
