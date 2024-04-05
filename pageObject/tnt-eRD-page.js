@@ -106,112 +106,21 @@ exports.eRDrejectTab = class eRDrejectTab {
         await this.page.getByText('ใช้ที่อยู่เดียวกันกับที่อยู่จัดส่ง').click();
         await this.page.locator('form div').filter({ hasText: 'ใช้ที่อยู่เดียวกันกับที่อยู่จัดส่ง' }).nth(3).click();
         await this.page.getByTestId('isUseAddress').check();
+
+    }
+
+    async gotoEditanotherAddress () {
+        await this.page.getByTestId('isUseAddress').uncheck();
+        await this.page.getByTestId('billingPostCode').getByPlaceholder('กรอกรหัสไปรษณีย์').click();
+        await this.page.getByTestId('billingPostCode').getByPlaceholder('กรอกรหัสไปรษณีย์').fill('30000');
+        await this.page.getByTestId('billingSubdistrict').getByText('ตำบล *').click();
+        await this.page.getByTestId('billingSubdistrict').getByRole('combobox').click();
+        await this.page.getByRole('option', { name: 'มะเริง' }).click();
+        await this.page.getByTestId('billingAddress').getByPlaceholder('กรอกที่อยู่').click();
+        await this.page.getByTestId('billingAddress').getByPlaceholder('กรอกที่อยู่').fill('123');
     }
     async gotoSubmit(){
         await this.page.getByTestId('submit').click();
     }
 
-        // await page.getByPlaceholder('กรอกชื่อร้านค้า').click();
-//   await page.getByPlaceholder('กรอกชื่อร้านค้า').press('CapsLock');
-//   await page.getByPlaceholder('กรอกชื่อร้านค้า').fill('สบายดี');
-//   await page.getByTestId('firstName').getByPlaceholder('กรอกชื่อ').click();
-//   await page.getByTestId('firstName').getByPlaceholder('กรอกชื่อ').fill('นัน');
-//   await page.getByPlaceholder('กรอกนามสกุล').click();
-//   await page.getByPlaceholder('กรอกนามสกุล').fill('กันนา');
-//   await page.getByPlaceholder('กรอกเลขประจำตัวผู้เสียภาษีอากร').click();
-//   await page.getByPlaceholder('กรอกเลขประจำตัวผู้เสียภาษีอากร').press('CapsLock');
-//   await page.getByPlaceholder('กรอกเลขประจำตัวผู้เสียภาษีอากร').fill('1-1111-11111-119');
-//   await page.getByTestId('mobilePhoneNumber').getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือ').click();
-//   await page.getByTestId('mobilePhoneNumber').getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือ').fill('091-2345678');
-//   await page.getByTestId('secondaryPhoneNumber').locator('div').filter({ hasText: 'หมายเลขโทรศัพท์สำรอง' }).click();
-//   await page.getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือสำรอง').fill('091-3456789');
-//   await page.getByPlaceholder('กรอกอีเมล').click();
-//   await page.getByPlaceholder('กรอกอีเมล').fill('test@test.com');
-//   await page.getByTestId('customerTypeId').getByRole('textbox').click();
-//   await page.getByRole('option', { name: 'TT-DS', exact: true }).click();
-//   await page.getByTestId('storeTypeId').getByRole('textbox').click();
-//   await page.getByRole('option', { name: 'สถานศึกษา' }).click();
-//   await page.getByTestId('startHours').locator('span').first().click();
-//   await page.getByRole('option', { name: '03' }).click();
-//   await page.getByTestId('startMin').locator('div').filter({ hasText: 'นาที' }).nth(1).click();
-//   await page.getByRole('option', { name: '00' }).click();
-//   await page.getByTestId('endHours').locator('span').first().click();
-//   await page.getByRole('option', { name: '19' }).click();
-//   await page.getByTestId('endMin').locator('span').first().click();
-//   await page.getByRole('option', { name: '00' }).click();
-//   await page.getByText('จ', { exact: true }).click();
-//   await page.getByText('อ', { exact: true }).click();
-//   await page.getByText('พ', { exact: true }).click();
-//   await page.getByText('พฤ').click();
-//   await page.getByText('ศ', { exact: true }).click();
-//   await page.getByTestId('postCode').getByPlaceholder('กรอกรหัสไปรษณีย์').click();
-//   await page.getByTestId('postCode').getByPlaceholder('กรอกรหัสไปรษณีย์').fill('20000');
-//   await page.getByTestId('subdistrict').getByRole('textbox').click();
-//   await page.getByRole('option', { name: 'บ้านโขด' }).click();
-//   await page.getByTestId('address').getByPlaceholder('กรอกที่อยู่').click();
-//   await page.getByTestId('address').getByPlaceholder('กรอกที่อยู่').fill('34/1');
-//   await page.getByText('ใช้ที่อยู่เดียวกันกับที่อยู่จัดส่ง').click();
-//   await page.locator('form div').filter({ hasText: 'ใช้ที่อยู่เดียวกันกับที่อยู่จัดส่ง' }).nth(3).click();
-//   await page.getByTestId('isUseAddress').check();
-//   await page.getByTestId('submit').click();
-//     }
-// }
-
-// import { test, expect } from '@playwright/test';
-
-// test('test', async ({ page }) => {
-//   await page.goto('https://tnt-admin-dev.odd.works/auth');
-//   await page.goto('https://sso.odd.works/realms/Aura/protocol/openid-connect/auth?client_id=admin-web&redirect_uri=https%3A%2F%2Ftnt-admin-dev.odd.works%2Fauth&state=a1c0239a-e222-4809-a8d0-94b3e5140b50&response_mode=fragment&response_type=code&scope=openid&nonce=0040d8c7-dd39-4946-9e04-4c5693221c59');
-//   await page.getByText('ถูกปฏิเสธ').click();
-//   await page.getByRole('row', { name: 'ID: 83 อ 19 มี.ค. 67, 17:07' }).getByRole('button').click();
-//   await page.locator('.ng-arrow-wrapper').first().click();
-//   await page.getByRole('option', { name: 'อนุมัติ' }).click();
-//   await page.getByTestId('approveCategory').locator('span').first().click();
-//   await page.getByRole('option', { name: 'เอกสารที่อัปโหลดหายไป' }).click();
-//   await page.getByPlaceholder('แสดงความคิดเห็น').click();
-//   await page.getByPlaceholder('แสดงความคิดเห็น').fill('test');
-//   await page.getByTestId('Approved').click();
-//   await page.getByPlaceholder('กรอกชื่อร้านค้า').click();
-//   await page.getByPlaceholder('กรอกชื่อร้านค้า').press('CapsLock');
-//   await page.getByPlaceholder('กรอกชื่อร้านค้า').fill('สบายดี');
-//   await page.getByTestId('firstName').getByPlaceholder('กรอกชื่อ').click();
-//   await page.getByTestId('firstName').getByPlaceholder('กรอกชื่อ').fill('นัน');
-//   await page.getByPlaceholder('กรอกนามสกุล').click();
-//   await page.getByPlaceholder('กรอกนามสกุล').fill('กันนา');
-//   await page.getByPlaceholder('กรอกเลขประจำตัวผู้เสียภาษีอากร').click();
-//   await page.getByPlaceholder('กรอกเลขประจำตัวผู้เสียภาษีอากร').press('CapsLock');
-//   await page.getByPlaceholder('กรอกเลขประจำตัวผู้เสียภาษีอากร').fill('1-1111-11111-119');
-//   await page.getByTestId('mobilePhoneNumber').getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือ').click();
-//   await page.getByTestId('mobilePhoneNumber').getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือ').fill('091-2345678');
-//   await page.getByTestId('secondaryPhoneNumber').locator('div').filter({ hasText: 'หมายเลขโทรศัพท์สำรอง' }).click();
-//   await page.getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือสำรอง').fill('091-3456789');
-//   await page.getByPlaceholder('กรอกอีเมล').click();
-//   await page.getByPlaceholder('กรอกอีเมล').fill('test@test.com');
-//   await page.getByTestId('customerTypeId').getByRole('textbox').click();
-//   await page.getByRole('option', { name: 'TT-DS', exact: true }).click();
-//   await page.getByTestId('storeTypeId').getByRole('textbox').click();
-//   await page.getByRole('option', { name: 'สถานศึกษา' }).click();
-//   await page.getByTestId('startHours').locator('span').first().click();
-//   await page.getByRole('option', { name: '03' }).click();
-//   await page.getByTestId('startMin').locator('div').filter({ hasText: 'นาที' }).nth(1).click();
-//   await page.getByRole('option', { name: '00' }).click();
-//   await page.getByTestId('endHours').locator('span').first().click();
-//   await page.getByRole('option', { name: '19' }).click();
-//   await page.getByTestId('endMin').locator('span').first().click();
-//   await page.getByRole('option', { name: '00' }).click();
-//   await page.getByText('จ', { exact: true }).click();
-//   await page.getByText('อ', { exact: true }).click();
-//   await page.getByText('พ', { exact: true }).click();
-//   await page.getByText('พฤ').click();
-//   await page.getByText('ศ', { exact: true }).click();
-//   await page.getByTestId('postCode').getByPlaceholder('กรอกรหัสไปรษณีย์').click();
-//   await page.getByTestId('postCode').getByPlaceholder('กรอกรหัสไปรษณีย์').fill('20000');
-//   await page.getByTestId('subdistrict').getByRole('textbox').click();
-//   await page.getByRole('option', { name: 'บ้านโขด' }).click();
-//   await page.getByTestId('address').getByPlaceholder('กรอกที่อยู่').click();
-//   await page.getByTestId('address').getByPlaceholder('กรอกที่อยู่').fill('34/1');
-//   await page.getByText('ใช้ที่อยู่เดียวกันกับที่อยู่จัดส่ง').click();
-//   await page.locator('form div').filter({ hasText: 'ใช้ที่อยู่เดียวกันกับที่อยู่จัดส่ง' }).nth(3).click();
-//   await page.getByTestId('isUseAddress').check();
-//   await page.getByTestId('submit').click();
 }
