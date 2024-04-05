@@ -45,9 +45,9 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     this.startM = page.getByTestId("startMin").getByRole("combobox");
     // this.selectM = page.getByRole('option', { name: '04' });
 
-    this.tueDay = page.getByText("พ", { exact: true });
-    this.thurDay = page.getByText("พฤ", { exact: true });
-    this.firDay = page.getByText("ศ", { exact: true });
+    // this.tueDay = page.getByText("พ", { exact: true });
+    // this.thurDay = page.getByText("พฤ", { exact: true });
+    // this.firDay = page.getByText("ศ", { exact: true });
 
     this.poCode1 = page.locator('//*[@id="postCode"]');
     this.subDistrict = page.getByTestId("subdistrict").getByRole("combobox");
@@ -69,11 +69,14 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     // this.selectDistrictBill = page.getByRole('option', { name: 'คลองมะเดื่อ' });
     this.billAddress = page.locator('//*[@id="billingAddress"]');
 
-    this.subMit = page.getByTestId('submit'); //*[@id="retailerName"]/div[2]/a[2]
+    this.subMit = page.getByTestId('submit');
   }
 
+
+
+  //------------------------------------------------------------------------------------
+
   async gotoCreateRePage() {
-    // await this.addReTH.click();
     await this.addReTH.click();
   }
   async backToHomePAge() {
@@ -90,22 +93,15 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
       .getByRole("option", { name: "รอดำเนินการ / ดราฟท์" })
       .click();
   }
-  async fillRetailerInfo(
-    shopname,
-    firsname,
-    lastname,
-    idtax,
-    moblie,
-    mobliesec,
-    email
-  ) {
+  //shop retailer information
+  async fillShopNme(shopname) {
     await this.shopNameTH.fill(shopname);
-    await this.firstNameTH.fill(firsname);
-    await this.lastNameTH.fill(lastname);
-    await this.idTaxTH.fill(idtax);
-    await this.moblieTH.fill(moblie);
-    await this.moblieSecTH.fill(mobliesec);
-    await this.emailTH.fill(email);
+  }
+  async fillFirstNme(firstname) {
+    await this.firstNameTH.fill(firstname);
+  }
+  async fillLastNme(lastname) {
+    await this.lastNameTH.fill(lastname)
   }
   async fillidTax(idtax) {
     await this.idTaxTH.fill(idtax);
@@ -116,7 +112,7 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
   async checkErrorTx(text) {
     await expect(this.page.getByText(text)).toBeVisible();
   }
-  async checkErrorById(id,text) {
+  async checkErrorById(id, text) {
     await expect(this.page.getByTestId(id).getByText(text)).toBeVisible();
   }
   async fillMoblieSec(mobliesec) {
@@ -125,8 +121,8 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
   async fillEmail(email) {
     await this.emailTH.fill(email);
   }
-  //----------------------------------
-  async fillStoreInfo(custype, storetype, startHour, startMin, endhours, endmin) {
+  //store information
+  async fillStoreInfo(custype, storetype) {
     //ประเภทลูกค้า
     await this.dropCus.click();
     await this.page.getByRole("option", { name: custype, exact: true }).click();
@@ -135,32 +131,15 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await this.page.locator("#store-info").getByText("ข้อมูลร้านค้า").click();
     await this.dorpStore.click();
     await this.page.getByRole("option", { name: storetype }).click();
-    //time
-    await this.startH.click();
-    await this.page.getByRole("option", { name: startHour }).click();
-    await this.startM.click();
-    await this.page.getByRole("option", { name: startMin }).click();
 
-    await this.page.getByTestId("endHours").getByRole("combobox").click();
-    await this.page.getByRole("option", { name: endhours }).click();
-    await this.page.getByTestId("endMin").getByRole("combobox").click();
-    await this.page.getByRole("option", { name: endmin }).click();
-
-    //   ลองทำวันเป็น array
-    await this.tueDay.click();
-    await this.thurDay.click();
-    await this.firDay.click();
   }
   async fillOpenTime(startHour, startMin) {
-    
     //time
     await this.startH.click();
     await this.page.getByRole("option", { name: startHour }).click();
     await this.startM.click();
     await this.page.getByRole("option", { name: startMin }).click();
 
-
-   
   }
   async fillCloseTime(endhours, endmin) {
     await this.page.getByTestId("endHours").getByRole("combobox").click();
@@ -168,25 +147,17 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await this.page.getByTestId("endMin").getByRole("combobox").click();
     await this.page.getByRole("option", { name: endmin }).click();
   }
-
-
-  //------------
-  async fillAddress1Info(posecode, subdis, address) {
-    await this.poCode1.fill(posecode);
-    await this.poCode1.press("Enter");
-    await this.subDistrict.click();
-    await this.page.getByText("ที่อยู่สำหรับการจัดส่ง").click();
-    await this.subDistrict.click();
-    await this.page.getByRole('option', { name: subdis }).click();
-    await this.address1.fill(address);
+  async fillDayWork(day) {
+    //   ลองทำวันเป็น array
+    await this.page.getByText(day, { exact: true }).click();
   }
 
   async fillPostCode_1(posecode) {
     await this.poCode1.fill(posecode);
     await this.poCode1.press("Enter");
-  
+
   }
-  async dorpDownEmpty(a,b){
+  async dorpDownEmpty(a, b) {
     await expect(this.page.getByTestId(a).getByRole(b)).toBeEmpty();
   }
   async fillSubDistrict_1(subdis) {
@@ -194,8 +165,9 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await this.page.getByText("ที่อยู่สำหรับการจัดส่ง").click();
     await this.subDistrict.click();
     await this.page.getByRole('option', { name: subdis }).click();
-  
+
   }
+  //address information
   async fillAddress_1(address) {
     await this.address1.fill(address);
   }
@@ -204,24 +176,33 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await expect(this.page.getByRole('option', { name: a })).toBeVisible();
     await this.page.getByText("ที่อยู่สำหรับการจัดส่ง").click();
   }
-  async checkFilterByDistrict(a,b) {
+  async checkFilterByDistrict(a, b) {
     await expect(this.page.locator('//*[@id="district"]')).toHaveValue(a);
     await expect(this.page.locator('//*[@id="province"]')).toHaveValue(b);
   }
 
-  
+
   async chooseSameAd() {
     await this.checkAddress.check();
   }
 
-  async fillAddressBill(posecode, subdis, address) {
+  //Bill address information
+  async fillPostCode_2(posecode) {
     await this.pocode2.fill(posecode);
+  }
+  async fillSubDistrict_2(subdis) {
     await this.subDistrictBill.click();
     await this.page.getByText("ที่อยู่สำหรับออกเอกสารทางการเงิน").click();
     await this.subDistrictBill.click();
     await this.page.getByRole("option", { name: subdis }).click();
+
+  }
+  async fillAddress_2(address) {
     await this.billAddress.fill(address);
   }
+
+
+  //botton
   async subMitNew() {
     await this.subMit.click();
     // await this.page.getByTestId('submit').click();
