@@ -11,24 +11,16 @@ exports.TNTEditPage = class TNTEditPage {
     this.fieldTaxID = page.getByPlaceholder("กรอกเลขประจำตัวผู้เสียภาษีอากร");
     this.fieldFirstName = page.getByPlaceholder("กรอกชื่อ", { exact: true });
     this.fieldLastName = page.getByPlaceholder("กรอกนามสกุล");
-    this.fieldMobilePhoneNo = page.getByPlaceholder(
-      "กรอกหมายเลขโทรศัพท์มือถือ"
-    );
+    this.fieldMobilePhoneNo = page.getByPlaceholder("กรอกหมายเลขโทรศัพท์มือถือ");
     this.fieldBankAccountName = page.getByPlaceholder("กรอกชื่อบัญชีรับเงิน");
-    this.fieldBankServiceProvider = page
-      .locator("[name=code]")
-      .getByRole("combobox");
+    this.fieldBankServiceProvider = page.locator("[name=code]").getByRole("combobox");
     this.fieldBankAccountNo = page.getByPlaceholder("กรอกเลขที่บัญชีรับเงิน");
     this.fieldPostCode = page.locator("#postCode");
-    this.fieldSubdistrict = page
-      .locator("[name=subdistrict]")
-      .getByRole("combobox");
+    this.fieldSubdistrict = page.locator("[name=subdistrict]").getByRole("combobox");
     this.fieldAddress = page.locator("#address");
     this.buttoncheck = page.getByRole("checkbox");
     this.fieldbillingPostCode = page.locator("#billingPostCode");
-    this.fieldbillingSubdistrict = page
-      .locator("[name=billingSubdistrict]")
-      .getByRole("combobox");
+    this.fieldbillingSubdistrict = page.locator("[name=billingSubdistrict]").getByRole("combobox");
     this.fieldbillingAddress = page.locator("#billingAddress");
     this.buttonSave = page.getByText("บันทึก");
     this.logo = page.locator("input[type=file]");
@@ -67,9 +59,7 @@ exports.TNTEditPage = class TNTEditPage {
     // ตัวอย่าง RegistrantSubdistrict = ธนาคารทหารไทยธนชาต
     // await this.page.getByTitle('Clear all').click();
     await this.fieldBankServiceProvider.click();
-    await this.page
-      .getByRole("option", { name: RegistrantSubdistrict, exact: true })
-      .click();
+    await this.page.getByRole("option", { name: RegistrantSubdistrict, exact: true }).click();
   }
   async editBankAccountNo(BankAccountNo) {
     await this.fieldBankAccountNo.fill(BankAccountNo);
@@ -83,9 +73,7 @@ exports.TNTEditPage = class TNTEditPage {
     // ตัวอย่าง Subdistrict = สามเสนนอก
     await this.page.getByTitle("Clear all").nth(1).click();
     await this.fieldSubdistrict.click();
-    await this.page
-      .getByRole("option", { name: Subdistrict, exact: true })
-      .click();
+    await this.page.getByRole("option", { name: Subdistrict, exact: true }).click();
   }
   async editAddress(Address) {
     await this.fieldAddress.fill(Address);
@@ -100,9 +88,7 @@ exports.TNTEditPage = class TNTEditPage {
   }
   async editbillingPostCode(BillingSubdistrict) {
     await this.fieldbillingSubdistrict.click();
-    await this.page
-      .getByRole("option", { name: BillingSubdistrict, exact: true })
-      .click();
+    await this.page.getByRole("option", { name: BillingSubdistrict, exact: true }).click();
   }
   async editbillingAddress(BillingAddress) {
     await this.fieldbillingAddress.fill(BillingAddress);
@@ -110,9 +96,7 @@ exports.TNTEditPage = class TNTEditPage {
   }
   async buttonSavesdit() {
     await this.buttonSave.click();
-    await expect(this.page).toHaveURL(
-      "https://tnt-admin-dev.odd.works/stockist"
-    );
+    await expect(this.page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
   }
 
   async editLogo(filePath) {
@@ -123,9 +107,7 @@ exports.TNTEditPage = class TNTEditPage {
       await this.deleteBtn.click(); //ถ้ามี กดปุ่มลบ
       await this.comfirmDeleteBtn.click(); //กดปุ่มลบบน Modal
       await this.logo.setInputFiles(filePath);
-      await expect(
-        this.page.locator(`//p[text()=' โลโก้ร้านค้า ']`)
-      ).toHaveText("โลโก้ร้านค้า");
+      await expect(this.page.locator(`//p[text()=' โลโก้ร้านค้า ']`)).toHaveText("โลโก้ร้านค้า");
       await this.page.waitForTimeout(20000);
     } else {
       await this.logo.setInputFiles(filePath);
