@@ -86,4 +86,10 @@ test.describe('senario การแก้ไขข้อมูล', () => {
             await editInformation.submit();
         });
     });
+    test('เปลี่ยนสถานะ', async ({ page }) => {
+        await test.step('Step 1: เปลี่ยนสถานะเป็นปฏิเสธ', async () => {
+            const changeStatusReject = new fieldInformation(page);
+            await changeStatusReject.changeStatus();
+        });
+    });
 });
