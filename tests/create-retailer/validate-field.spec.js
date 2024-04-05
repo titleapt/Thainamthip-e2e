@@ -36,8 +36,7 @@ const testData_1 = {
 
 test.describe("ตรวจสอบการเพิ่มที่อยู่ โดยใส่รหัสไปษณีย์ได้", async () => {
     test("Check Validate Field & Auto Field", async ({ page }) => {
-        //1
-        await test.step("User สามารถกรอกหรัสไปษณีย์เพื่อ Filter ตำบลได้", async () => {
+        await test.step("User ไม่สามารถกรอกหมายเลขโทรศัพท์ซ้ำเบอร์ที่มีอยู่ในระบบได้", async () => {
             const adminLogin = new TNTLoginPage(page);
 
             await adminLogin.gotoLoginAdminPage();
@@ -45,15 +44,13 @@ test.describe("ตรวจสอบการเพิ่มที่อยู�
                 users.adminERD.username,
                 users.adminERD.password
             );
-
             const createRetailer = new TNTCreateRetail(page);
             await createRetailer.gotoCreateRePage();
             await createRetailer.selectApprove();
-            await createRetailer.fillPostCode_1("74110");
-            await createRetailer.checkFilterSubdistrict("คลองมะเดื่อ");
-            //   await createRetailer.checkFilterSubdistrict('บางยาง');
-            //   await createRetailer.checkFilterSubdistrict('ตลาดกระทุ่มแบน');
-            //   await createRetailer.checkFilterSubdistrict('สวนหลวง');
+            await createRetailer.fillMoblie('0958688888');
+            // await createRetailer.subMitNew();
+            await createRetailer.checkErrorTx('หมายเลขโทรศัพท์มือถือนี้ถูกใช้ไปแล้ว');
+
         });
         await test.step("User ไม่สามารถเพิ่มเลขภาษีอากรน้อยกว่า 13 หลักได้", async () => {
             const createRetailer = new TNTCreateRetail(page);
@@ -61,13 +58,15 @@ test.describe("ตรวจสอบการเพิ่มที่อยู�
             // await createRetailer.selectPending();
             await createRetailer.fillidTax("123");
             await createRetailer.subMitNew();
+            await createRetailer.checkErrorTx('จำนวนตัวอักษรขั้นต่ำ 13');
         });
         await test.step("User ไม่สามารถเพิ่มหมายเลขโทรศัพท์น้อยกว่า 10 หลักได้", async () => {
             const createRetailer = new TNTCreateRetail(page);
             // await createRetailer.gotoCreateRePage();
             // await createRetailer.selectPending();
             await createRetailer.fillMoblie("09000");
-            // await createRetailer.subMitNew();
+            await createRetailer.subMitNew();
+            await createRetailer.checkErrorTx('จำนวนตัวอักษรขั้นต่ำ 10');
         });
         await test.step("User ไม่สามารถเพิ่มหมายเลขโทรศัพท์สำรองน้อยกว่า 10 หลักได้", async () => {
             const createRetailer = new TNTCreateRetail(page);
@@ -75,16 +74,9 @@ test.describe("ตรวจสอบการเพิ่มที่อยู�
             // await createRetailer.selectPending();
             await createRetailer.fillMoblieSec("08123");
             await createRetailer.subMitNew();
+            
         });
-        //   await test.step("User ไม่สามารถกรอกหมายเลขโทรศัพท์ซ้ำเบอร์ที่มีอยู่ในระบบได้", async () => {
 
-        //     const createRetailer = new TNTCreateRetail(page);
-        //     // await createRetailer.gotoCreateRePage();
-        //     // await createRetailer.selectPending();
-        //     await createRetailer.fillMoblie('0812');
-        //     // await createRetailer.subMitNew();
-
-        //   });
 
         await test.step("User ไม่สามารถเพิ่มอีเมลไม่ถูกต้อง", async () => {
             const createRetailer = new TNTCreateRetail(page);
@@ -103,6 +95,16 @@ test.describe("ตรวจสอบการเพิ่มที่อยู�
         });
 
         //2
+        await test.step("User สามารถกรอกหรัสไปษณีย์เพื่อ Filter ตำบลได้", async () => {
+            const createRetailer = new TNTCreateRetail(page);
+            // await createRetailer.gotoCreateRePage();
+            // await createRetailer.selectApprove();
+            await createRetailer.fillPostCode_1("74110");
+            await createRetailer.checkFilterSubdistrict("คลองมะเดื่อ");
+            //   await createRetailer.checkFilterSubdistrict('บางยาง');
+            //   await createRetailer.checkFilterSubdistrict('ตลาดกระทุ่มแบน');
+            //   await createRetailer.checkFilterSubdistrict('สวนหลวง');
+        });
         await test.step("User สามารถเลือกตำบล เพื่อ auto fill อำเภอและจังหวัดได้", async () => {
             const createRetailer = new TNTCreateRetail(page);
             // await createRetailer.gotoCreateRePage();

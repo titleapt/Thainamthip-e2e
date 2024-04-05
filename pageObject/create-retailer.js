@@ -113,6 +113,9 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
   async fillMoblie(moblie) {
     await this.moblieTH.fill(moblie);
   }
+  async checkErrorTx(text) {
+    await expect(this.page.getByText(text)).toBeVisible();
+  }
   async fillMoblieSec(mobliesec) {
     await this.moblieSecTH.fill(mobliesec);
   }
