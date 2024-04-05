@@ -119,6 +119,7 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
   async fillEmail(email) {
     await this.emailTH.fill(email);
   }
+  //----------------------------------
   async fillStoreInfo(custype, storetype, startHour, startMin, endhours, endmin) {
     //ประเภทลูกค้า
     await this.dropCus.click();
@@ -144,6 +145,26 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await this.thurDay.click();
     await this.firDay.click();
   }
+  async fillOpenTime(startHour, startMin) {
+    
+    //time
+    await this.startH.click();
+    await this.page.getByRole("option", { name: startHour }).click();
+    await this.startM.click();
+    await this.page.getByRole("option", { name: startMin }).click();
+
+
+   
+  }
+  async fillCloseTime(endhours, endmin) {
+    await this.page.getByTestId("endHours").getByRole("combobox").click();
+    await this.page.getByRole("option", { name: endhours }).click();
+    await this.page.getByTestId("endMin").getByRole("combobox").click();
+    await this.page.getByRole("option", { name: endmin }).click();
+  }
+
+
+  //------------
   async fillAddress1Info(posecode, subdis, address) {
     await this.poCode1.fill(posecode);
     await this.poCode1.press("Enter");
