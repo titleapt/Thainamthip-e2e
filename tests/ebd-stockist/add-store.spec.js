@@ -4,7 +4,7 @@ const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
 const { AddStockistPage } = require("../../pageObject/tnt-add-stockist-page");
 
 const testData = {
-  email: "g@gmail.com",
+  email: "aaa@gmail.com",
   logo: "./../../data-test/image1.png",
   store_name: "เจริญสุข",
   registered_name: "เจริญสุข",
@@ -13,10 +13,11 @@ const testData = {
   last_name: "ลืมเมือง",
   tel_no: "0879876654",
   bank_account_name: "มีสุข ลืมเมือง",
-  bank: "ธนาคารกรุงศรีอยุธยา",
+  bank: "ธนาคารทิสโก้",
   account_no: "111111111111111111",
   postcode: "10400",
-  sub_district: "ดินแดง"
+  sub_district: "ดินแดง",
+  address: "404/04"
   
 };
 test.describe("สร้างข้อมูลร้านค้า ได้สำเร็จ", async () => {
@@ -37,8 +38,9 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
     await test.step("ตรวจสอบการเข้าหน้าเพิ่มร้านค้า", async () => {
       await addStockist.clickButtonAddStockist();
     });
+
     await test.step("ตรวจสอบการกรอกข้อมูลการสร้างบัญชี Aura", async () => {
-      await addStockist.inputStoreName(testData.email);
+      await addStockist.inputEmail(testData.email);
       await addStockist.uploadLogo(testData.logo);
     });
 
@@ -53,17 +55,23 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
       await addStockist.chooseYourBank(testData.bank);
       await addStockist.inputNoAccount(testData.account_no);
     });
+
     await test.step("ตรวจสอบการกรอกข้อมูลที่ตั้งร้านค้า", async () => {
       await addStockist.inputPostCode(testData.postcode);
+      await page.waitForTimeout(1000);
       await addStockist.chooseYourSubDistrict(testData.sub_district);
+      await addStockist.inputAddress(testData.address)
     });
-    // await test.step("ตรวจสอบการกด check box เมื่อเป็นที่อยู่เดียวกัน", async () => {
-    //   await addStockist.checkboxSameAddress();
-    //   await page.waitForTimeout(2000);
-    // });
+
+    await test.step("ตรวจสอบการกด check box เมื่อเป็นที่อยู่เดียวกัน", async () => {
+      await addStockist.checkboxSameAddress();
+      await page.waitForTimeout(2000);
+    });
+
     await test.step("ตรวจสอบการกดปุ่มตกลงเมื่อกรอกข้อมูลครบแล้ว", async () => {
       await addStockist.clickOkButton();
-        await page.waitForTimeout(2000);
+        await page.waitForTimeout(10000);
     });
+
   });
 });
