@@ -8,10 +8,10 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
     const dataRegisInfo = {
         StoreName: 'จุ่มร้านแซ่บคักคัก',
         RegisteredName: 'บริษัท เดอะบาร์บีคิวพลาซ่า จำกัด',
-        TaxID: '2-1266-21023-18-4',
+        TaxID: '2-1266-21023-18-5',
         FirstName: 'ธนาถอน',
         LastName: 'รุ่งเรืองศรีสุข',
-        MobilePhoneNo: '088-1482399',
+        MobilePhoneNo: '088-1111112',
         BankAccountName: 'จุ่มร้านแซ่บคักคัก',
         RegistrantSubdistrict: 'ธนาคารกสิกรไทย', 
         /*กรณีแก้ไขธนาคาร ถ้ามีค่าธนาคารอยู่ใน field กรอกข้อมูลแล้ว จะไม่แสดงใน dropdown รายชื่อธนาคาร 
@@ -63,13 +63,13 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
         if (await element.isVisible()) {    //ตรวจสอบว่ามีปุ่มลบไหม
             await page.locator(`//div[@class=\'del\']//img[1]`).click();       //ถ้ามี กดปุ่มลบ
             await page.locator(`//button[text()='ลบ']`).click();           //กดปุ่มลบบน Modal
-            const filePath = './../..data-test/image1.png';
+            const filePath = './../../data-test/image1.png';
             await page.setInputFiles('input[type=file]', filePath);
-            await page.waitForTimeout(2000);
+            await page.waitForTimeout(3000);
         } else {
             const filePath = './../../data-test/image1.png';
             await page.setInputFiles('input[type=file]', filePath);
-            await page.waitForTimeout(1000);
+            await page.waitForTimeout(2000);
         }
         // await save.buttonSavesdit();
     });
@@ -135,16 +135,16 @@ test.describe('แก้ไขข้อมูล Tab Menu ข้อมูลร�
 
     });
 
-    test('TC005-Logout', async ({ page }) => {
-        
-    })
-    // test.afterEach(async ({ page }) => {
-    //     // await page.getByText('บันทึก').click();
-    //     await test.step('เลือกบันทึกการแก้ไข', async () => {
-    //         await page.getByText('บันทึก').click();
-    //         await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
-    //     })
+    test.afterEach(async ({ page }) => {
+        await test.step('Logout', async () => {
+            await page.waitForTimeout(500);
+            await page.locator('app-side-bar div').filter({ hasText: /^ร้านค้าส่ง$/ }).click();    //Tabsidebar ร้านค้าส่ง
+            await page.locator('app-nav-bar i').nth(2).click();
+            await page.getByText('ออกจากระบบ').click();
+            await page.getByRole('button', { name: 'ตกลง' }).click();
+            
+        })
 
-    // });
+    });
 
 });

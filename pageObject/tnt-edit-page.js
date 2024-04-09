@@ -57,7 +57,7 @@ exports.TNTEditPage = class TNTEditPage {
   }
   async editBankServiceProvider(RegistrantSubdistrict) {
     // ตัวอย่าง RegistrantSubdistrict = ธนาคารทหารไทยธนชาต
-    // await this.page.getByTitle('Clear all').click();
+    await this.page.getByTitle('Clear all').first();
     await this.fieldBankServiceProvider.click();
     await this.page.getByRole("option", { name: RegistrantSubdistrict, exact: true }).click();
   }
@@ -69,8 +69,7 @@ exports.TNTEditPage = class TNTEditPage {
     await this.fieldPostCode.fill(PostCode);
     await expect(this.fieldPostCode).toHaveValue(PostCode);
   }
-  async editSubdistrict(Subdistrict) {
-    // ตัวอย่าง Subdistrict = สามเสนนอก
+  async editSubdistrict(Subdistrict) {  // ตัวอย่าง Subdistrict = สามเสนนอก
     await this.page.getByTitle("Clear all").nth(1).click();
     await this.fieldSubdistrict.click();
     await this.page.getByRole("option", { name: Subdistrict, exact: true }).click();
@@ -88,7 +87,7 @@ exports.TNTEditPage = class TNTEditPage {
   }
   async editbillingPostCode(BillingSubdistrict) {
     await this.fieldbillingSubdistrict.click();
-    await this.page.getByRole("option", { name: BillingSubdistrict, exact: true }).click();
+    await this.page.getByRole("option", { name: BillingSubdistrict, exact: true });
   }
   async editbillingAddress(BillingAddress) {
     await this.fieldbillingAddress.fill(BillingAddress);
