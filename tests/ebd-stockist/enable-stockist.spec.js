@@ -11,17 +11,17 @@ const dataInformation = {
     lastName: 'มาเร็ว',
     phoneNumber: '080-0000000',
     bankAccountName: 'มารวย',
-    bank: 'ธนาคารกรุงไทย',
+    bank: 'ธนาคารกสิกรไทย',
     bankAccountNo: '1110001111',
 }
 const dataShopAddress = {
     shopPostCode: '10400',
-    shopSubdistrict: 'ดินแดง',
+    shopSubdistrict: 'สามเสนใน',
     shopAddress: '11111',
 }
 const dataBillingAddress = {
     billngPostcode: '10400',
-    billngSubdistrict: 'ดินแดง',
+    billngSubdistrict: 'สามเสนใน',
     billingAddress: '11111',
 }
 test.beforeEach('เข้าสู่ระบบด้วย eBD ได้สำเร็จ', async ({ page }) => {
@@ -44,8 +44,8 @@ test.describe('ผู้ใช้งานสามารถแก้ไขข�
         });
 
         await test.step("แก้ไขข้อมูลการสร้างบัญชี Aura", async () => {
-            // await page.locator(`//img[@src='assets/icons/SVG/Trash.svg']`).click();
-            // await page.locator(`//button[text()='ลบ']`).click();
+            await page.locator(`//img[@src='assets/icons/SVG/Trash.svg']`).click();
+            await page.locator(`//button[text()='ลบ']`).click();
             const filePath = "./../../data-test/upload-file.png";
             await page.setInputFiles("input[type=file]", filePath);
             await page.waitForTimeout(5000);
@@ -73,6 +73,10 @@ test.describe('ผู้ใช้งานสามารถแก้ไขข�
             await billingAddressStockist.checkbox(dataBillingAddress.billngPostcode);
             await billingAddressStockist.editbillingPostCode(dataBillingAddress.billngSubdistrict);
             await billingAddressStockist.editbillingAddress(dataBillingAddress.billingAddress);
+        });
+        await test.step('กดปุ่มบันทึก', async () => {
+            const clickSaveButton = new TNTEditPage(page);
+            await clickSaveButton.buttonSavesdit();
         });
     });
 });
