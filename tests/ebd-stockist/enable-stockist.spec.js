@@ -39,16 +39,24 @@ test.describe('ผู้ใช้งานสามารถแก้ไขข�
         const InformationStockist = new TNTEditPage(page);
         await test.step('กดปุ่มแก้ไขที่หน้ารายการ', async () => {
             await page.locator(`(//div[@class='tab-section']//div)[1]`).click();
-            await page.waitForTimeout(500);    // รอ 0.5 วินาที
+            await page.waitForTimeout(500);
             await page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[6]/td[8]/div[1]/button[1]/img[1]`).click();
         });
 
         await test.step("แก้ไขข้อมูลการสร้างบัญชี Aura", async () => {
-            await page.locator(`//img[@src='assets/icons/SVG/Trash.svg']`).click();
-            await page.locator(`//button[text()='ลบ']`).click();
-            const filePath = "./../../data-test/upload-file.png";
-            await page.setInputFiles("input[type=file]", filePath);
-            await page.waitForTimeout(5000);
+            const element = page.locator('//div[@class=\'del\']//img[1]');
+
+            if (await element.isVisible()) {
+                await page.locator(`//div[@class=\'del\']//img[1]`).click();
+                await page.locator(`//button[text()='ลบ']`).click();
+                const filePath = './../../data-test/upload-file.png';
+                await page.setInputFiles('input[type=file]', filePath);
+                await page.waitForTimeout(3000);
+            } else {
+                const filePath = './../../data-test/upload-file.png';
+                await page.setInputFiles('input[type=file]', filePath);
+                await page.waitForTimeout(2000);
+            }
         });
 
         await test.step('แก้ไขข้อมูลผู้ลงทะเบียน', async () => {
