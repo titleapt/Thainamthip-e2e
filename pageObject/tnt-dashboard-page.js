@@ -24,4 +24,5 @@ exports.TNTDashboardPage = class TNTDashboardPage {
     async gotoStockistPageEditByDisable(){
         await this.tabdisable.click();
     }
+    
 }
