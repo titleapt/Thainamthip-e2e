@@ -7,6 +7,7 @@ const { eRDrejectTab } = require('../pageObject/tnt-eRD-page');
 
 test.describe('แก้ไขข้อมูลร้านค้าแถบปฏิเสธ' , async () => {
     
+    
     test.beforeEach('เข้าสู่ระบบทุกครั้ง' , async ({page}) => { 
         const   AdminLogin = new TNTLoginPage(page);
 
@@ -19,10 +20,6 @@ test.describe('แก้ไขข้อมูลร้านค้าแถบ�
 
             const   RejectTab = new eRDrejectTab(page);
 
-        // await test.step('เข้าสู่ระบบAdmin' , async () => {
-        //     await   AdminLogin.gotoLoginAdminPage();
-        //     await   AdminLogin.loginAdminPage(users.adminERD.username, users.adminERD.password);
-        // });
 
             await test.step('ไปยังแถบถูกปฏิเสธ' , async () => {
                 await   RejectTab.gotoRejectTab();
@@ -57,30 +54,25 @@ test.describe('แก้ไขข้อมูลร้านค้าแถบ�
 
     });
 
-});
-
-    // test('แก้ไขข้อมูลที่อยู่จัดส่งเอกสารเป็นคนละที่กับที่อยู่จัดส่งของ สำเร็จ' , async () => {
-
-    //     const   adminLogin = new TNTLoginPage(page);
-    //     const   rejectTab = new eRDrejectTab(page);
-    
-    //     await test.step('เข้าสู่ระบบAdmin' , async () => {
-    //         await   adminLogin.gotoLoginAdminPage();
-    //         await   adminLogin.loginAdminPage(users.adminERD.username, users.adminERD.password);
-    // });
-            
-    //     await test.step('ไปยังแถบถูกปฏิเสธ' , async () => {
-    //         await   rejectTab.gotoRejectTab();
-    //         await   expect(page.getByText('ถูกปฏิเสธ')).toBeVisible();
-    //         await   rejectTab.gotoRow();
-
-    // });
-    //     await test.step('กดCheckboxออก' , async () => {
-    //         await   rejectTab.gotoEditanotherAddress();
-
-    // });
-    //     await test.step('กดบันทึก' , async () => {
-    //         await   rejectTab.gotoSubmit();
-
-    // });
 // });
+
+        test('แก้ไขข้อมูลที่อยู่จัดส่งเอกสารเป็นคนละที่กับที่อยู่จัดส่งของ สำเร็จ' , async ({ page }) => {
+            const   RejectTab = new eRDrejectTab(page);
+    
+        
+            await test.step('ไปยังแถบถูกปฏิเสธ' , async () => {
+                await   RejectTab.gotoRejectTab();
+                await   expect(page.getByText('ถูกปฏิเสธ')).toBeVisible();
+                await   RejectTab.gotoRow();
+
+    });
+            await test.step('กดCheckboxออกและกรอกที่อยู่ใหม่' , async () => {
+                await   RejectTab.gotoEditanotherAddress();
+
+    });
+            await test.step('กดบันทึก' , async () => {
+                await   RejectTab.gotoSubmit();
+
+    });
+});
+});
