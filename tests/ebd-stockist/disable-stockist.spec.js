@@ -24,13 +24,14 @@ const dataStoreAddress = {
 }
 const dataBillingAddress = {
     BillingPostCode: '66000',
-    BillingSubdistrict: 'ปากทาง',
+    BillingSubdistrict: 'ในเมือง',
     BillingAddress: 'บ้านเลขที่44 ม.10 ต.ท่าทอง อ.เมื่องพิษณุโลก จ.พิษณุโลก 65000'
 }
 // const filePath = "./data-test/image1.png"; ใช้คู่กับบรรทัด 52-55
 test.beforeEach(async ({ page }) => {
     const adminLogin = new TNTLoginPage(page);
     const gotoeditpage = new TNTDashboardPage(page);
+    const gototabInformation = new TNTDashboardPage(page);
 
     await test.step('ผู้ใช้งาน login ด้วย Role eBD', async () => {
         await adminLogin.gotoLoginAdminPage();
@@ -42,8 +43,10 @@ test.beforeEach(async ({ page }) => {
 
     await test.step('เลือกร้านค้าที่ต้องการแก้ไขผ่าน Tab Menu ปิดการใช้งาน', async () => {
         await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
+        await page.waitForTimeout(500);
         await gotoeditpage.gotoStockistPageEditByDisable();
         await page.waitForTimeout(500);    // รอ 0.5 วินาที
+        await gototabInformation.gotoStockistPageByEditBtn();   //กดปุ่มดินสอ
     
     });
 });
@@ -53,11 +56,10 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
     test('TC001-ผู้ใช้งานแก้ไขข้อมูล Tab Menu ข้อมูลร้านค้า โดยแก้ข้อมูลทุก field และที่อยู่สำหรับการเรียกเก็บเงินจะต้องไม่อิงตามที่ตั้งร้านค้า', async ({ page }) => {
         const save = new TNTEditPage(page);
         const element = page.locator('//div[@class=\'del\']//img[1]'); //กำหนดตัวแปรเพื่อใช้ในการตรวจสอบ
-        const gototabInformation = new TNTDashboardPage(page);
         const InformationStockist = new TNTEditPage(page);
 
         await test.step('กด Tab ข้อมูลร้านค้า', async () => {
-            await gototabInformation.gotoStockistPageByEditBtn();
+            await page.getByRole('button', { name: 'ข้อมูลร้านค้า' }).click();
         })
         
         await test.step('แก้ไขโลโก้ร้านค้า', async () => {
@@ -112,6 +114,7 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
         //Section ที่อยู่สำหรับการเรียกเก็บเงินโดยไม่อิงตามที่ตั้งร้านค้า
         await test.step('ที่อยู่สำหรับการเรียกเก็บเงินโดยไม่อิงตามที่ตั้งร้านค้า', async () => {
             await InformationStockist.checkbox(dataBillingAddress.BillingPostCode);
+            await page.waitForTimeout(1000);
             await InformationStockist.editbillingPostCode(dataBillingAddress.BillingSubdistrict);
             await InformationStockist.editbillingAddress(dataBillingAddress.BillingAddress);
         });
@@ -121,16 +124,32 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
     });
 
     // test ('TC002-ผู้ใช้งานแก้ไขข้อมูล Tab Menu เอกสารร้านค้าได้สำเร็จ', async ({ page }) => {
+
+    //     await test.step('กด Tab Menu เอกสารร้านค้า', async () => {
+    //         await page.getByRole('button', { name: 'เอกสารร้านค้า' }).click();
+    //     })
     //     await test.step('แก้ไขไฟล์แนบบัตรประจำตัวประชาชน (ด้านหน้า)', async () => {
-            
+    //         const element = page.locator('.del > img').first();
+    //         if (await element.isVisible()) {    //ตรวจสอบว่ามีปุ่มลบไหม
+    //             await page.locator(`//div[@class=\'del\']//img[1]`).click();       //ถ้ามี กดปุ่มลบ
+    //             await page.locator(`//button[text()='ลบ']`).click();           //กดปุ่มลบบน Modal
+    //             const filePath = './../../data-test/image1.png';
+    //             await page.setInputFiles('input[type=file]', filePath);
+    //             await page.waitForTimeout(3000);
+    //         } else {
+    //             const filePath = './../../data-test/image1.png';
+    //             await page.setInputFiles('input[type=file]', filePath);
+    //             await page.waitForTimeout(2000);
+    //         }
     //     })
     // })
-
+    // await page.locator('.del > img').first().click();
+    // await page.getByRole('button', { name: 'ลบ' }).click();
 });
 test.afterEach(async ({ page }) => {
     await test.step('Logout', async () => {
         await page.waitForTimeout(500);
-        await page.locator('app-side-bar div').filter({ hasText: /^ร้านค้าส่ง$/ }).click();    //Tabsidebar ร้านค้าส่ง
+        // await page.locator('app-side-bar div').filter({ hasText: /^ร้านค้าส่ง$/ }).click();    //Tabsidebar ร้านค้าส่ง
         await page.locator('app-nav-bar i').nth(2).click();
         await page.getByText('ออกจากระบบ').click();
         await page.getByRole('button', { name: 'ตกลง' }).click();

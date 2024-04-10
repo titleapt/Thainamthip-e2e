@@ -87,7 +87,7 @@ exports.TNTEditPage = class TNTEditPage {
   }
   async editbillingPostCode(BillingSubdistrict) {
     await this.fieldbillingSubdistrict.click();
-    await this.page.getByRole("option", { name: BillingSubdistrict, exact: true });
+    await this.page.getByRole("option", { name: BillingSubdistrict, exact: true }).click();
   }
   async editbillingAddress(BillingAddress) {
     await this.fieldbillingAddress.fill(BillingAddress);
