@@ -119,7 +119,7 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
             await InformationStockist.editbillingAddress(dataBillingAddress.BillingAddress);
         });
         await test.step('กดบันทึกการแก้ไข', async () => {
-            // await save.buttonSavesdit();
+            await save.buttonSavesdit();
         })
     });
 
