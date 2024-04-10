@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const { TNTLoginPage } = require('../pageObject/tnt-login-page');
 const { users } = require('../data-test/data.json'); 
-const { eRDrejectTab } = require('../pageObject/tnt-eRD-page');
+const { eRDrejectTab } = require('../pageObject/tnt-eRD-rejecttab-page');
 
 
 
