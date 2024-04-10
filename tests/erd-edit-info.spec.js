@@ -32,11 +32,12 @@ test.describe('senario การแก้ไขข้อมูล', () => {
         const adminLogin = new TNTLoginPage(page);
         await adminLogin.gotoLoginAdminPage();
         await adminLogin.loginAdminPage(users.adminERD.username, users.adminERD.password);        
-        
+        await expect(page.getByRole('heading', { name: 'ร้านค้าปลีก' })).toBeVisible();
         const HomePage = new homePage(page); // กด tab อนุมัติ
         await HomePage.goToConfirmedTab();
         await HomePage.clickPencil();
     });
+
     test('แก้ไขข้อมูล ', async ({ page }) => {
         const editInformation = new fieldInformation(page);
         await test.step('Step 1: แก้ไขชื่อร้าน', async () => {
@@ -73,6 +74,7 @@ test.describe('senario การแก้ไขข้อมูล', () => {
         });
         await test.step('Step 10: บันทึก', async () => {
             await editInformation.submit();
+            await expect(page.getByRole('heading', { name: 'ร้านค้าปลีก' })).toBeVisible();
         });
     });
 
