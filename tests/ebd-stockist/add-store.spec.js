@@ -4,7 +4,7 @@ const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
 const { AddStockistPage } = require("../../pageObject/tnt-add-stockist-page");
 
 const testData = {
-  email: "aaa@gmail.com",
+  email: "abb@gmail.com",
   logo: "./../../data-test/image1.png",
   store_name: "เจริญสุข",
   registered_name: "เจริญสุข",
@@ -34,7 +34,6 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
         users.adminEBD.password
       );
     });
-
     await test.step("ตรวจสอบการเข้าหน้าเพิ่มร้านค้า", async () => {
       await addStockist.clickButtonAddStockist();
     });
@@ -65,12 +64,10 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
 
     await test.step("ตรวจสอบการกด check box เมื่อเป็นที่อยู่เดียวกัน", async () => {
       await addStockist.checkboxSameAddress();
-      await page.waitForTimeout(2000);
     });
 
     await test.step("ตรวจสอบการกดปุ่มตกลงเมื่อกรอกข้อมูลครบแล้ว", async () => {
       await addStockist.clickOkButton();
-        await page.waitForTimeout(10000);
     });
 
   });
