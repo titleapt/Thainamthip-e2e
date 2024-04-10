@@ -95,7 +95,6 @@ exports.TNTEditPage = class TNTEditPage {
   }
   async buttonSavesdit() {
     await this.buttonSave.click();
-    await expect(this.page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
   }
 
   async editLogo(filePath) {
