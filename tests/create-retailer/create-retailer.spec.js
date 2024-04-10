@@ -245,7 +245,7 @@ test.describe("Case : User สามารถสร้างร้านค้�
       await createRetailer.fillAddress_1(data5.address);
       // await createRetailer.chooseSameAd();
 
-      await createRetailer.notSubmit();
+      // await createRetailer.notSubmit();
       await createRetailer.subMitNew();
       //เหลือ expect ผลลัพ
     });
