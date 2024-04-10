@@ -48,7 +48,7 @@ module.exports = defineConfig({
         ...devices['Desktop Chrome'],
         launchOptions: {
           slowMo: 1000,
-          headless: false,
+          headless: true,
         },
         // viewport: { width: 768, height: 1000 },
       },
