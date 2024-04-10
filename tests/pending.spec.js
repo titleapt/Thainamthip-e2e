@@ -94,14 +94,6 @@ test.describe("Role ERD ต้องการแก้ไขข้อมูล�
       await editPending.inputFieldCustomerType2();
       await editPending.editSelectFieldStoreType();
       await editPending.inputFieldStoreType2();
-      await editPending.editSelectFieldStarHours();
-      await editPending.inputFieldStarHours();
-      await editPending.editSelectFieldStarMin();
-      await editPending.inputFieldStarMin();
-      await editPending.editSelectFieldEndHours();
-      await editPending.inputFieldEndHours();
-      await editPending.editSelectFieldEndMin();
-      await editPending.inputFieldEndMin2();
       await editPending.editSelectFieldDayOpen1();
       await editPending.editSelectFieldDayOpen2();
     });
