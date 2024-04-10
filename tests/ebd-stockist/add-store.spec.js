@@ -4,7 +4,7 @@ const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
 const { AddStockistPage } = require("../../pageObject/tnt-add-stockist-page");
 
 const testData = {
-  email: "abb@gmail.com",
+  email: "cba@gmail.com",
   logo: "./../../data-test/image1.png",
   store_name: "เจริญสุข",
   registered_name: "เจริญสุข",
@@ -68,7 +68,7 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
 
     await test.step("ตรวจสอบการกดปุ่มตกลงเมื่อกรอกข้อมูลครบแล้ว", async () => {
       await addStockist.clickOkButton();
+      await page.waitForTimeout(2000);
     });
-
   });
 });
