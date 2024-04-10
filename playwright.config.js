@@ -22,15 +22,7 @@ module.exports = defineConfig({
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
-    ['html'],
-    [
-      "allure-playwright",
-      {
-        detail: true,
-        outputFolder: "my-allure-results",
-        suiteTitle: false,
-      },
-    ],
+    ['html']
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   timeout: 180000,
@@ -40,9 +32,9 @@ module.exports = defineConfig({
     actionTimeout: 30_000,
     navigationTimeout: 30_000,
     testIdAttribute: "data-testid",                 // Playwright default is "data-testid"
-    headless: true,
+    headless: false,
     viewport: { width: 768, height: 1000 },
-    // baseURL: '',    // baseURL: process.env.BASE_URL,
+    baseURL: 'https://dev-mychannel.cdc.ais.th/',    // baseURL: process.env.BASE_URL,
     trace: "on-first-retry",
     ignoreHTTPSErrors: true,
     video: "on",
