@@ -2,9 +2,12 @@ const { test, expect } = require("@playwright/test");
 const { users } = require("../../data-test/data.json");
 const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
 const { AddStockistPage } = require("../../pageObject/tnt-add-stockist-page");
+const { GenEmail } = require("../../pageObject/gen-email");
+
+
 
 const testData = {
-  email: "cba@gmail.com",
+  // email: genEmail.generateEmail(""),
   logo: "./../../data-test/image1.png",
   store_name: "เจริญสุข",
   registered_name: "เจริญสุข",
@@ -24,6 +27,8 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
   test("เพิ่มข้อมูลร้านค้า", async ({ page }) => {
     const adminLogin = new TNTLoginPage(page);
     const addStockist = new AddStockistPage(page);
+    const genEmail = new GenEmail();
+    
 
     await test.step("ตรวจสอบการเข้าหน้าเพิ่มร้านค้า", async () => {
       await adminLogin.gotoLoginAdminPage();
@@ -37,7 +42,7 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
     });
 
     await test.step("ตรวจสอบการกรอกข้อมูลการสร้างบัญชี Aura", async () => {
-      await addStockist.inputEmail(testData.email);
+      await genEmail.generateEmail("");
       await addStockist.uploadLogo(testData.logo);
     });
 
