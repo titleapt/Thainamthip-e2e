@@ -1,6 +1,5 @@
 const { expect } = require("@playwright/test");
 const { chromium } = require("@playwright/test");
-const { parse } = require("path");
 
 const inputFiled = {
     storeName: "เทสชื่อร้านสาขา2",
@@ -57,6 +56,18 @@ exports.fieldInformation = class fieldInformation {
     this.buttonSubmit = page.getByTestId('submit');
     this.buttonCancel = page.getByTestId('cancel');
   }
+  async changeStatus(){
+    await this.status.click();
+    await this.page.getByRole('option', { name: 'ปฏิเสธ' }).click();
+    await this.page.getByTestId('rejectCategory').getByRole('textbox').click();
+    await this.page.waitForTimeout(2000);
+    await this.page.getByRole('option', { name: 'การเริ่มต้นใช้่งาน' }).click();
+    await this.page.waitForTimeout(2000);
+    await this.page.getByTestId('subRejectCategory').getByRole('textbox').click();
+    await this.page.waitForTimeout(2000);
+    await this.page.getByRole('option', { name: 'โซนไม่ครอบคลุม' }).click();
+    await this.page.getByTestId('Rejected').click();
+  }
 
   async editShopName() {
     await this.fieldShopName.fill(inputFiled.storeName);
@@ -75,6 +86,8 @@ exports.fieldInformation = class fieldInformation {
     await this.typeStore.click();
     await this.page.locator("#store-info").getByText("ข้อมูลร้านค้า").click();
     await this.typeStore.click();
+    // await this.typeStore.selectOption({ name: 'ร้านเบ็ดเตล็ด' });
+
     await this.page.getByRole("option", { name: 'ร้านเบ็ดเตล็ด' }).click();
   }
 
@@ -118,6 +131,6 @@ exports.fieldInformation = class fieldInformation {
   }
   async submit() {
     await this.buttonSubmit.click();
+    await this.page.waitForTimeout(2000);
   }
-
 };

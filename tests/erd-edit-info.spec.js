@@ -27,69 +27,63 @@ const inputFiled = {
     billaddress: "100/226",
   };
 
-
 test.describe('senario การแก้ไขข้อมูล', () => {
     test.beforeEach('เข้าสู่ระบบหน้า AURA และไปที่ tab อนุมัติ ',async ({ page }) => {
         const adminLogin = new TNTLoginPage(page);
         await adminLogin.gotoLoginAdminPage();
-        await adminLogin.loginAdminPage(users.adminERD.username, users.adminERD.password);
-        await page.waitForTimeout(2000);
-        await page.getByText('อนุมัติแล้ว').click();
-        await page.waitForTimeout(2000);
-        await page.getByRole('row', { name: 'ID: 175'}).getByRole('button').click();
-        await page.waitForTimeout(2000);
+        await adminLogin.loginAdminPage(users.adminERD.username, users.adminERD.password);        
+        
+        const HomePage = new homePage(page); // กด tab อนุมัติ
+        await HomePage.goToConfirmedTab();
+        await HomePage.clickPencil();
     });
     test('แก้ไขข้อมูล ', async ({ page }) => {
+        const editInformation = new fieldInformation(page);
         await test.step('Step 1: แก้ไขชื่อร้าน', async () => {
-            const editInformation = new fieldInformation(page);
             await editInformation.editShopName(inputFiled.ShopName);
         });
         await test.step('Step 2: แก้ไขชื่อ', async () => {
-            const editInformation = new fieldInformation(page);
             await editInformation.editFirstName(inputFiled.firstName);
         });
         await test.step('Step 3: แก้ไขนามสกุล', async () => {
-            const editInformation = new fieldInformation(page);
             await editInformation.editLastName(inputFiled.lastName);
         });
         await test.step('Step 4: แก้ไขเลขเสียภาษี', async () => {
-            const editInformation = new fieldInformation(page);
             await editInformation.editTaxId(inputFiled.taxId);
         });
         await test.step('Step 5: แก้ไขประเภทร้านค้า', async () => {
-            const editInformation = new fieldInformation(page);
             await editInformation.editTypeStore();
         });
         await test.step('Step 6: แก้ไขเวลาเปิด-ปิด', async () => {
-            const editInformation = new fieldInformation(page);
             await editInformation.editStartHR();
             await editInformation.editStartMin();
             await editInformation.editEndHR();
             await editInformation.editEndtMin();
         });
         await test.step('Step 7: แก้ไขวันเปิด(ส-อา)', async () => {
-            const editInformation = new fieldInformation(page);
             await editInformation.editOpenDay();
         });
         await test.step('Step 8: แก้ไขที่อยู่', async () => {
-            const editInformation = new fieldInformation(page);
             await editInformation.editPostCode(inputFiled.postCode);
             await editInformation.editSubDistrict();
             await editInformation.editAddress(inputFiled.address);
         });
         await test.step('Step 9: เลือกที่อยู่รับบิลเป็นที่อยู่เดียวกันกับที่อยู่จัดส่ง', async () => {
-            const editInformation = new fieldInformation(page);
             await editInformation.editToSameAddress();
         });
         await test.step('Step 10: บันทึก', async () => {
-            const editInformation = new fieldInformation(page);
             await editInformation.submit();
         });
     });
-    test('เปลี่ยนสถานะ', async ({ page }) => {
+
+    test('Test case : เปลี่ยนสถานะร้านค้าเป็นปฏิเสธ', async ({ page }) => {
+        const changeStatus = new fieldInformation(page);
+
         await test.step('Step 1: เปลี่ยนสถานะเป็นปฏิเสธ', async () => {
-            const changeStatusReject = new fieldInformation(page);
-            await changeStatusReject.changeStatus();
+            await changeStatus.changeStatus();
+        });
+        await test.step('Step 2: บันทึก', async () => {
+            await changeStatus.submit();
         });
     });
 });
