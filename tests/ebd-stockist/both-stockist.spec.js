@@ -12,8 +12,6 @@ test.describe("ตรวจสอบการทำงานหน้าข้�
   test("ไปหน้าแก้ไขข้อมูลร้านค้าด้วยไอคอนดินสอแก้ไข", async ({ page }) => {
     const adminLogin = new TNTLoginPage(page);
     await adminLogin.gotoLoginAdminPage();
-    await page.locator("#kc-current-locale-link").click();
-    await page.getByRole("link", { name: "ไทย" }).click();
     await adminLogin.loginAdminPage(
       users.adminEBD.username,
       users.adminEBD.password

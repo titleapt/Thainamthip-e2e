@@ -28,8 +28,6 @@ test.beforeEach('เข้าสู่ระบบด้วย eBD ได้ส�
     const login = new TNTLoginPage(page);
 
     await login.gotoLoginAdminPage();
-    await page.locator('#kc-current-locale-link').click();
-    await page.getByRole('link', { name: 'ไทย' }).click();
     await login.loginAdminPage(users.adminEBD.username, users.adminEBD.password);
     await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
 });

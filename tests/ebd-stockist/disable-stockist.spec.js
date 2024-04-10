@@ -35,8 +35,6 @@ test.beforeEach(async ({ page }) => {
 
     await test.step('ผู้ใช้งาน login ด้วย Role eBD', async () => {
         await adminLogin.gotoLoginAdminPage();
-        await page.locator('#kc-current-locale-link').click();
-        await page.getByRole('link', { name: 'ไทย' }).click();
         // await page.getByRole('link', { name: 'English' }).click();
         await adminLogin.loginAdminPage(users.adminEBD.username, users.adminEBD.password);
     });

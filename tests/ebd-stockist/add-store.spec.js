@@ -27,8 +27,6 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
 
     await test.step("ตรวจสอบการเข้าหน้าเพิ่มร้านค้า", async () => {
       await adminLogin.gotoLoginAdminPage();
-      await page.locator("#kc-current-locale-link").click();
-      await page.getByRole("link", { name: "ไทย" }).click();
       await adminLogin.loginAdminPage(
         users.adminEBD.username,
         users.adminEBD.password
