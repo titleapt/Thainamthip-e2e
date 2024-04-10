@@ -1,4 +1,3 @@
-// @ts-check
 const { defineConfig, devices } = require('@playwright/test');
 const { chromium, firefox, webkit } = require('@playwright/test');
 
@@ -59,6 +58,10 @@ module.exports = defineConfig({
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
+        launchOptions: {
+          slowMo: 1000,
+          headless: false,
+        },
         // viewport: { width: 768, height: 1000 },
       },
     },
@@ -100,4 +103,3 @@ module.exports = defineConfig({
   //   reuseExistingServer: !process.env.CI,
   // },
 });
-

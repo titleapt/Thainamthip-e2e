@@ -8,11 +8,13 @@ exports.TNTLoginPage = class TNTLoginPage {
         this.fieldUsername = page.locator('id=username');
         this.fieldPassword = page.locator('id=password');
         this.buttonLogIn = page.getByRole('button', { name: 'Sign In' });
+     
     }
 
     async gotoLoginAdminPage() {
         await this.page.goto('https://tnt-admin-dev.odd.works/auth');
         await expect(this.textTitlePageName).toBeVisible();
+     
     }
 
     async gotoLoginRetailerPage() {
