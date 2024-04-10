@@ -21,9 +21,11 @@ exports.StatusPending = class StatusPending {
     this.fieldEmail = page.getByPlaceholder("กรอกอีเมล")
 
     this.selectFieldCustomerType = page.getByTestId('customerTypeId').getByRole('combobox')
-    this.fieldCustomerType = page.getByRole('option', { name: 'TT-DSD', exact: true })
+    this.fieldCustomerType1 = page.getByRole('option', { name: 'TT-DSD', exact: true })
+    this.fieldCustomerType2 = page.getByRole('option', { name: 'TT-DS', exact: true })
     this.selectFieldStoreType = page.getByTestId('storeTypeId').getByRole('combobox')
-    this.fieldStoreType =  page.getByRole('option', { name: 'ร้านอาหาร', exact: true })
+    this.fieldStoreType1 =  page.getByRole('option', { name: 'ร้านอาหาร', exact: true })
+    this.fieldStoreType2 =  page.getByRole('option', { name: 'ร้านเบ็ดเตล็ด', exact: true })
     this.selectFieldStarHours = page.getByTestId('startHours').getByRole('combobox')
     this.fieldStarHours = page.getByRole('option', { name: '01' })
     this.selectFieldStarMin = page.getByTestId('startMin').getByRole('combobox')
@@ -31,7 +33,8 @@ exports.StatusPending = class StatusPending {
     this.selectFieldEndHours = page.getByTestId('endHours').getByRole('combobox')
     this.fieldEndHours = page.getByRole('option', { name: '03' })
     this.selectFieldEndMin = page.getByTestId('endMin').getByRole('combobox')
-    this.fieldEndMin = page.getByRole('option', { name: '01' })
+    this.fieldEndMin1 = page.getByRole('option', { name: '01' })
+    this.fieldEndMin2 = page.getByRole('option', { name: '00' })
     this.selectFieldDayOpen1 = page.getByText('อ', { exact: true })
     this.selectFieldDayOpen2 = page.getByText('ศ', { exact: true })
 
@@ -80,14 +83,20 @@ exports.StatusPending = class StatusPending {
   async editSelectFieldCustomerType() {
     await this.selectFieldCustomerType.click();
   }
-  async inputFieldCustomerType() {
-    await this.fieldCustomerType.click();
+  async inputFieldCustomerType1() {
+    await this.fieldCustomerType1.click();
+  }
+  async inputFieldCustomerType2() {
+    await this.fieldCustomerType2.click();
   }
   async editSelectFieldStoreType() {
     await this.selectFieldStoreType.click();
   }
-  async inputFieldStoreType() {
-    await this.fieldStoreType.click();
+  async inputFieldStoreType1() {
+    await this.fieldStoreType1.click();
+  }
+  async inputFieldStoreType2() {
+    await this.fieldStoreType2.click();
   }
   async editSelectFieldStarHours() {
     await this.selectFieldStarHours.click();
@@ -110,8 +119,11 @@ exports.StatusPending = class StatusPending {
   async editSelectFieldEndMin() {
     await this.selectFieldEndMin.click();
   }
-  async inputFieldEndMin() {
-    await this.fieldEndMin.click();
+  async inputFieldEndMin1() {
+    await this.fieldEndMin1.click();
+  }
+  async inputFieldEndMin2() {
+    await this.fieldEndMin2.click();
   }
   async editSelectFieldDayOpen1() {
     await this.selectFieldDayOpen1.click();

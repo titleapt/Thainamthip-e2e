@@ -50,9 +50,9 @@ test.describe("Role ERD ต้องการแก้ไขข้อมูล�
     });
     await test.step("แก้ไขข้อมูลแท็ปรอดำเนินการ หัวข้อข้อมูลร้านค้า", async () => {
       await editPending.editSelectFieldCustomerType();
-      await editPending.inputFieldCustomerType();
+      await editPending.inputFieldCustomerType1();
       await editPending.editSelectFieldStoreType();
-      await editPending.inputFieldStoreType();
+      await editPending.inputFieldStoreType1();
       await editPending.editSelectFieldStarHours();
       await editPending.inputFieldStarHours();
       await editPending.editSelectFieldStarMin();
@@ -60,7 +60,7 @@ test.describe("Role ERD ต้องการแก้ไขข้อมูล�
       await editPending.editSelectFieldEndHours();
       await editPending.inputFieldEndHours();
       await editPending.editSelectFieldEndMin();
-      await editPending.inputFieldEndMin();
+      await editPending.inputFieldEndMin1();
       await editPending.editSelectFieldDayOpen1();
       await editPending.editSelectFieldDayOpen2();
     });
@@ -91,9 +91,9 @@ test.describe("Role ERD ต้องการแก้ไขข้อมูล�
     });
     await test.step("แก้ไขข้อมูลแท็ปรอดำเนินการ หัวข้อข้อมูลร้านค้า", async () => {
       await editPending.editSelectFieldCustomerType();
-      await editPending.inputFieldCustomerType();
+      await editPending.inputFieldCustomerType2();
       await editPending.editSelectFieldStoreType();
-      await editPending.inputFieldStoreType();
+      await editPending.inputFieldStoreType2();
       await editPending.editSelectFieldStarHours();
       await editPending.inputFieldStarHours();
       await editPending.editSelectFieldStarMin();
@@ -101,7 +101,7 @@ test.describe("Role ERD ต้องการแก้ไขข้อมูล�
       await editPending.editSelectFieldEndHours();
       await editPending.inputFieldEndHours();
       await editPending.editSelectFieldEndMin();
-      await editPending.inputFieldEndMin();
+      await editPending.inputFieldEndMin2();
       await editPending.editSelectFieldDayOpen1();
       await editPending.editSelectFieldDayOpen2();
     });
