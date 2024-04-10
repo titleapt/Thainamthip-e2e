@@ -28,7 +28,7 @@ module.exports = defineConfig({
     actionTimeout: 30_000,
     navigationTimeout: 30_000,
     testIdAttribute: "data-testid",                 // Playwright default is "data-testid"
-    headless: false,
+    headless: true,
     viewport: { width: 768, height: 1000 },
     baseURL: 'https://dev-mychannel.cdc.ais.th/',    // baseURL: process.env.BASE_URL,
     trace: "on-first-retry",
@@ -48,7 +48,6 @@ module.exports = defineConfig({
         ...devices['Desktop Chrome'],
         launchOptions: {
           slowMo: 1000,
-          headless: true,
         },
         // viewport: { width: 768, height: 1000 },
       },
