@@ -11,17 +11,17 @@ const dataInformation = {
     lastName: 'มาเร็ว',
     phoneNumber: '080-0000000',
     bankAccountName: 'มารวย',
-    bank: 'ธนาคารกสิกรไทย',
+    bank: 'ธนาคารกรุงไทย',
     bankAccountNo: '1110001111',
 }
 const dataShopAddress = {
     shopPostCode: '10400',
-    shopSubdistrict: 'สามเสนใน',
+    shopSubdistrict: 'ดินแดง',
     shopAddress: '11111',
 }
 const dataBillingAddress = {
     billngPostcode: '10400',
-    billngSubdistrict: 'สามเสนใน',
+    billngSubdistrict: 'ดินแดง',
     billingAddress: '11111',
 }
 test.beforeEach('เข้าสู่ระบบด้วย eBD ได้สำเร็จ', async ({ page }) => {
@@ -34,18 +34,16 @@ test.beforeEach('เข้าสู่ระบบด้วย eBD ได้ส�
     await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
 });
 
-test.describe('ผู้ใช้งานสามารถแก้ไขข้อมูลร้านค้าส่งได้สำเร็จ', async () => {
-    test('ผู้ใช้งานต้องการแก้ไขข้อมูลร้านค้าส่ง', async ({ page }) => {
+test.describe('ผู้ใช้งานต้องการแก้ไขข้อมูลร้านค้าส่ง', async () => {
+    test('กรณีผู้ใช้งานแก้ไขข้อมูลร้านค้าส่งได้สำเร็จ', async ({ page }) => {
         const InformationStockist = new TNTEditPage(page);
         await test.step('กดปุ่มแก้ไขที่หน้ารายการ', async () => {
             await page.locator(`(//div[@class='tab-section']//div)[1]`).click();
             await page.waitForTimeout(500);
             await page.locator(`//table[contains(@class,'mat-mdc-table mdc-data-table__table')]/tbody[1]/tr[6]/td[8]/div[1]/button[1]/img[1]`).click();
         });
-
         await test.step("แก้ไขข้อมูลการสร้างบัญชี Aura", async () => {
             const element = page.locator('//div[@class=\'del\']//img[1]');
-
             if (await element.isVisible()) {
                 await page.locator(`//div[@class=\'del\']//img[1]`).click();
                 await page.locator(`//button[text()='ลบ']`).click();
@@ -58,7 +56,6 @@ test.describe('ผู้ใช้งานสามารถแก้ไขข�
                 await page.waitForTimeout(2000);
             }
         });
-
         await test.step('แก้ไขข้อมูลผู้ลงทะเบียน', async () => {
             await InformationStockist.editStoreName(dataInformation.shopName);
             await InformationStockist.editRegisteredName(dataInformation.registeredName);
@@ -69,7 +66,6 @@ test.describe('ผู้ใช้งานสามารถแก้ไขข�
             await InformationStockist.editBankServiceProvider(dataInformation.bank);
             await InformationStockist.editBankAccountNo(dataInformation.bankAccountNo);
         });
-
         await test.step('แก้ไขที่ตั้งร้านค้า', async () => {
             const shopAddressStockist = new TNTEditPage(page);
             await shopAddressStockist.editPostCode(dataShopAddress.shopPostCode);
@@ -88,3 +84,5 @@ test.describe('ผู้ใช้งานสามารถแก้ไขข�
         });
     });
 });
+
+
