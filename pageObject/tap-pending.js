@@ -8,6 +8,7 @@ exports.StatusPending = class StatusPending {
     );
     this.selectStatus = page.getByTestId('status').getByRole('combobox');
     this.selectApprove = page.getByRole('option', { name: 'อนุมัติ' });
+    this.selectPending = page.getByRole('option', { name: 'รอดำเนินการ / ดราฟท์' });
     this.selectReject = page.getByRole('option', { name: 'ปฏิเสธ', exact: true });
 
     this.fieldStoreName = page.getByPlaceholder("กรอกชื่อร้านค้า")
@@ -168,5 +169,13 @@ exports.StatusPending = class StatusPending {
   async buttonCancel(){
     await this.page.getByTestId('cancel').click();
     await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
+  }
+
+  async addStore(){
+    await this.page.getByRole("link", { name: "เพิ่มร้านค้าปลีก" }).click();
+    await this.selectStatus.click();
+    await this.selectPending.click();
+    await this.buttonSubmit.click();
+    await this.page.locator('app-side-bar div').filter({ hasText: /^ร้านค้าปลีก$/ }).click();
   }
 };

@@ -39,6 +39,7 @@ test.describe("Role ERD ต้องการแก้ไขข้อมูล�
     const editPending = new StatusPending(page);
 
     await test.step("แก้ไขข้อมูลแท็ปรอดำเนินการ หัวข้อข้อมูลผู้ลงทะเบียน", async () => {
+      await editPending.addStore();
       await editPending.chooseIds();
       await editPending.editStoreName(testData.storeName);
       await editPending.editName(testData.name);
@@ -74,12 +75,25 @@ test.describe("Role ERD ต้องการแก้ไขข้อมูล�
     });
   });
 
+  test("กรณีแก้ไขข้อมูลแท็ปรอดำเนินการ โดยเปลี่ยนสถานะเป็นอนุมัติ", async ({
+    page,
+  }) => {
+    const editPending = new StatusPending(page);
+
+    await test.step("แก้ไขข้อมูลแท็ปรอดำเนินการ หัวข้อสถานะ", async () => {
+      await editPending.chooseIds();
+      await editPending.selectStatusApprove();
+      await editPending.clickButton();
+    });
+  });
+
   test("กรณีแก้ไขข้อมูลแท็ปรอดำเนินการ โดยไม่เปลี่ยนสถานะ และกดยกเลิก", async ({
     page,
   }) => {
     const editPending = new StatusPending(page);
 
     await test.step("แก้ไขข้อมูลแท็ปรอดำเนินการ หัวข้อข้อมูลผู้ลงทะเบียน", async () => {
+      await editPending.addStore();
       await editPending.chooseIds();
       await editPending.editStoreName(testData.storeName);
       await editPending.editName(testData.name);
@@ -107,17 +121,7 @@ test.describe("Role ERD ต้องการแก้ไขข้อมูล�
     });
   });
 
-  test("กรณีแก้ไขข้อมูลแท็ปรอดำเนินการ โดยเปลี่ยนสถานะเป็นอนุมัติ", async ({
-    page,
-  }) => {
-    const editPending = new StatusPending(page);
 
-    await test.step("แก้ไขข้อมูลแท็ปรอดำเนินการ หัวข้อสถานะ", async () => {
-      await editPending.chooseIds();
-      await editPending.selectStatusApprove();
-      await editPending.clickButton();
-    });
-  });
 
   test("กรณีแก้ไขข้อมูลแท็ปรอดำเนินการ โดยเปลี่ยนสถานะเป็นอนุมัติ และกรอกข้อมูลไม่ครบ", async ({
     page,
