@@ -34,7 +34,7 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
         users.adminEBD.password
       );
     });
-    await test.step("ตรวจสอบการเข้าหน้าเพิ่มร้านค้า", async () => {
+    await test.step("ตรวจสอบการกดปุ่มเพิ่มร้านค้า", async () => {
       await addStockist.clickButtonAddStockist();
     });
 
