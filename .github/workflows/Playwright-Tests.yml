@@ -33,7 +33,7 @@ jobs:
       - name: Run Playwright tests
         run: npm run test $(echo ${{ matrix.browser }})
         env:
-          PLAYWRIGHT_BROWSER=${{ matrix.browser }}
+          PLAYWRIGHT_BROWSER: chromium
       - name: Allure report to history
         uses: actions/upload-artifact@v3
         with:
