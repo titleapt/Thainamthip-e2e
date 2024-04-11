@@ -98,7 +98,7 @@ exports.TNTEditPage = class TNTEditPage {
     await this.fieldbillingAddress.fill(BillingAddress);
     await expect(this.fieldbillingAddress).toHaveValue(BillingAddress);
   }
-  async buttonSavesdit() {
+  async buttonSaveedit() {
     await this.buttonSave.click();
   }
 

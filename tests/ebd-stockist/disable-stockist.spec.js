@@ -119,7 +119,7 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
         await test.step('กดบันทึกการแก้ไข', async () => {
             const save = new TNTEditPage(page);
             await page.waitForTimeout(500);
-            await save.buttonSavesdit();
+            await save.buttonSaveedit();
         })
     });
 
