@@ -22,10 +22,11 @@ exports.TNTEditPage = class TNTEditPage {
     this.fieldbillingPostCode = page.locator("#billingPostCode");
     this.fieldbillingSubdistrict = page.locator("[name=billingSubdistrict]").getByRole("combobox");
     this.fieldbillingAddress = page.locator("#billingAddress");
-    this.buttonSave = page.getByText("บันทึก");
+    this.buttonSave = page.locator(`//a[contains(@class,'btn-submit btn')]`);
     this.logo = page.locator("input[type=file]");
     this.deleteBtn = page.locator(`//div[@class=\'del\']//img[1]`);
     this.comfirmDeleteBtn = page.locator(`//button[text()='ลบ']`);
+    this.buttonClearAll = page.getByTitle('Clear all').first();
   }
 
   async editStoreName(StoreName) {
@@ -57,7 +58,8 @@ exports.TNTEditPage = class TNTEditPage {
   }
   async editBankServiceProvider(RegistrantSubdistrict) {
     // ตัวอย่าง RegistrantSubdistrict = ธนาคารทหารไทยธนชาต
-    await this.page.getByTitle('Clear all').first();
+    await expect(this.buttonClearAll).toBeVisible();
+    await this.buttonClearAll.click();
     await this.fieldBankServiceProvider.click();
     await this.page.getByRole("option", { name: RegistrantSubdistrict, exact: true }).click();
   }
@@ -66,11 +68,11 @@ exports.TNTEditPage = class TNTEditPage {
     await expect(this.fieldBankAccountNo).toHaveValue(BankAccountNo);
   }
   async editPostCode(PostCode) {
+    await this.page.locator("[id=postCode]").clear();
     await this.fieldPostCode.fill(PostCode);
     await expect(this.fieldPostCode).toHaveValue(PostCode);
   }
   async editSubdistrict(Subdistrict) {  // ตัวอย่าง Subdistrict = สามเสนนอก
-    await this.page.getByTitle("Clear all").nth(1).click();
     await this.fieldSubdistrict.click();
     await this.page.getByRole("option", { name: Subdistrict, exact: true }).click();
   }
@@ -83,7 +85,10 @@ exports.TNTEditPage = class TNTEditPage {
     if (Checkbox) { //true
         await this.buttoncheck.uncheck();
         await this.fieldbillingPostCode.fill(BillingPostCode);
-    } // false
+    }else{
+        await this.page.locator("[id=billingPostCode]").clear();
+        await this.fieldbillingPostCode.fill(BillingPostCode);
+    }// false
   }
   async editbillingPostCode(BillingSubdistrict) {
     await this.fieldbillingSubdistrict.click();
@@ -111,18 +116,4 @@ exports.TNTEditPage = class TNTEditPage {
       await this.logo.setInputFiles(filePath);
     }
   }
-  // async editLogo(filePath) {
-  //     // const element = this.deleteBtn; //กำหนดตัวแปรเพื่อใช้ในการตรวจสอบ
-
-  //     // if (await element.isVisible()) {    //ตรวจสอบว่ามีปุ่มลบไหม
-  //     //     await this.deleteBtn.click();       //ถ้ามี กดปุ่มลบ
-  //     //     await this.comfirmDeleteBtn.click();           //กดปุ่มลบบน Modal
-  //     //     await this.logo.setInputFiles(filePath)
-  //     //     await expect(this.page.locator(`//p[text()=' โลโก้ร้านค้า ']`)).toHaveText('โลโก้ร้านค้า');
-  //     //     //await page.waitForTimeout(10000);
-  //     // } else {
-  //     //     await this.logo.setInputFiles(filePath)
-  //     // }
-
-  // }
 };

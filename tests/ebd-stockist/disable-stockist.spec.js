@@ -52,14 +52,14 @@ test.beforeEach(async ({ page }) => {
 test.describe('ผู้ใช้งานต้องการแก้ไขข้อมูลร้านค้าส่งใน Tab ปิดการใช้งาน ได้สำเร็จ', async () => {
     
     test('TC001-ผู้ใช้งานแก้ไขข้อมูล Tab Menu ข้อมูลร้านค้า โดยแก้ข้อมูลทุก field และที่อยู่สำหรับการเรียกเก็บเงินจะต้องไม่อิงตามที่ตั้งร้านค้า', async ({ page }) => {
-        const save = new TNTEditPage(page);
+        
         const element = page.locator('//div[@class=\'del\']//img[1]'); //กำหนดตัวแปรเพื่อใช้ในการตรวจสอบ
         const InformationStockist = new TNTEditPage(page);
 
         await test.step('กด Tab ข้อมูลร้านค้า', async () => {
             await page.getByRole('button', { name: 'ข้อมูลร้านค้า' }).click();
         })
-        
+        await page.waitForTimeout(1500);
         await test.step('แก้ไขโลโก้ร้านค้า', async () => {
             if (await element.isVisible()) {    //ตรวจสอบว่ามีปุ่มลบไหม
                 await page.locator(`//div[@class=\'del\']//img[1]`).click();       //ถ้ามี กดปุ่มลบ
@@ -70,7 +70,7 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
             } else {
                 const filePath = './../../data-test/image1.png';
                 await page.setInputFiles('input[type=file]', filePath);
-                await page.waitForTimeout(2000);
+                await page.waitForTimeout(3000);
             }
         })
 
@@ -117,6 +117,8 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
             await InformationStockist.editbillingAddress(dataBillingAddress.BillingAddress);
         });
         await test.step('กดบันทึกการแก้ไข', async () => {
+            const save = new TNTEditPage(page);
+            await page.waitForTimeout(500);
             await save.buttonSavesdit();
         })
     });
@@ -146,8 +148,6 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
 });
 test.afterEach(async ({ page }) => {
     await test.step('Logout', async () => {
-        await page.waitForTimeout(500);
-        // await page.locator('app-side-bar div').filter({ hasText: /^ร้านค้าส่ง$/ }).click();    //Tabsidebar ร้านค้าส่ง
         await page.locator('app-nav-bar i').nth(2).click();
         await page.getByText('ออกจากระบบ').click();
         await page.getByRole('button', { name: 'ตกลง' }).click();
