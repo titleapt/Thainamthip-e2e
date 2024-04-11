@@ -7,7 +7,7 @@ const { GenEmail } = require("../../pageObject/gen-email");
 
 
 const testData = {
-  logo: "data-test/image1.png",
+  logo: "./../../data-test/image1.png",
   store_name: "เจริญสุข",
   registered_name: "เจริญสุข",
   tax_id: "1-1111-11111-11-1",
@@ -68,6 +68,7 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
 
     await test.step("ตรวจสอบการกดปุ่มตกลงเมื่อกรอกข้อมูลครบแล้ว", async () => {
       await addStockist.clickOkButton();
+      await page.waitForTimeout(1000)
     });
   });
 });
