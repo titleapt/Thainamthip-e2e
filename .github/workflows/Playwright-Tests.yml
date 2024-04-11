@@ -2,24 +2,24 @@ name: Playwright Tests
 
 on:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: "0 0 * * *"
   push:
-    branches: [ main ]  # Change to your desired branch(es)
+    branches: [main] # Change to your desired branch(es)
 
 jobs:
   test:
-    runs-on: ubuntu-latest  # Or any other supported runner (macOS, Windows)
+    runs-on: ubuntu-latest # Or any other supported runner (macOS, Windows)
     strategy:
       matrix:
-        browser: [ chromium ]  # Add more browsers if needed
+        browser: [chromium] # Add more browsers if needed
 
     steps:
-      - uses: actions/checkout@v3  # Checkout your code from the repository
+      - uses: actions/checkout@v3 # Checkout your code from the repository
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18  # Adjust if needed for your project
+          node-version: 18 # Adjust if needed for your project
 
       - name: Install dependencies
         run: npm ci
@@ -28,36 +28,11 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Run tests
-        run: npx playwright test  # Run all tests by default
-        env:
-          PLAYWRIGHT_BROWSER: chromium
-      - name: Allure report to history
-        uses: actions/upload-artifact@v3
+        run: npx playwright test # Run all tests by default
+
+      - name: Upload test report (optional)
+        uses: actions/upload-artifact@v3 # Upload test report for viewing
         with:
-          name: allure-results
-
-      - name: Install Allure Commandline
-        run: npm install -g allure-commandline
-
-      - name: Generate Allure report
-        run: allure generate --clean allure-results/ -o allure-report
-
-      - name: Deploy Allure report to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v2
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages  # Change if needed
-          publish_dir: allure-report  # Modify if report location changes
-
-      # - name: Download Playwright browsers (optional but recommended)
-      #   run: npx playwright install
-
-      # - name: Run tests
-      #   run: npx playwright test  # Run all tests by default
-
-      # - name: Upload test report (optional)
-      #   uses: actions/upload-artifact@v3  # Upload test report for viewing
-      #   with:
-      #     name: playwright-report
-      #     path: test-results/**/*.{html,json}  # Adjust path if needed
+          name: playwright-report
+          path: test-results/**/*.{html,json} # Adjust path if needed
 
