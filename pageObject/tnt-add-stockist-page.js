@@ -1,10 +1,11 @@
 const { expect } = require("@playwright/test");
+const { GenEmail } = require("../pageObject/gen-email");
 
 exports.AddStockistPage = class AddStockistPage {
   constructor(page) {
     this.page = page;
     this.button_add_stockist = page.getByText("เพิ่มร้านค้าส่ง");
-    this.input_email = page.getByPlaceholder("กรอกอีเมล");
+    this.input_email = page.locator('//*[@id="email"]');
     this.upload_logo = page.locator('//*[@id="1"]');
     this.input_store_name = page.getByPlaceholder("กรอกชื่อร้านค้า");
     this.registered_name = page.getByPlaceholder("กรอกชื่อที่จดทะเบียน");
@@ -21,12 +22,15 @@ exports.AddStockistPage = class AddStockistPage {
     this.checkbox_same_address = page.getByRole("checkbox");
     this.ok_button = page.getByText('บันทึก')
   }
+  
   async clickButtonAddStockist() {
     await this.button_add_stockist.click();
   }
   async inputEmail(text) {
-    await this.input_email.fill(text);
-    await expect(this.input_email).toHaveValue(text);
+    const genEmail = new GenEmail();
+    const generatedEmail = await genEmail.generateEmail(text); 
+    await this.input_email.fill(generatedEmail); 
+    await expect(this.input_email).toHaveValue(generatedEmail);
   }
   async uploadLogo(image) {
     await this.upload_logo.setInputFiles(image);

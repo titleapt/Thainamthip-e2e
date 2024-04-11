@@ -7,8 +7,7 @@ const { GenEmail } = require("../../pageObject/gen-email");
 
 
 const testData = {
-  // email: genEmail.generateEmail(""),
-  logo: "./../../data-test/image1.png",
+  logo: "data-test/image1.png",
   store_name: "เจริญสุข",
   registered_name: "เจริญสุข",
   tax_id: "1-1111-11111-11-1",
@@ -26,9 +25,7 @@ const testData = {
 test.describe("สร้างข้อมูลร้านค้า ได้สำเร็จ", async () => {
   test("เพิ่มข้อมูลร้านค้า", async ({ page }) => {
     const adminLogin = new TNTLoginPage(page);
-    const addStockist = new AddStockistPage(page);
-    const genEmail = new GenEmail();
-    
+    const addStockist = new AddStockistPage(page);    
 
     await test.step("ตรวจสอบการเข้าหน้าเพิ่มร้านค้า", async () => {
       await adminLogin.gotoLoginAdminPage();
@@ -42,7 +39,7 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
     });
 
     await test.step("ตรวจสอบการกรอกข้อมูลการสร้างบัญชี Aura", async () => {
-      await genEmail.generateEmail("");
+      await addStockist.inputEmail('#*');
       await addStockist.uploadLogo(testData.logo);
     });
 
@@ -60,7 +57,7 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
 
     await test.step("ตรวจสอบการกรอกข้อมูลที่ตั้งร้านค้า", async () => {
       await addStockist.inputPostCode(testData.postcode);
-      await page.waitForTimeout(1000);
+      await page.waitForTimeout(400);
       await addStockist.chooseYourSubDistrict(testData.sub_district);
       await addStockist.inputAddress(testData.address)
     });
@@ -71,7 +68,6 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
 
     await test.step("ตรวจสอบการกดปุ่มตกลงเมื่อกรอกข้อมูลครบแล้ว", async () => {
       await addStockist.clickOkButton();
-      await page.waitForTimeout(2000);
     });
   });
 });
