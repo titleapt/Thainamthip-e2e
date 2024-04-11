@@ -4,11 +4,11 @@ const { TNTCreateRetail } = require("../../pageObject/create-retailer");
 const { users } = require("../../data-test/data.json");
 
 const data1 = {
-  ShopName: "COcocake",
+  ShopName: "COcocake-1",
   firstName: "nongcake",
   lastName: "bundsawat",
   idTax: "1320202020202",
-  mobileNo: "0987878799",
+  mobileNo: "0963620314",
   mobileSec: "0959994444",
   email: "cake@odds.team",
   cusType: "TT-DS",
@@ -30,8 +30,8 @@ const data2 = {
   firstName: "นรง",
   lastName: "นามสมมุติ",
   idTax: "13202030000",
-  mobileNo: "0111111111",
-  mobileSec: "0222222222",
+  mobileNo: "0922222222",
+  mobileSec: "0822222222",
   email: "cake@odds.team",
   cusType: "TT-DS",
   storeType: "ร้านเบ็ดเตล็ด",
@@ -137,12 +137,12 @@ test.describe("Case : User สามารถสร้างร้านค้�
     });
     
     const data4 = {
-      ShopName: "ธงฟ้า",
+      ShopName: "ธงฟ้า-2",
       firstName: "นรง",
       lastName: "นามสมมุติ",
       idTax: "13202030000",
-      mobileNo: "0111111111",
-      mobileSec: "0222222222",
+      mobileNo: "0944444444",
+      mobileSec: "0844444444",
       email: "cake@odds.team",
       cusType: "TT-DS",
       storeType: "ร้านเบ็ดเตล็ด",
@@ -196,12 +196,12 @@ test.describe("Case : User สามารถสร้างร้านค้�
     });
     //5 เพิ่มร้านค้าปลีก กรอกข้อมูลครบ แล้วกดปุ่มยกเลิก
     const data5 = {
-      ShopName: "ธงฟ้า",
+      ShopName: "ธงฟ้า-3",
       firstName: "นรง",
       lastName: "นามสมมุติ",
       idTax: "13202030000",
-      mobileNo: "0111111111",
-      mobileSec: "0222222222",
+      mobileNo: "0955555555",
+      mobileSec: "0855555555",
       email: "cake@odds.team",
       cusType: "TT-DS",
       storeType: "ร้านเบ็ดเตล็ด",
