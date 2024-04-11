@@ -28,7 +28,7 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Run tests
-        run: npx playwright test $(echo ${{ matrix.browser }})  # Run all tests by default
+        run: npx playwright test  # Run all tests by default
         env:
           PLAYWRIGHT_BROWSER: chromium
       - name: Allure report to history
