@@ -22,15 +22,18 @@ module.exports = defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ['html']
+
   ],
+  timeout: 180000,
+  expect: { timeout: 30000 },
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     actionTimeout: 30_000,
     navigationTimeout: 30_000,
     testIdAttribute: "data-testid",                 // Playwright default is "data-testid"
-    headless: true,
+    headless: false,
     viewport: { width: 768, height: 1000 },
-    baseURL: 'https://dev-mychannel.cdc.ais.th/',    // baseURL: process.env.BASE_URL,
+    baseURL: '',    // baseURL: process.env.BASE_URL,
     trace: "on-first-retry",
     ignoreHTTPSErrors: true,
     video: "on",
@@ -44,10 +47,10 @@ module.exports = defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { 
+      use: {
         ...devices['Desktop Chrome'],
         launchOptions: {
-          slowMo: 1000,
+          slowMo: 800,
         },
         // viewport: { width: 768, height: 1000 },
       },
