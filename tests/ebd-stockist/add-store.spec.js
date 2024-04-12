@@ -2,9 +2,6 @@ const { test, expect } = require("@playwright/test");
 const { users } = require("../../data-test/data.json");
 const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
 const { AddStockistPage } = require("../../pageObject/tnt-add-stockist-page");
-const { GenEmail } = require("../../pageObject/gen-email");
-
-
 
 const testData = {
   logo: "./../../data-test/image1.png",
@@ -22,12 +19,12 @@ const testData = {
   address: "404/04"
   
 };
-test.describe("สร้างข้อมูลร้านค้า ได้สำเร็จ", async () => {
+test.describe("ตรวจสอบการสร้างข้อมูลร้านค้าได้สำเร็จ โดยที่อยู่เป็นที่เดียวกับที่อยู่สำหรับการเรียกเก็บเงิน", async () => {
   test("เพิ่มข้อมูลร้านค้า", async ({ page }) => {
     const adminLogin = new TNTLoginPage(page);
     const addStockist = new AddStockistPage(page);    
 
-    await test.step("ตรวจสอบการเข้าหน้าเพิ่มร้านค้า", async () => {
+    await test.step("ตรวจสอบการ login ด้วย role eBD", async () => {
       await adminLogin.gotoLoginAdminPage();
       await adminLogin.loginAdminPage(
         users.adminEBD.username,
@@ -62,7 +59,7 @@ test.describe("สร้างข้อมูลร้านค้า ได้�
       await addStockist.inputAddress(testData.address)
     });
 
-    await test.step("ตรวจสอบการกด check box เมื่อเป็นที่อยู่เดียวกัน", async () => {
+    await test.step("ตรวจสอบการกด check box เมื่อเป็นที่อยู่เดียวกับร้านค้า", async () => {
       await addStockist.checkboxSameAddress();
     });
 
