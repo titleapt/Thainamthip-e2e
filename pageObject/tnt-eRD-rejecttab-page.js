@@ -71,7 +71,7 @@ exports.eRDrejectTab = class eRDrejectTab {
 
     async gotoEditStoreInformation() {
         await this.page.getByTestId('customerTypeId').getByRole('textbox').click();
-        await this.page.getByRole('option', { name: 'TT-DS' , exact: true }).click();
+        await this.page.getByTestId('customerTypeId').getByRole('option', { name: 'TT-DS' , exact: true }).click();
         // await this.page.getByTestId('storeTypeId').getByRole('combobox').click();
         await this.page.locator('#store-info').getByText('ข้อมูลร้านค้า').click();
         await this.page.getByTestId('storeTypeId').getByRole('textbox').click();
