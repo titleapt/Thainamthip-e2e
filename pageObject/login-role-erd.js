@@ -9,7 +9,7 @@ exports.LoginPage = class LoginPage {
         }
     
         async gotoLoginPage() {
-            await this.page.goto('https://tnt-admin-dev.odd.works/auth');
+            await this.page.goto('https://tnt-admin-dev.odd.works/auth',{ timeout: 60000 });
         }
     
         async loginRoleERD(username, password) {

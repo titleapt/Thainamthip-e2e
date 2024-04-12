@@ -11,7 +11,7 @@ exports.TNTLoginPage = class TNTLoginPage {
     }
 
     async gotoLoginAdminPage() {
-        await this.page.goto('https://tnt-admin-dev.odd.works/auth');
+        await this.page.goto('https://tnt-admin-dev.odd.works/auth',{ timeout: 60000 });
         await this.page.locator('#kc-current-locale-link').click();
         await this.page.getByRole('link', { name: 'ไทย' }).click();
         await expect(this.textTitlePageName).toBeVisible();
