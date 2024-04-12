@@ -100,7 +100,7 @@ exports.eRDrejectTab = class eRDrejectTab {
         await this.page.getByTestId('postCode').getByPlaceholder('กรอกรหัสไปรษณีย์').fill('20000');
         await this.page.getByTestId('subdistrict').getByText('ตำบล *').click();
         await this.page.getByTestId('subdistrict').getByRole('textbox').click();
-        await this.page.getByRole('option', { name: 'บ้านโขด' }).click();
+        await this.page.getByTestId('subdistrict').getByRole('option', { name: 'บ้านโขด' }).click();
         await this.page.getByTestId('address').getByPlaceholder('กรอกที่อยู่').click();
         await this.page.getByTestId('address').getByPlaceholder('กรอกที่อยู่').fill('34/1');
         await this.page.getByText('ใช้ที่อยู่เดียวกันกับที่อยู่จัดส่ง').click();
@@ -115,7 +115,7 @@ exports.eRDrejectTab = class eRDrejectTab {
         await this.page.getByTestId('billingPostCode').getByPlaceholder('กรอกรหัสไปรษณีย์').fill('30000');
         await this.page.getByTestId('billingSubdistrict').getByText('ตำบล *').click();
         await this.page.getByTestId('billingSubdistrict').getByRole('combobox').click();
-        await this.page.getByRole('option', { name: 'มะเริง' }).click();
+        await this.page.getByTestId('billingSubdistrict').getByRole('option', { name: 'มะเริง' }).click();
         await this.page.getByTestId('billingAddress').getByPlaceholder('กรอกที่อยู่').click();
         await this.page.getByTestId('billingAddress').getByPlaceholder('กรอกที่อยู่').fill('123');
     }
