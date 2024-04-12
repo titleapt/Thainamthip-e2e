@@ -8,21 +8,41 @@ exports.homePage = class homePage {
         this.pending = page.getByText('รอดำเนินการ');
         this.confirmed = page.getByText('อนุมัติแล้ว');
         this.rejected = page.getByText('ปฏิเสธ');
-        this.iconPencil = page.getByRole('row', { name: 'ID: 175' }).getByRole('button');
-        // this.buttonLogOut = page.locator('app-nav-bar i').nth(2);
-        // this.dropdownLogout = page.locator('xpath=/html/body/app-root/app-layout-main/div/div/app-nav-bar/div/div[3]/div[3]')
+        this.iconPencilRow1 = page.locator("//html/body/app-root/app-layout-main/div/div/div/app-list/div[2]/div[2]/app-datatable/div[1]/table/tbody/tr[1]/td[6]/div/button[1]/img");
+        this.iconPencilRow2 = page.locator("//html/body/app-root/app-layout-main/div/div/div/app-list/div[2]/div[2]/app-datatable/div[1]/table/tbody/tr[2]/td[6]/div/button[1]/img");
+        this.iconPencilRow3 = page.locator("//html/body/app-root/app-layout-main/div/div/div/app-list/div[2]/div[2]/app-datatable/div[1]/table/tbody/tr[3]/td[6]/div/button[1]/img");
+        this.iconPencilRow4 = page.locator("//html/body/app-root/app-layout-main/div/div/div/app-list/div[2]/div[2]/app-datatable/div[1]/table/tbody/tr[4]/td[6]/div/button[1]/img");
+        this.iconPencilRow5 = page.locator("//html/body/app-root/app-layout-main/div/div/div/app-list/div[2]/div[2]/app-datatable/div[1]/table/tbody/tr[5]/td[6]/div/button[1]/img");
+
+
     }
 
     async goToConfirmedTab() {
         await this.confirmed.click();
     }
 
-    async clickPencil() {
-        await this.iconPencil.click();
+    async clickPencilRow1() {
+        await this.iconPencilRow1.click();
+        await this.page.waitForTimeout(2000);
     }
 
-    async adminLogout() {
-        await this.dropdownLogout.click();
-        await this.buttonLogOut.click();
+    async clickPencilRow2() {
+        await this.iconPencilRow2.click();
+        await this.page.waitForTimeout(2000);
+    }
+
+    async clickPencilRow3() {
+        await this.iconPencilRow3.click();
+        await this.page.waitForTimeout(2000);
+    }
+
+    async clickPencilRow4() {
+        await this.iconPencilRow4.click();
+        await this.page.waitForTimeout(2000);
+    }
+
+    async clickPencilRow5() {
+        await this.iconPencilRow5.click();
+        await this.page.waitForTimeout(2000);
     }
 };

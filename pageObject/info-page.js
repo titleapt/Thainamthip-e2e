@@ -48,6 +48,7 @@ exports.fieldInformation = class fieldInformation {
     this.satDay = page.getByText("ส", { exact: true });
     this.sunDay = page.getByText("อา", { exact: true });
     this.postCode = page.locator('//*[@id="postCode"]');
+    // this.postCode = page.getByTestId('postCode');
     this.subDistrict = page.getByTestId("subdistrict").getByRole("combobox");
     this.address = page.getByTestId('address').getByPlaceholder('กรอกที่อยู่');
 
@@ -60,7 +61,7 @@ exports.fieldInformation = class fieldInformation {
     await this.status.click();
     await this.page.getByRole('option', { name: 'ปฏิเสธ' }).click();
     await this.page.getByTestId('rejectCategory').getByRole('textbox').click();
-    await this.page.waitForTimeout(2000);
+    // await this.page.waitForTimeout(2000);
     await this.page.getByRole('option', { name: 'การเริ่มต้นใช้่งาน' }).click();
     await this.page.waitForTimeout(2000);
     await this.page.getByTestId('subRejectCategory').getByRole('textbox').click();
@@ -86,14 +87,12 @@ exports.fieldInformation = class fieldInformation {
     await this.typeStore.click();
     await this.page.locator("#store-info").getByText("ข้อมูลร้านค้า").click();
     await this.typeStore.click();
-    // await this.typeStore.selectOption({ name: 'ร้านเบ็ดเตล็ด' });
-
     await this.page.getByRole("option", { name: 'ร้านเบ็ดเตล็ด' }).click();
   }
 
   async editStartHR() {
     await this.startHR.click();
-    await this.page.getByRole("option", { name: "08" }).click();
+    await this.page.getByRole("option", { name: "08" }).click(); 
   }
 
   async editStartMin() {
@@ -118,7 +117,7 @@ exports.fieldInformation = class fieldInformation {
   async editPostCode() {
     await this.postCode.fill(inputFiled.postCode);
   }
-  async editSubDistrict(posecode) {
+  async editSubDistrict() {
     await this.subDistrict.click();
     await this.page.getByRole('option', { name: 'ลาดพร้าว' }).click();
   }
