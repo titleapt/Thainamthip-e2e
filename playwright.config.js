@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 // @ts-check
 const { defineConfig, devices } = require('@playwright/test');
+=======
+const { defineConfig, devices } = require("@playwright/test");
+>>>>>>> main
 
 /**
  * Read environment variables from file.
@@ -21,6 +25,7 @@ module.exports = defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
+<<<<<<< HEAD
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
@@ -31,6 +36,29 @@ module.exports = defineConfig({
     trace: 'on-first-retry',
     headless: false,
     permissions: ['geolocation'],
+=======
+  reporter: [
+    ['html']
+
+  ],
+  timeout: 180000,
+  expect: { timeout: 30000 },
+  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+  use: {
+    actionTimeout: 30_000,
+    navigationTimeout: 30_000,
+    testIdAttribute: "data-testid",                 // Playwright default is "data-testid"
+    headless: true,
+    viewport: { width: 768, height: 1000 },
+    baseURL: '',    // baseURL: process.env.BASE_URL,
+    trace: "on-first-retry",
+    ignoreHTTPSErrors: true,
+    video: "on",
+    screenshot: { mode: "only-on-failure", fullPage: true, omitBackground: false },
+    launchOptions: {
+      args: ['--no-sandbox', '--disable-setuid-sandbox'],
+    },
+>>>>>>> main
   },
 
   /* Configure projects for major browsers */
@@ -40,6 +68,7 @@ module.exports = defineConfig({
       use: { 
         ...devices['Desktop Chrome'],
         launchOptions: {
+<<<<<<< HEAD
           slowMo: 1000,
           headless: false,
         },
@@ -75,8 +104,14 @@ module.exports = defineConfig({
     //   name: 'Google Chrome',
     //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     // },
+=======
+          slowMo: 800,
+        },
+        // viewport: { width: 768, height: 1000 },
+      },
+    },
+>>>>>>> main
   ],
-
   /* Run your local dev server before starting the tests */
   // webServer: {
   //   command: 'npm run start',
@@ -84,4 +119,3 @@ module.exports = defineConfig({
   //   reuseExistingServer: !process.env.CI,
   // },
 });
-
