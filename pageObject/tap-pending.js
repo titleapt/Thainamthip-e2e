@@ -160,6 +160,13 @@ exports.StatusPending = class StatusPending {
     await this.page.getByTestId('Rejected').click();
   }
 
+  async notChooseSubRejectCategory() {
+    await expect(this.page.getByTestId('rejectCategory').getByRole('combobox')).toBeVisible();
+    await this.page.getByTestId('rejectCategory').getByRole('combobox').click();
+    await this.page.getByRole('option', { name: 'ประสิทธิภาพ' }).click();
+    await this.page.getByTestId('Rejected').click();
+  }
+
   async buttonLogout(){
     await this.page.locator('app-nav-bar i').nth(2).click();
     await this.page.getByText('ออกจากระบบ').click();

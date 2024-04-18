@@ -161,4 +161,22 @@ test.describe("Role ERD ต้องการแก้ไขข้อมูล�
       await editPending.clickButton();
     });
   });
+
+  test("กรณีแก้ไขข้อมูลแท็ปรอดำเนินการ โดยเปลี่ยนสถานะเป็นปฏิเสธ และไม่เลือกแรงจูงใจ", async ({
+    page,
+  }) => {
+    const editPending = new StatusPending(page);
+
+    await test.step("เลือกสถานะเป็น ปฏิเสธ", async () => {
+      await editPending.chooseIds();
+      await editPending.selectStatusReject();
+
+    });
+    await test.step("ไม่เลือกแรงจูงใจ", async () => {
+      await editPending.notChooseSubRejectCategory();
+      await expect(
+        page.locator(
+          "//div[text()='กรุณากรอกข้อมูล']")).toHaveText("กรุณากรอกข้อมูล");
+    });
+  });
 });
