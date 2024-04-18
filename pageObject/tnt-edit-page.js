@@ -6,27 +6,28 @@ exports.TNTEditPage = class TNTEditPage {
   constructor(page) {
     this.page = page;
     this.tabInformation = page.getByText("ข้อมูลร้านค้า");
-    this.fieldStoreName = page.getByPlaceholder("กรอกชื่อร้านค้า");
-    this.fieldRegisteredName = page.getByPlaceholder("กรอกชื่อที่จดทะเบียน");
-    this.fieldTaxID = page.getByPlaceholder("กรอกเลขประจำตัวผู้เสียภาษีอากร");
-    this.fieldFirstName = page.getByPlaceholder("กรอกชื่อ", { exact: true });
-    this.fieldLastName = page.getByPlaceholder("กรอกนามสกุล");
-    this.fieldMobilePhoneNo = page.getByPlaceholder("กรอกหมายเลขโทรศัพท์มือถือ");
-    this.fieldBankAccountName = page.getByPlaceholder("กรอกชื่อบัญชีรับเงิน");
+    this.fieldStoreName = page.locator('id=name');
+    this.fieldRegisteredName = page.locator('id=registeredName');
+    this.fieldTaxID = page.locator('id=taxId');
+    this.fieldFirstName = page.locator('id=firstName');
+    this.fieldLastName = page.locator('id=lastName');
+    this.fieldMobilePhoneNo = page.locator('id=phoneNumber');
+    this.fieldBankAccountName = page.locator('id=bankAccountName');
     this.fieldBankServiceProvider = page.locator("[name=code]").getByRole("combobox");
-    this.fieldBankAccountNo = page.getByPlaceholder("กรอกเลขที่บัญชีรับเงิน");
-    this.fieldPostCode = page.locator("#postCode");
+    this.fieldBankAccountNo = page.locator('id=bankAccountNo');
+    this.fieldPostCode = page.locator('id=postCode');
     this.fieldSubdistrict = page.locator("[name=subdistrict]").getByRole("combobox");
-    this.fieldAddress = page.locator("#address");
+    this.fieldAddress = page.locator('id=address');
     this.buttoncheck = page.getByRole("checkbox");
-    this.fieldbillingPostCode = page.locator("#billingPostCode");
+    this.fieldbillingPostCode = page.locator('id=billingPostCode');
     this.fieldbillingSubdistrict = page.locator("[name=billingSubdistrict]").getByRole("combobox");
-    this.fieldbillingAddress = page.locator("#billingAddress");
+    this.fieldbillingAddress = page.locator('id=billingAddress');
     this.buttonSave = page.locator(`//a[contains(@class,'btn-submit btn')]`);
     this.logo = page.locator("input[type=file]");
     this.deleteBtn = page.locator(`//div[@class=\'del\']//img[1]`);
     this.comfirmDeleteBtn = page.locator(`//button[text()='ลบ']`);
     this.buttonClearAll = page.getByTitle('Clear all').first();
+    this.buttonDelete = page.locator('//div[@class=\'del\']//img[1]');
   }
 
   async editStoreName(StoreName) {
@@ -83,11 +84,11 @@ exports.TNTEditPage = class TNTEditPage {
   async checkbox(BillingPostCode) {
     const Checkbox = await this.buttoncheck.isChecked();
     if (Checkbox) { //true
-        await this.buttoncheck.uncheck();
-        await this.fieldbillingPostCode.fill(BillingPostCode);
-    }else{
-        await this.page.locator("[id=billingPostCode]").clear();
-        await this.fieldbillingPostCode.fill(BillingPostCode);
+      await this.buttoncheck.uncheck();
+      await this.fieldbillingPostCode.fill(BillingPostCode);
+    } else {
+      await this.page.locator("[id=billingPostCode]").clear();
+      await this.fieldbillingPostCode.fill(BillingPostCode);
     }// false
   }
   async editbillingPostCode(BillingSubdistrict) {
@@ -101,19 +102,18 @@ exports.TNTEditPage = class TNTEditPage {
   async buttonSaveedit() {
     await this.buttonSave.click();
   }
-
-  async editLogo(filePath) {
-    const element = await this.deleteBtn.isVisible(); //กำหนดตัวแปรเพื่อใช้ในการตรวจสอบ
-
+  async editLogo() {
+    const element = await this.buttonDelete.isVisible();
     if (element) {
-      //ตรวจสอบว่ามีปุ่มลบไหม
-      await this.deleteBtn.click(); //ถ้ามี กดปุ่มลบ
-      await this.comfirmDeleteBtn.click(); //กดปุ่มลบบน Modal
-      await this.logo.setInputFiles(filePath);
-      await expect(this.page.locator(`//p[text()=' โลโก้ร้านค้า ']`)).toHaveText("โลโก้ร้านค้า");
-      await this.page.waitForTimeout(20000);
+      await this.page.locator(`//div[@class=\'del\']//img[1]`).click();
+      await this.page.locator(`//button[text()='ลบ']`).click();
+      const filePath = './../../data-test/upload-file.png';
+      await this.page.setInputFiles('input[type=file]', filePath);
+      await this.page.waitForTimeout(3000);
     } else {
-      await this.logo.setInputFiles(filePath);
+      const filePath = './../../data-test/upload-file.png';
+      await this.page.setInputFiles('input[type=file]', filePath);
+      await this.page.waitForTimeout(3000);
     }
   }
 };

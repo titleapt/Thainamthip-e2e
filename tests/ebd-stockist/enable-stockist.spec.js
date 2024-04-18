@@ -47,18 +47,7 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
         });
         await page.waitForTimeout(1500);
         await test.step("แก้ไขข้อมูลการสร้างบัญชี Aura", async () => {
-            const element = page.locator('//div[@class=\'del\']//img[1]');
-            if (await element.isVisible()) {
-                await page.locator(`//div[@class=\'del\']//img[1]`).click();
-                await page.locator(`//button[text()='ลบ']`).click();
-                const filePath = './../../data-test/upload-file.png';
-                await page.setInputFiles('input[type=file]', filePath);
-                await page.waitForTimeout(3000);
-            } else {
-                const filePath = './../../data-test/upload-file.png';
-                await page.setInputFiles('input[type=file]', filePath);
-                await page.waitForTimeout(3000);
-            }
+            await InformationStockist.editLogo();
         });
         await test.step('แก้ไขข้อมูลผู้ลงทะเบียน', async () => {
             await InformationStockist.editStoreName(dataInformation.shopName);
