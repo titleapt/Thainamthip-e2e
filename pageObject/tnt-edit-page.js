@@ -107,11 +107,11 @@ exports.TNTEditPage = class TNTEditPage {
     if (element) {
       await this.page.locator(`//div[@class=\'del\']//img[1]`).click();
       await this.page.locator(`//button[text()='ลบ']`).click();
-      const filePath = './../../data-test/upload-file.png';
+      const filePath = 'data-test/upload-file.png';
       await this.page.setInputFiles('input[type=file]', filePath);
       await this.page.waitForTimeout(3000);
     } else {
-      const filePath = './../../data-test/upload-file.png';
+      const filePath = 'data-test/upload-file.png';
       await this.page.setInputFiles('input[type=file]', filePath);
       await this.page.waitForTimeout(3000);
     }
