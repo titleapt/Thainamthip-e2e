@@ -63,6 +63,90 @@ test.describe("Case : User สามารถสร้างร้านค้�
       await createRetailer.selectApprove();
 
       await createRetailer.subMitNew();
+      await createRetailer.checkErrorById(
+        "retailerName",
+        "กรุณากรอกข้อมูล"
+      );
+      await createRetailer.checkErrorById(
+        "firstName",
+        "กรุณากรอกข้อมูล"
+      );
+      await createRetailer.checkErrorById(
+        "lastName",
+        "กรุณากรอกข้อมูล"
+      );
+      await createRetailer.checkErrorById(
+        "mobilePhoneNumber",
+        "กรุณากรอกข้อมูล"
+      );
+      await createRetailer.checkErrorById(
+        "customerTypeId",
+        "กรุณากรอกข้อมูล"
+      );
+      await createRetailer.checkErrorById(
+        "storeTypeId",
+        "กรุณากรอกข้อมูล"
+      );
+      await createRetailer.checkErrorById(
+        "startHours",
+        "กรุณากรอกข้อมูล"
+      );
+      await createRetailer.checkErrorById(
+        "startMin",
+        "กรุณากรอกข้อมูล"
+      );
+      await createRetailer.checkErrorById(
+        "endHours",
+        "กรุณากรอกข้อมูล"
+      );
+      await createRetailer.checkErrorById(
+        "endMin",
+        "กรุณากรอกข้อมูล"
+      );
+
+      await createRetailer.checkErrorById(
+        "postCode",
+        "กรุณากรอกข้อมูล"
+      );
+      await createRetailer.checkErrorById(
+        "subdistrict",
+        "กรุณากรอกข้อมูล"
+      );
+      await createRetailer.checkErrorById(
+        "district",
+        "กรุณากรอกข้อมูล"
+      );
+      await createRetailer.checkErrorById(
+        "province",
+        "กรุณากรอกข้อมูล"
+      );
+
+      await createRetailer.checkErrorById(
+        "address",
+        "กรุณากรอกข้อมูล"
+      );
+      await createRetailer.checkErrorById(
+        "billingPostCode",
+        "กรุณากรอกข้อมูล"
+      );
+
+      await createRetailer.checkErrorById(
+        "billingSubdistrict",
+        "กรุณากรอกข้อมูล"
+      );
+
+      await createRetailer.checkErrorById(
+        "billingDistrict",
+        "กรุณากรอกข้อมูล"
+      );
+      await createRetailer.checkErrorById(
+        "billingProvince",
+        "กรุณากรอกข้อมูล"
+      );
+      await createRetailer.checkErrorById(
+        "billingProvince",
+        "กรุณากรอกข้อมูล"
+      );
     //   await createRetailer.backToHomePAge();
       //เหลือ expect ผลลัพ
     });
