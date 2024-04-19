@@ -37,12 +37,107 @@ test.describe('แก้ไขข้อมูลร้านค้าแถบ�
 
     });
 
-    test('กรณีกรอกข้อมูลร้านค้าRequirefiledไม่ครบ' , async() => {
+    test('กรณีเปลี่ยนสถานะเป็นอนุมัติแต่กรอกข้อมูลผู้ลงทะเบียนRequirefiledไม่ครบ' , async({ page }) => {
         const TestFailed = new CaseFailed(page);
         const RejectTab = new eRDrejectTab(page);
 
+        await test.step('เปลี่ยนสถานะเป็นอนุมัติ', async () => {
+            await expect(page.getByTestId('status').getByRole('combobox')).toBeVisible();
+            await RejectTab.gotoChangeStatus();
+            await RejectTab.gotoWriteRemark();
+        });
+
         await test.step('กรอกข้อมูลร้านค้ายกเว้นเบอร์โทรศัพท์มือถือ' , async() => {
-            await RejectTab.go
+            await TestFailed.gotofiledStoreName();
+            await TestFailed.gotofiledName();
+            await TestFailed.gotofiledLastName();
+            await TestFailed.gotofiledTaxID();
+
+        });
+
+        await test.step('กดบันทึก' , async() => {
+            await RejectTab.gotoSubmit();
+            await expect(
+                page.getByTestId('mobilePhoneNumber').getByText('กรุณากรอกข้อมูล')
+                
+              ).toHaveText("กรุณากรอกข้อมูล");
+
         });
     });
+
+    test('กรณีไม่เลือกเหตุผลอนุมัติ' , async({ page }) => {
+        const TestFailed = new CaseFailed(page);
+        
+
+        await test.step('เปลี่ยนสถานะเป็นอนมุติ' , async() => {
+            await expect(page.getByTestId('status').getByRole('combobox')).toBeVisible();
+            await TestFailed.gotoChangeStatus();
+        });
+
+        await test.step('กดยืนยัน' , async() => {
+            await TestFailed.gotoApporved();
+            await expect(
+                page.getByTestId('approveCategory').getByText('กรุณากรอกข้อมูล')
+                
+                ).toHaveText("กรุณากรอกข้อมูล");
+        });
+    });
+
+    test('กรณีเปลี่ยนสถานะแต่ไม่เลือกตำบลแล้วกดบันทึก'    , async({ page }) => {
+        const TestFailed = new CaseFailed(page);
+        const RejectTab = new eRDrejectTab(page);
+
+        await test.step('เปลี่ยนสถานะเป็นอนุมัติ', async () => {
+            await expect(page.getByTestId('status').getByRole('combobox')).toBeVisible();
+            await RejectTab.gotoChangeStatus();
+            await RejectTab.gotoWriteRemark();
+        });
+
+        await test.step('กรอกรหัสไปรษณีย์' , async() => {
+            await TestFailed.gotofiledAddress();
+
+        });
+
+        await test.step('กดบันทึก' , async() => {
+            await RejectTab.gotoSubmit();
+            await expect(
+                page.getByTestId('subdistrict').getByText('กรุณากรอกข้อมูล')
+                
+              ).toHaveText("กรุณากรอกข้อมูล");
+
+
+    });
 });
+});
+
+
+
+
+
+
+
+
+
+// await page.getByTestId('mobilePhoneNumber').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('customerTypeId').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('storeTypeId').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('startHours').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('startMin').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('endHours').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('endMin').getByText('กรุณากรอกข้อมูล').click();
+// await page.locator('.col-md-12 > .is-invalid').click();
+// await page.getByTestId('postCode').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('subdistrict').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('district').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('province').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('address').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('billingPostCode').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('billingSubdistrict').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('billingDistrict').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('billingProvince').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('billingAddress').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTitle('Clear all').click();
+// await page.getByTestId('status').locator('span').first().click();
+// await page.getByRole('option', { name: 'อนุมัติ' }).click();
+// await page.getByTestId('Approved').click();
+// await page.getByTestId('approveCategory').getByText('กรุณากรอกข้อมูล').click();
