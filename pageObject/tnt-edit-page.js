@@ -28,6 +28,8 @@ exports.TNTEditPage = class TNTEditPage {
     this.comfirmDeleteBtn = page.locator(`//button[text()='ลบ']`);
     this.buttonClearAll = page.getByTitle('Clear all').first();
     this.buttonDelete = page.locator('//div[@class=\'del\']//img[1]');
+    this.bankAccountNo = page.locator('id=bankAccountNo');
+    this.messageError_bankAccountNo = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[3]/div[1]/app-input/div/div')
   }
 
   async editStoreName(StoreName) {
@@ -101,6 +103,10 @@ exports.TNTEditPage = class TNTEditPage {
   }
   async buttonSaveedit() {
     await this.buttonSave.click();
+  }
+  async checkErrorMessage(){
+    await this.bankAccountNo.scrollIntoViewIfNeeded()
+    await expect(this.messageError_bankAccountNo).toHaveText('กรุณากรอกข้อมูล')
   }
   async editLogo() {
     const element = await this.buttonDelete.isVisible();

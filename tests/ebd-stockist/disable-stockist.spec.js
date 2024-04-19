@@ -122,29 +122,6 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
             await save.buttonSaveedit();
         })
     });
-
-    // test ('TC002-ผู้ใช้งานแก้ไขข้อมูล Tab Menu เอกสารร้านค้าได้สำเร็จ', async ({ page }) => {
-
-    //     await test.step('กด Tab Menu เอกสารร้านค้า', async () => {
-    //         await page.getByRole('button', { name: 'เอกสารร้านค้า' }).click();
-    //     })
-    //     await test.step('แก้ไขไฟล์แนบบัตรประจำตัวประชาชน (ด้านหน้า)', async () => {
-    //         const element = page.locator('.del > img').first();
-    //         if (await element.isVisible()) {    //ตรวจสอบว่ามีปุ่มลบไหม
-    //             await page.locator(`//div[@class=\'del\']//img[1]`).click();       //ถ้ามี กดปุ่มลบ
-    //             await page.locator(`//button[text()='ลบ']`).click();           //กดปุ่มลบบน Modal
-    //             const filePath = './../../data-test/image1.png';
-    //             await page.setInputFiles('input[type=file]', filePath);
-    //             await page.waitForTimeout(3000);
-    //         } else {
-    //             const filePath = './../../data-test/image1.png';
-    //             await page.setInputFiles('input[type=file]', filePath);
-    //             await page.waitForTimeout(2000);
-    //         }
-    //     })
-    // })
-    // await page.locator('.del > img').first().click();
-    // await page.getByRole('button', { name: 'ลบ' }).click();
 });
 test.afterEach(async ({ page }) => {
     await test.step('Logout', async () => {
