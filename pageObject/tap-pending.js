@@ -167,6 +167,16 @@ exports.StatusPending = class StatusPending {
     await this.page.getByTestId('Rejected').click();
   }
 
+  async inputComment() {
+    await this.page.getByPlaceholder('แสดงความคิดเห็น').click();
+    await this.page.getByPlaceholder('แสดงความคิดเห็น').fill('testcomment');
+    await this.page.getByTestId('Rejected').click();
+  }
+
+  async buttonCancelReject(){
+    await this.page.getByRole('button', { name: 'ยกเลิก' }).click();
+  }
+
   async buttonLogout(){
     await this.page.locator('app-nav-bar i').nth(2).click();
     await this.page.getByText('ออกจากระบบ').click();

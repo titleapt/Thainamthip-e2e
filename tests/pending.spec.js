@@ -175,8 +175,28 @@ test.describe("Role ERD ต้องการแก้ไขข้อมูล�
     await test.step("ไม่เลือกแรงจูงใจ", async () => {
       await editPending.notChooseSubRejectCategory();
       await expect(
-        page.locator(
-          "//div[text()='กรุณากรอกข้อมูล']")).toHaveText("กรุณากรอกข้อมูล");
+        page.getByTestId('subRejectCategory').getByText('กรุณากรอกข้อมูล')).toHaveText("กรุณากรอกข้อมูล");
+      await editPending.buttonCancelReject();    
+    });
+  });
+
+  test("กรณีแก้ไขข้อมูลแท็ปรอดำเนินการ โดยเปลี่ยนสถานะเป็นปฏิเสธ และกรอกแต่แสดงความคิดเห็น", async ({
+    page,
+  }) => {
+    const editPending = new StatusPending(page);
+
+    await test.step("เลือกสถานะเป็น ปฏิเสธ", async () => {
+      await editPending.chooseIds();
+      await editPending.selectStatusReject();
+
+    });
+    await test.step("กรอกแสดงความคิดเห็น", async () => {
+      await editPending.inputComment();
+      await expect(
+        page.getByTestId('rejectCategory').getByText('กรุณากรอกข้อมูล')).toHaveText("กรุณากรอกข้อมูล");
+      await expect(
+        page.getByTestId('subRejectCategory').getByText('กรุณากรอกข้อมูล')).toHaveText("กรุณากรอกข้อมูล");
+      await editPending.buttonCancelReject();    
     });
   });
 });
