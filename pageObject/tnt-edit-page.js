@@ -71,7 +71,7 @@ exports.TNTEditPage = class TNTEditPage {
     await expect(this.fieldBankAccountNo).toHaveValue(BankAccountNo);
   }
   async editPostCode(PostCode) {
-    await this.page.locator("[id=postCode]").clear();
+    await this.fieldPostCode.clear();
     await this.fieldPostCode.fill(PostCode);
     await expect(this.fieldPostCode).toHaveValue(PostCode);
   }

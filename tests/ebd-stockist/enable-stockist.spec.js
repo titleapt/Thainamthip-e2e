@@ -16,9 +16,14 @@ const dataInformation = {
     bank: 'ธนาคารกรุงไทย',
     bankAccountNo: '1110001111',
 }
-const dataShopAddress = {
+const dataShopAddress1 = {
     shopPostCode: '10400',
     shopSubdistrict: 'ดินแดง',
+    shopAddress: '11111',
+}
+const dataShopAddress2 = {
+    shopPostCode: '10900',
+    shopSubdistrict: 'ลาดยาว',
     shopAddress: '11111',
 }
 const dataBillingAddress = {
@@ -61,10 +66,10 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
         });
         await test.step('แก้ไขที่ตั้งร้านค้า', async () => {
             const shopAddressStockist = new TNTEditPage(page);
-            await shopAddressStockist.editPostCode(dataShopAddress.shopPostCode);
+            await shopAddressStockist.editPostCode(dataShopAddress2.shopPostCode);
             await page.waitForTimeout(1000);
-            await shopAddressStockist.editSubdistrict(dataShopAddress.shopSubdistrict);
-            await shopAddressStockist.editAddress(dataShopAddress.shopAddress);
+            await shopAddressStockist.editSubdistrict(dataShopAddress2.shopSubdistrict);
+            await shopAddressStockist.editAddress(dataShopAddress2.shopAddress);
         });
         await test.step('แก้ไขที่อยู่สำหรับการเรียกเก็บเงิน', async () => {
             const billingAddressStockist = new TNTEditPage(page);
