@@ -51,12 +51,10 @@ exports.StatusPending = class StatusPending {
     await this.chooseId.click();
   }
   async selectStatusApprove() {
-    await expect(this.page.getByTestId('status').getByRole('combobox')).toBeVisible();
     await this.page.getByTestId('status').getByRole('combobox').click();
     await this.page.getByRole('option', { name: 'อนุมัติ' }).click();
   }
   async selectStatusReject() {
-    await expect(this.page.getByTestId('status').getByRole('combobox')).toBeVisible();
     await this.page.getByTestId('status').getByRole('combobox').click();
     await this.page.getByRole('option', { name: 'ปฏิเสธ' }).click();
   }
