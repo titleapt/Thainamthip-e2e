@@ -60,6 +60,8 @@ exports.CaseFailed = class CaseFailed {
     async gotofiledAddress() {
 
         // await this.page.getByTestId('postCode').click();
+        await this.page.locator('id=postCode').clear();
         await this.page.locator('id=postCode').fill('20000');
+        // await this.page.getByTestId('subdistrict').getByText('ตำบล *').click();
     }
 }
