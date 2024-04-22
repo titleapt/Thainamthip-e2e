@@ -49,14 +49,14 @@ exports.FetchOTPAndFill = class FetchOTPAndFill {
     }
     async randomPhoneNumber(length) {
         const characters = "0123456789";
-        let result = "";
+        var result = '0'+"";
         for (let i = 1; i < length; i++) {
             result += characters.charAt(
                 Math.floor(Math.random() * characters.length)
             );
         }
-        // console.log('0'+result);
-        return '0'+result;
+        console.log(result);
+        return result;
     }
   
 };
