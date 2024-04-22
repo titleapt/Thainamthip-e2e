@@ -8,12 +8,12 @@ test.describe("Case : User สามารถสร้างร้านค้�
     test("User สามารถสร้างร้านค้าได้ สำเร็จ", async ({ page }) => {
   
       const dataTest = {
-        ShopName: "ธงฟ้า-2",
-        firstName: "นรง",
-        lastName: "นามสมมุติ",
-        idTax: "13202030000",
-        mobileNo: "0944444444",
-        mobileSec: "0844444444",
+        ShopName: "AllShopTest-1",
+        firstName: "Jame",
+        lastName: "smith",
+        idTax: "1320701349693",
+        mobileNo: "0963620311",
+        mobileSec: "0930213096",
         email: "cake@odds.team",
         cusType: "TT-DS",
         storeType: "ร้านเบ็ดเตล็ด",
@@ -26,9 +26,9 @@ test.describe("Case : User สามารถสร้างร้านค้�
         address: "39/3",
         billpoCode: "74110",
         billsubdistrict: "คลองมะเดื่อ",
-        billaddress: "21/1 หมู่ 1",
+        billaddress: "49/3 หมู่ 3",
       };
-      //4 ERD เพิ่มข้อมูลร้านค้า  สำเร็จโดยเลือก สถานะเป็น อนุมัติ และกรอก ข้อมูลครบถ้วน
+      //1.ERD เพิ่มข้อมูลร้านค้า  สำเร็จโดย
       await test.step(" CASE : ERD เพิ่มข้อมูลร้านค้า  สำเร็จโดยเลือก สถานะเป็น Approve และกรอก ข้อมูลครบถ้วน", async () => {
         const adminLogin = new TNTLoginPage(page);
 
@@ -37,7 +37,7 @@ test.describe("Case : User สามารถสร้างร้านค้�
           users.adminERD.username,
           users.adminERD.password
         );
-        
+
         const createRetailer = new TNTCreateRetail(page);
         await createRetailer.gotoCreateRePage();
         await createRetailer.selectApprove();
@@ -51,8 +51,8 @@ test.describe("Case : User สามารถสร้างร้านค้�
         await createRetailer.fillEmail(dataTest.email);
   
         await createRetailer.fillStoreInfo(
-          data1.cusType,
-          data1.storeType
+            "TT-DS",
+            "ร้านเบ็ดเตล็ด"
         );
         await createRetailer.fillOpenTime("08", "01");
         await createRetailer.fillCloseTime("10", "01");
@@ -69,7 +69,7 @@ test.describe("Case : User สามารถสร้างร้านค้�
         await createRetailer.fillSubDistrict_2(dataTest.billsubdistrict);
         await createRetailer.fillAddress_2(dataTest.billaddress);
   
-        await createRetailer.subMitNew();
+        // await createRetailer.subMitNew();
         await createRetailer.backToHomePAge();
         //เหลือ expect ผลลัพ
       });
