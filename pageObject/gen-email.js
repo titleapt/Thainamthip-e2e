@@ -29,4 +29,5 @@ exports.GenEmail = class GenEmail {
         }
         return result;
     }
+    
 }

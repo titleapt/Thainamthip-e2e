@@ -224,6 +224,8 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await this.page.getByTestId('cancel').click();
     await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
   }
+  
+  
 };
 
 
