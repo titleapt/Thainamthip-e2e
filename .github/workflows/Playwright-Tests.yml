@@ -24,18 +24,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
         
-      - name: Install Playwright & Allure packages
-        run: npm install --save-dev @play
+      - name: Install Allure packages
+        run: npm install --save-dev @playwright/test allure-commandline allure-report
 
-      # - name: Install Playwright Browsers
-      #   run: npx playwright install --with-deps
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
 
-      - name: Run tests
-        run: npx playwright test # Run all tests by default
+      - name: Run Tests with Allure Reporter
+        run: npx playwright test --reporter=allure-playwright
 
-      - name: Upload test report (optional)
+      - name: Upload test report
         uses: actions/upload-artifact@v3 # Upload test report for viewing
         with:
           name: playwright-report
-          path: test-results/**/*.{html,json} # Adjust path if needed
+          path: playwright-report/latest-reports
+          # path: playwright-report/*.{html,json}  # Include both HTML and JSON reports
+      # - name: Generate Allure Report
+      #     run: allure report
+
+
      
