@@ -1,7 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
 const { TNTCreateRetail } = require("../../pageObject/create-retailer");
-const { FetchOTPAndFill } = require("../../pageObject/otp-aura");
+const { FetchOTPAndFill } = require("../../pageObject/aura/otp-aura");
 const { users } = require("../../data-test/data.json");
 const { log } = require("console");
 
@@ -90,4 +90,19 @@ test.describe("Case : User สามารถสร้างร้านค้�
        
       });
     });
-});
+    test("กรณีล็อคอินเข้าเว็ป Aura โดยมี password แล้ว", async ({
+      page,
+    }) => {
+      const loginAura =  new LoginPageAura(page);
+      const retailerLogin = new LoginPage(page);
+  
+      await test.step("ล็อคอินเข้าเว็ป Aura", async () => {
+        await retailerLogin.gotoWebAura();
+        await loginAura.pressButtonRetailer();
+        await loginAura.inputFieldPhonenumber();
+        await loginAura.pressButtonNext();
+        await loginAura.inputFieldPasswordAura();
+        await loginAura.pressButtonNext();
+      });
+      });
+    });
