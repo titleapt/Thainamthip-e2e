@@ -28,7 +28,7 @@ jobs:
         run: npx playwright install --with-deps
         
       - name: Run Tests 
-        run: npx playwright
+        run: npx playwright test
 
       - name: Generate Allure report
         run: allure report  # Creates Allure report directory
