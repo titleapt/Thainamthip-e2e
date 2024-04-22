@@ -225,3 +225,5 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
   }
 };
+
+
