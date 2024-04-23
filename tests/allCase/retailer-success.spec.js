@@ -163,7 +163,7 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
             //   await editPending.editCheckBlockAddress();
             await editPending.clickButton();
         });
-        await test.step("ERD edit retailer at Pending Tab", async () => {
+        await test.step("ERD edit Pending => Reject", async () => {
             const editPending = new StatusPending(page);
             //   await editPending.addStore();
             await editPending.chooseIds();
@@ -219,6 +219,15 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
             await createRetailer.fillSubDistrict_1(testData02.subdistrict);
             await createRetailer.fillAddress_1(testData02.address);
             //   await editPending.editCheckBlockAddress();
+            await editPending.clickButton();
+        });
+        await test.step("edit status Reject => Approve", async () => {
+            const editPending = new StatusPending(page);
+            //   await editPending.addStore();
+            await editPending.chooseIds();
+            await page.getByText('ถูกปฏิเสธ').click();
+            await editPending.selectStatusApprove();
+            await editPending.popupReject();
             await editPending.clickButton();
         });
     });
