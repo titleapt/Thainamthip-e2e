@@ -67,7 +67,7 @@ test.describe("ตรวจสอบการสร้างข้อมูล�
 
     await test.step("ตรวจสอบการกดปุ่มตกลงเมื่อกรอกข้อมูลแล้ว", async () => {
       await addStockist.clickOkButton();
-      await errorMessage.errormessageStoreName('ชื่อร้านค้า*กรุณากรอกข้อมูล')
+      await errorMessage.checkErrorMessageStore('ชื่อร้านค้า*กรุณากรอกข้อมูล')
     });
   });
   test("ผู้ใช้งานสร้างข้อมูลร้านค้าโดยไม่ได้กรอกข้อมูลในส่วนของที่ตั้งร้านค้า", async ({ page }) => {
@@ -116,7 +116,7 @@ test.describe("ตรวจสอบการสร้างข้อมูล�
 
     await test.step("ตรวจสอบการกดปุ่มตกลงเมื่อกรอกข้อมูลแล้ว", async () => {
       await addStockist.clickOkButton();
-      await errorMessage.errormessageAdressStore('ที่อยู่*กรุณากรอกข้อมูล')
+      await errorMessage.checkErrorMessageAddress()
     });
   });
   test("ผู้ใช้งานสร้างข้อมูลร้านค้าโดยไม่ได้กรอกข้อมูลในส่วนของที่อยู่สำหรับการเรียกเก็บเงิน", async ({ page }) => {
@@ -158,11 +158,7 @@ test.describe("ตรวจสอบการสร้างข้อมูล�
     });
     await test.step("ตรวจสอบการกดปุ่มตกลงเมื่อกรอกข้อมูลแล้ว", async () => {
       await addStockist.clickOkButton();
-      await errorMessage.errormessagePostcodeForAdd('รหัสไปรษณีย์*กรุณากรอกข้อมูล')
-      await errorMessage.errormessageSubDistrictForAdd('ตำบล*เลือกตำบลกรุณากรอกข้อมูล')
-      await errorMessage.errormessageDistrictForAdd('อำเภอ*กรุณากรอกข้อมูล')
-      await errorMessage.errormessageProvinceForAdd('จังหวัด*กรุณากรอกข้อมูล')
-      await errorMessage.errormessageAdressForAdd('ที่อยู่*กรุณากรอกข้อมูล')
+      await errorMessage.errormessageBillingAddress()
     });
   });
 });

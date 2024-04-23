@@ -11,6 +11,12 @@ exports.TNTErrormessage = class TNTErrormessage {
         this.address = page.locator('id=address')
         this.messageError_store = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[1]/app-input/div/div')
         this.messageError_postCodeForCreate = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[4]/div[2]/div[1]/div[1]/app-input/div/div')
+        this.messageError_addressForCreate = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[4]/div[2]/div[2]/div/app-input/div/div')
+        this.messageError_postCodeBilling = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[5]/div[2]/div[2]/div[1]/app-input/div/div')
+        this.messageError_sub_districtBilling = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[5]/div[2]/div[2]/div[2]/app-select/div/div')
+        this.messageError_districtBilling = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[5]/div[2]/div[2]/div[3]/app-input/div/div')
+        this.messageError_provinceBilling = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[5]/div[2]/div[2]/div[4]/app-input/div/div')
+        this.messageError_addressBilling = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[5]/div[2]/div[3]/div/app-input/div/div')
         this.messageError_bankAccountNo = page.getByText('กรุณากรอกข้อมูล')
         this.messageError_postCode = page.getByText('กรุณากรอกข้อมูล').first()
         this.messageError_subDistrict = page.getByText('กรุณากรอกข้อมูล').nth(1)
@@ -78,12 +84,13 @@ exports.TNTErrormessage = class TNTErrormessage {
         await this.storeName.scrollIntoViewIfNeeded()
         await expect(this.page.getByText(text)).toBeVisible();
     }
-    async checkErrorMessageAddressStore() {
+    async errormessageBillingAddress() {
         await this.address.scrollIntoViewIfNeeded()
-        await expect(this.messageError_postCodeForCreate).toHaveText('กรุณากรอกข้อมูล')
-        await expect(this.messageError_sub_districtForCreate).toHaveText('กรุณากรอกข้อมูล')
-        await expect(this.messageError_districtForCreate).toHaveText('กรุณากรอกข้อมูล')
-        await expect(this.messageError_provinceForCreate).toHaveText('กรุณากรอกข้อมูล')
+        await expect(this.messageError_postCodeBilling).toHaveText('กรุณากรอกข้อมูล')
+        await expect(this.messageError_sub_districtBilling).toHaveText('กรุณากรอกข้อมูล')
+        await expect(this.messageError_districtBilling).toHaveText('กรุณากรอกข้อมูล')
+        await expect(this.messageError_provinceBilling).toHaveText('กรุณากรอกข้อมูล')
+        await expect(this.messageError_addressBilling).toHaveText('กรุณากรอกข้อมูล')
     }
     async checkErrorMessageAddress() {
         await expect(this.messageError_addressForCreate).toHaveText('กรุณากรอกข้อมูล')
