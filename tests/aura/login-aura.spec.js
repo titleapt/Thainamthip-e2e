@@ -5,6 +5,7 @@ const { LoginPage } = require("../../pageObject/login-role-erd");
 const { LoginPageAura } = require("../../pageObject/aura/aura-web");
 const { users } = require("../../data-test/data.json");
 const { log } = require("console");
+const { setTimeout } = require("timers");
 
 test.describe("Case : Retiler สามารถ Login Aura ได้ สำเร็จ", async () => {
   test("User สามารถสร้างร้านค้าได้ => Login OTP ครั้งแรกสำเร็จ", async ({ page }) => {
@@ -76,33 +77,38 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
           name: "notFound ร้านค้าปลีก ค้นหาและทำการสั่งซื้อสินค้าที่คุณต้องการ",
         })
         .click();
-      await page.getByLabel("หมายเลขโทรศัพท์มือถือ*").click();
+      // await page.getByLabel("หมายเลขโทรศัพท์มือถือ*").click();
       await page.getByLabel("หมายเลขโทรศัพท์มือถือ*").fill(phoneNumber);
       await page.getByRole("button", { name: "ถัดไป" }).click();
-      await page.waitForTimeout(1000);
+      await page.waitForTimeout(3000);
       await loginAura.fillOTPByNum(phoneNumber);
       await page.getByRole("button", { name: "ยืนยัน" }).click();
+      await page.waitForTimeout(3000);
+      // await page
+      //   .locator("app-input-password")
+      //   .filter({ hasText: /^รหัสผ่าน$/ })
+      //   .getByPlaceholder("รหัสผ่าน")
+      //   .click();
       await page
         .locator("app-input-password")
         .filter({ hasText: /^รหัสผ่าน$/ })
         .getByPlaceholder("รหัสผ่าน")
-        .click();
-      await page
-        .locator("app-input-password")
-        .filter({ hasText: /^รหัสผ่าน$/ })
-        .getByPlaceholder("รหัสผ่าน")
-        .fill("Password1234");
-      await page
-        .locator("app-input-password")
-        .filter({ hasText: "ยืนยันรหัสผ่าน" })
-        .getByPlaceholder("รหัสผ่าน")
-        .click();
+        .fill("P@ssw0rd");
+      // await page
+      //   .locator("app-input-password")
+      //   .filter({ hasText: "ยืนยันรหัสผ่าน" })
+      //   .getByPlaceholder("รหัสผ่าน")
+      //   .click();
       await page
         .locator("app-input-password")
         .filter({ hasText: "ยืนยันรหัสผ่าน" })
         .getByPlaceholder("รหัสผ่าน")
-        .fill("Password1234");
-      await page.getByRole("button", { name: "ถัดไป" }).click();
+        .fill("P@ssw0rd");
+      await page.locator(`//button[@type='submit']`).click({timeout: 60000});
+      await expect(page.locator(`//html/body/app-root/app-set-password/div/div[3]/form/div[2]/div/div/div`)).toBeHidden();
+      // await page.waitForTimeout(3000);
+      await expect(page.getByText('รายการสินค้า')).toBeVisible();
+     
     });
   });
   test("กรณีล็อคอินเข้าเว็ป Aura โดยมี password แล้ว", async ({ page }) => {
