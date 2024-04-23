@@ -3,7 +3,8 @@ const { TNTLoginPage } = require('../../pageObject/tnt-login-page');
 const { users } = require('../../data-test/data.json');
 const { TNTEditPage } = require('../../pageObject/tnt-edit-page');
 const { TNTDashboardPage } = require('../../pageObject/tnt-dashboard-page')
-const { TNTErrormessage } = require('../../pageObject/tnt-eBD-failed')
+const { TNTErrormessage } = require('../../pageObject/tnt-eBD-failed');
+const { error } = require('console');
 
 const dataRegisInfo = {
     StoreName: 'จุ่มร้านแซ่บคักคัก',
@@ -25,7 +26,7 @@ const dataStoreAddress = {
 }
 const dataBillingAddress = {
     BillingPostCode: '66000',
-    BillingSubdistrict: 'ในเมือง',
+    BillingSubdistrict: 'โรงช้าง',
     BillingAddress: ''
 }
 // const filePath = "./data-test/image1.png"; ใช้คู่กับบรรทัด 52-55
@@ -49,20 +50,19 @@ test.beforeEach(async ({ page }) => {
     
     });
 });
-
 test.describe('ผู้ใช้งานต้องการแก้ไขข้อมูลร้านค้าส่งใน Tab ปิดการใช้งาน ไม่สำเร็จ', async () => {
-    
     test('ผู้ใช้งานแก้ไขข้อมูล Tab Menu ข้อมูลร้านค้า โดยไม่ได้กรอกข้อมูลในส่วนของผู้ลงทะเบียน', async ({ page }) => {
         
         const element = page.locator('//div[@class=\'del\']//img[1]'); //กำหนดตัวแปรเพื่อใช้ในการตรวจสอบ
         const InformationStockist = new TNTEditPage(page);
+        const errorMessage = new TNTErrormessage(page)
 
         await test.step('กด Tab ข้อมูลร้านค้า', async () => {
             await page.getByRole('button', { name: 'ข้อมูลร้านค้า' }).click();
         })
         await page.waitForTimeout(1500);
         await test.step('แก้ไขโลโก้ร้านค้า', async () => {
-            if (await element.isVisible()) {    //ตรวจสอบว่ามีปุ่มลบไหม
+            if (await element.isVisible()) { 
                 await page.locator(`//div[@class=\'del\']//img[1]`).click();       //ถ้ามี กดปุ่มลบ
                 await page.locator(`//button[text()='ลบ']`).click();           //กดปุ่มลบบน Modal
                 const filePath = './../../data-test/image1.png';
@@ -97,15 +97,15 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
         })
         await test.step('กดบันทึกการแก้ไข', async () => {
             const save = new TNTEditPage(page);
-            const error = new TNTErrormessage(page)
             await page.waitForTimeout(500);
-            await save.buttonSaveedit();  
-            await error.checkErrorMessageOfRegistrantInformation();          
+            await save.buttonSaveedit();
+            await errorMessage.checkErrorMessageOfRegistrantInformation('ชื่อบัญชีรับเงิน*กรุณากรอกข้อมูล');                  
         });
 });
     test('ผู้ใช้งานแก้ไขข้อมูล Tab Menu ข้อมูลร้านค้า โดยไม่ได้กรอกข้อมูลในส่วนของที่ตั้งร้่านค้า', async ({ page }) => {
         const element = page.locator('//div[@class=\'del\']//img[1]'); //กำหนดตัวแปรเพื่อใช้ในการตรวจสอบ
         const InformationStockist = new TNTEditPage(page);
+        const errorMessage = new TNTErrormessage(page)
 
         await test.step('กด Tab ข้อมูลร้านค้า', async () => {
             await page.getByRole('button', { name: 'ข้อมูลร้านค้า' }).click();
@@ -120,16 +120,22 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
         });
         await test.step('กดบันทึกการแก้ไข', async () => {
             const save = new TNTEditPage(page);
-            const error = new TNTErrormessage(page)
             await page.waitForTimeout(500);
             await save.buttonSaveedit();  
-            await error.checkErrorMessageOfAddress();          
+            await errorMessage.checkErrorMessageOfPostCode('รหัสไปรษณีย์*กรุณากรอกข้อมูล');   
+            await errorMessage.checkErrorMessageOfSubDistrict('ตำบล*เลือกตำบลกรุณากรอกข้อมูล');   
+            await errorMessage.checkErrorMessageOfDistrict('อำเภอ*กรุณากรอกข้อมูล');   
+            await errorMessage.checkErrorMessageOfProvince('จังหวัด*กรุณากรอกข้อมูล');   
+
         });
     });
     test('ผู้ใช้งานแก้ไขข้อมูล Tab Menu ข้อมูลร้านค้า โดยไม่ได้กรอกข้อมูลในส่วนของที่อยู่สำหรับการเรียกเก็บเงิน', async ({ page }) => {
         const element = page.locator('//div[@class=\'del\']//img[1]'); //กำหนดตัวแปรเพื่อใช้ในการตรวจสอบ
         const InformationStockist = new TNTEditPage(page);
+        const errorMessage = new TNTErrormessage(page)
+
         await test.step('ที่อยู่สำหรับการเรียกเก็บเงินโดยไม่อิงตามที่ตั้งร้านค้า', async () => {
+            await page.waitForTimeout(1000);
             await InformationStockist.checkbox(dataBillingAddress.BillingPostCode);
             await page.waitForTimeout(1000);
             await InformationStockist.editbillingPostCode(dataBillingAddress.BillingSubdistrict);
@@ -137,10 +143,9 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
         });
         await test.step('กดบันทึกการแก้ไข', async () => {
             const save = new TNTEditPage(page);
-            const error = new TNTErrormessage(page)
             await page.waitForTimeout(500);
             await save.buttonSaveedit();  
-            await error.checkErrorMessageOfBilling();          
+            await errorMessage.checkErrorMessageOfBilling('ที่อยู่*กรุณากรอกข้อมูล');          
     });
     });
 });
