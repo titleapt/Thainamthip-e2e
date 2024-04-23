@@ -71,12 +71,12 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
       await expect(page.getByRole("cell", { name: phoneNumber })).toBeVisible();
 
       // Reset Password Aura By OTP
-      await page.goto("https://tnt-retailer-dev.odd.works/");
-      await page
-        .getByRole("button", {
-          name: "notFound ร้านค้าปลีก ค้นหาและทำการสั่งซื้อสินค้าที่คุณต้องการ",
-        })
-        .click();
+      await page.goto("https://tnt-retailer-dev.odd.works/auth");
+      // await page
+      //   .getByRole("button", {
+      //     name: "notFound ร้านค้าปลีก ค้นหาและทำการสั่งซื้อสินค้าที่คุณต้องการ",
+      //   })
+      //   .click();
       // await page.getByLabel("หมายเลขโทรศัพท์มือถือ*").click();
       await page.getByLabel("หมายเลขโทรศัพท์มือถือ*").fill(phoneNumber);
       await page.getByRole("button", { name: "ถัดไป" }).click();
