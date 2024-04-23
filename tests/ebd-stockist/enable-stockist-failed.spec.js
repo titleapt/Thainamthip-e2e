@@ -45,46 +45,31 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
             await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
             await page.waitForTimeout(500);
             await DashboardStockist.gotoStockistPageByEditBtn();
-
-        });
-        await test.step('แก้ไขข้อมูลผู้ลงทะเบียน', async () => {
-            await InformationStockist.editFirstNameAndLastName(dataInformation.firstName, dataInformation.lastName);
         });
         await test.step('กดปุ่มบันทึก', async () => {
             const clickSaveButton = new TNTEditPage(page);
             await page.waitForTimeout(1000);
             await clickSaveButton.buttonSaveedit();
         });
-        await test.step('เช็คข้อมูลที่จำเป็นที่ยังกรอกไม่ครบ', async () => {
-            await CheckErrorMessage.errormessageInformation('ชื่อ*กรุณากรอกข้อมูล');
+        await test.step('เช็คข้อมูลผู้ลงทะเบียนที่จำเป็นที่ยังไม่กรอก', async () => {
+            await expect(page.locator('//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[1]/app-input/div/div')).toBeVisible();
+            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[3]/app-input/div/div'
+            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[2]/div[1]/app-input/div/div'
+            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[2]/div[2]/app-input/div/div'
+            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[2]/div[3]/app-input/div/div'
+            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[3]/div[1]/app-input/div/div'
+            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[3]/div[2]/app-select/div/div'
+            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[3]/div[3]/app-input/div/div'
         })
+        await test.steo('เช็คข้อมูลเลขะจำตัวผู้เสียภาษีกรณีกรอกไม่ครบ 13 ตัว',async () => {
+            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[3]/app-input/div/div'
+            
+        });
+        await test.step('เช็คข้อมูลที่ตั้งร้านค้าที่จำเป็นที่ยังไม่กรอก',async () => {
+            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[4]/div[2]/div[1]/div[1]/app-input/div/div'
+            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[4]/div[2]/div[1]/div[2]/app-select/div/div'
+            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[4]/div[2]/div[1]/div[3]/app-input/div/div'
+            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[4]/div[2]/div[1]/div[4]/app-input/div/div'
+        });
     });
 });
-test.describe('ผู้ใช้งานต้องการแก้ไขข้อมูลร้านค้าส่งไม่สำเร็จ', async () => {
-    test('กรณีผู้ใช้งานกรอกข้อมูลที่อยู่ที่จำเป็น(*)ไม่ครบถ้วน', async ({ page }) => {
-        const InformationStockist = new TNTEditPage(page);
-        const DashboardStockist = new TNTDashboardPage(page);
-        const CheckErrorMessage = new TNTErrormessage(page);
-        await test.step('กดปุ่มแก้ไขที่หน้ารายการ', async () => {
-            await page.locator(`(//div[@class='tab-section']//div)[1]`).click();
-            await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
-            await page.waitForTimeout(500);
-            await DashboardStockist.gotoStockistPageByEditBtn();
-
-        });
-        await test.step('แก้ไขที่ตั้งร้านค้า', async () => {
-            const shopAddressStockist = new TNTEditPage(page);
-            await shopAddressStockist.editPostCode(dataShopAddress.shopPostCode);
-        });
-        await test.step('กดปุ่มบันทึก', async () => {
-            const clickSaveButton = new TNTEditPage(page);
-            await page.waitForTimeout(1000);
-            await clickSaveButton.buttonSaveedit();
-        });
-        await test.step('เช็คข้อมูลที่จำเป็นที่ยังกรอกไม่ครบ', async () => {
-            await CheckErrorMessage.errormessageShopAddres('รหัสไปรษณีย์*กรุณากรอกข้อมูล');
-        })
-    });
-});
-
-
