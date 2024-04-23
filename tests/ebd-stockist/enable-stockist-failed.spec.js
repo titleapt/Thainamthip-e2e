@@ -7,20 +7,20 @@ const { TNTErrormessage } = require("../../pageObject/tnt-eBD-failed");
 
 
 const dataInformation = {
-    shopName: 'ร้านนี้รวย555',
-    registeredName: 'ร้านนี้รวย',
-    taxId: '1-1111-11111-11-1',
+    shopName: '',
+    registeredName: '',
+    taxId: '',
     firstName: '',
-    lastName: 'มาเร็ว',
-    phoneNumber: '080-0000000',
-    bankAccountName: 'มารวย',
-    bank: 'ธนาคารกรุงไทย',
-    bankAccountNo: '1110001111',
+    lastName: '',
+    phoneNumber: '',
+    bankAccountName: '',
+    bank: '',
+    bankAccountNo: '',
 }
 const dataShopAddress = {
     shopPostCode: '',
-    shopSubdistrict: 'ดินแดง',
-    shopAddress: '11111',
+    shopSubdistrict: '',
+    shopAddress: '',
 }
 const dataBillingAddress = {
     billngPostcode: '10400',
@@ -40,36 +40,59 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
         const InformationStockist = new TNTEditPage(page);
         const DashboardStockist = new TNTDashboardPage(page);
         const CheckErrorMessage = new TNTErrormessage(page);
+        const clickSaveButton = new TNTEditPage(page);
+        const shopAddressStockist = new TNTEditPage(page);
         await test.step('กดปุ่มแก้ไขที่หน้ารายการ', async () => {
             await page.locator(`(//div[@class='tab-section']//div)[1]`).click();
             await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
             await page.waitForTimeout(500);
             await DashboardStockist.gotoStockistPageByEditBtn();
         });
+        await test.step('แก้ไขข้อมูลผู้ลงทะเบียน', async () => {
+            await InformationStockist.editStoreName(dataInformation.shopName);
+            await InformationStockist.editRegisteredName(dataInformation.registeredName);
+            await InformationStockist.editTaxID(dataInformation.taxId);
+            await InformationStockist.editFirstNameAndLastName(dataInformation.firstName, dataInformation.lastName);
+            await InformationStockist.editMobilePhoneNo(dataInformation.phoneNumber);
+            await InformationStockist.editBankAccountName(dataInformation.bankAccountName);
+            await CheckErrorMessage.clearDropdownButton();
+            await InformationStockist.editBankAccountNo(dataInformation.bankAccountNo);
+        });
+        await test.step('แก้ไขที่ตั้งร้านค้า', async () => {
+            await shopAddressStockist.editPostCode(dataShopAddress.shopPostCode);
+            await shopAddressStockist.editAddress(dataShopAddress.shopAddress);
+        });
         await test.step('กดปุ่มบันทึก', async () => {
-            const clickSaveButton = new TNTEditPage(page);
-            await page.waitForTimeout(1000);
             await clickSaveButton.buttonSaveedit();
         });
         await test.step('เช็คข้อมูลผู้ลงทะเบียนที่จำเป็นที่ยังไม่กรอก', async () => {
-            await expect(page.locator('//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[1]/app-input/div/div')).toBeVisible();
-            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[3]/app-input/div/div'
-            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[2]/div[1]/app-input/div/div'
-            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[2]/div[2]/app-input/div/div'
-            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[2]/div[3]/app-input/div/div'
-            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[3]/div[1]/app-input/div/div'
-            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[3]/div[2]/app-select/div/div'
-            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[3]/div[3]/app-input/div/div'
+            await CheckErrorMessage.errormessageInformation_shopName('กรุณากรอกข้อมูล');
+            await CheckErrorMessage.errormessageInformation_taxID('กรุณากรอกข้อมูล');
+            await CheckErrorMessage.errormessageInformation_firstName('กรุณากรอกข้อมูล');
+            await CheckErrorMessage.errormessageInformation_lastName('กรุณากรอกข้อมูล');
+            await CheckErrorMessage.errormessageInformation_phoneNumber('กรุณากรอกข้อมูล');
+            await CheckErrorMessage.errormessageInformation_bankAccountName('กรุณากรอกข้อมูล');
+            await CheckErrorMessage.errormessageInformation_bank('กรุณากรอกข้อมูล');
+            await CheckErrorMessage.errormessageInformation_bankAccountNo('กรุณากรอกข้อมูล');
         })
-        await test.steo('เช็คข้อมูลเลขะจำตัวผู้เสียภาษีกรณีกรอกไม่ครบ 13 ตัว',async () => {
-            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[3]/app-input/div/div'
-            
-        });
         await test.step('เช็คข้อมูลที่ตั้งร้านค้าที่จำเป็นที่ยังไม่กรอก',async () => {
-            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[4]/div[2]/div[1]/div[1]/app-input/div/div'
-            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[4]/div[2]/div[1]/div[2]/app-select/div/div'
-            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[4]/div[2]/div[1]/div[3]/app-input/div/div'
-            '//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[4]/div[2]/div[1]/div[4]/app-input/div/div'
+            await CheckErrorMessage.errormessageShopAddres_shopPostCode('กรุณากรอกข้อมูล');
+            await CheckErrorMessage.errormessageShopAddres_shopSubdistrict('กรุณากรอกข้อมูล');
+            await CheckErrorMessage.errormessageShopAddres_shopDistrict('กรุณากรอกข้อมูล');
+            await CheckErrorMessage.errormessageShopAddres_shopProvince('กรุณากรอกข้อมูล');
+            await CheckErrorMessage.errormessageShopAddres_shopAddress('กรุณากรอกข้อมูล');
+        });
+        await test.step('',async () => {
+            await CheckErrorMessage.errormessageShopAddres_billingPostCode('กรุณากรอกข้อมูล');
+            await CheckErrorMessage.errormessageShopAddres_billingSubdistrict('กรุณากรอกข้อมูล');
+            await CheckErrorMessage.errormessageShopAddres_billingDistrict('กรุณากรอกข้อมูล');
+            await CheckErrorMessage.errormessageShopAddres_billingProvince('กรุณากรอกข้อมูล');
+            await CheckErrorMessage.errormessageShopAddres_billingAddress('กรุณากรอกข้อมูล');
+        });
+        await test.step('เช็คข้อมูลเลขะจำตัวผู้เสียภาษีกรณีกรอกไม่ครบ 13 ตัว',async () => {
+            await InformationStockist.editTaxID('1-11');
+            await clickSaveButton.buttonSaveedit();
+            await CheckErrorMessage.errormessageInformation_taxIDnot('จำนวนขั้นต่ำ 13 ตัว');
         });
     });
 });
