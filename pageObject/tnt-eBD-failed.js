@@ -9,6 +9,7 @@ exports.TNTErrormessage = class TNTErrormessage {
         this.addressPostcode = page.locator('id=postCode')
         this.storeName = page.locator('id=name')
         this.address = page.locator('id=address')
+        this.errorMessage_tax_id_notComplete = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[3]/app-input/div/div')
         this.messageError_store = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[1]/app-input/div/div')
         this.messageError_postCodeForCreate = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[4]/div[2]/div[1]/div[1]/app-input/div/div')
         this.messageError_addressForCreate = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[4]/div[2]/div[2]/div/app-input/div/div')
@@ -80,20 +81,23 @@ exports.TNTErrormessage = class TNTErrormessage {
     async errormessageShopAddres_billingAddress(text) {
         await expect(this.page.locator('//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[5]/div[2]/div[3]/div/app-input/div/div')).toHaveText(text);
     }
+    async errormessageTaxIdNotComplete(text){
+        await expect(this.errorMessage_tax_id_notComplete).toHaveText(text)
+    }
     async checkErrorMessageStore(text) {
         await this.storeName.scrollIntoViewIfNeeded()
         await expect(this.page.getByText(text)).toBeVisible();
     }
-    async errormessageBillingAddress() {
+    async errormessageBillingAddress(text) {
         await this.address.scrollIntoViewIfNeeded()
-        await expect(this.messageError_postCodeBilling).toHaveText('กรุณากรอกข้อมูล')
-        await expect(this.messageError_sub_districtBilling).toHaveText('กรุณากรอกข้อมูล')
-        await expect(this.messageError_districtBilling).toHaveText('กรุณากรอกข้อมูล')
-        await expect(this.messageError_provinceBilling).toHaveText('กรุณากรอกข้อมูล')
-        await expect(this.messageError_addressBilling).toHaveText('กรุณากรอกข้อมูล')
+        await expect(this.messageError_postCodeBilling).toHaveText(text)
+        await expect(this.messageError_sub_districtBilling).toHaveText(text)
+        await expect(this.messageError_districtBilling).toHaveText(text)
+        await expect(this.messageError_provinceBilling).toHaveText(text)
+        await expect(this.messageError_addressBilling).toHaveText(text)
     }
-    async checkErrorMessageAddress() {
-        await expect(this.messageError_addressForCreate).toHaveText('กรุณากรอกข้อมูล')
+    async checkErrorMessageAddress(text) {
+        await expect(this.messageError_addressForCreate).toHaveText(text)
     }
     async checkErrorMessageOfRegistrantInformation(text) {
         await this.bankAccountNo.scrollIntoViewIfNeeded()

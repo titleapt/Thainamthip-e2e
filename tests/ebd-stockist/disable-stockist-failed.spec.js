@@ -10,13 +10,12 @@ const dataRegisInfo = {
     StoreName: 'จุ่มร้านแซ่บคักคัก',
     RegisteredName: 'บริษัท เดอะบาร์บีคิวพลาซ่า จำกัด',
     TaxID: '2-1266-21023-18-5',
+    TaxIDNotComplete: "1-2345",
     FirstName: 'ธนา',
     LastName: 'รุ่งเรืองศรีสุข',
     MobilePhoneNo: '088-1111112',
     BankAccountName: '',
     RegistrantSubdistrict: 'ธนาคารกสิกรไทย', 
-    /*กรณีแก้ไขธนาคาร ถ้ามีค่าธนาคารอยู่ใน field กรอกข้อมูลแล้ว จะไม่แสดงใน dropdown รายชื่อธนาคาร 
-    ทำให้ run automate ธนาคารที่เลือกของ test data ไม่เจอธนาคารนั้น*/
     BankAccountNo: '0111234567'
 };
 const dataStoreAddress = {
@@ -29,7 +28,6 @@ const dataBillingAddress = {
     BillingSubdistrict: 'โรงช้าง',
     BillingAddress: ''
 }
-// const filePath = "./data-test/image1.png"; ใช้คู่กับบรรทัด 52-55
 test.beforeEach(async ({ page }) => {
     const adminLogin = new TNTLoginPage(page);
     const gotoeditpage = new TNTDashboardPage(page);
@@ -45,7 +43,7 @@ test.beforeEach(async ({ page }) => {
         await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
         await page.waitForTimeout(500);
         await gotoeditpage.gotoStockistPageEditByDisable();
-        await page.waitForTimeout(500);    // รอ 0.5 วินาที
+        await page.waitForTimeout(500);    
         await gototabInformation.gotoStockistPageByEditBtn();   //กดปุ่มดินสอ
     
     });
