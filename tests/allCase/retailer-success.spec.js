@@ -241,6 +241,57 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
             await page.getByTestId('Approved').click();
             // await editPending.popupReject();
             await editPending.clickButton();
+            await createRetailer.backToHomePAge();
+        });
+
+        await test.step("ERD edit retailer at Approve Tab", async () => {
+            const editPending = new StatusPending(page);
+            //   await editPending.addStore();
+            const testData03 = {
+                storeName: "RejectShop-1",
+                name: "อนุมัติ",
+                surname: "แล้วค่ะ",
+                taxNumber: "1239495843022",
+                cusType: "TT-DS",
+                storeType: "ซุ้มอาหาร",
+                mobileNo: "0904003004",
+                secondMobile: "0652361677",
+                email: "user3@odds.team",
+                postCode: "10230",
+                subdistrict: "คันนายาว",
+                address: "902",
+            };
+            await page.getByText('อนุมัติแล้ว').click();
+            await editPending.chooseIds();
+            await editPending.editStoreName(testData03.storeName);
+            await editPending.editName(testData03.name);
+            await editPending.editSurname(testData03.surname);
+            await editPending.editTaxNumber(testData03.taxNumber);
+            const loginAura = new LoginPageAura(page);
+            const phoneNumber = await loginAura.randomPhoneNumber(10);
+            await editPending.editMobileNo(phoneNumber);
+            const secNumber = await loginAura.randomPhoneNumber(10);
+            await editPending.editSecondMobile(secNumber);
+            await editPending.editMail(testData03.email);
+            //ต้องการกรอกในหน้านี้
+            const createRetailer = new TNTCreateRetail(page);
+            await createRetailer.fillStoreInfo(
+                testData03.cusType,
+                testData03.storeType
+            );
+            await createRetailer.fillOpenTime("03", "01");
+            await createRetailer.fillCloseTime("09", "05");
+            // await createRetailer.fillDayWork("ศ");
+            await createRetailer.fillDayWork("อา");
+            await createRetailer.fillDayWork("พ");
+            await createRetailer.fillDayWork("พฤ");
+
+            await editPending.editFieldPostCode(testData03.postCode);
+            await createRetailer.fillSubDistrict_1(testData03.subdistrict);
+            await createRetailer.fillAddress_1(testData03.address);
+            //   await editPending.editCheckBlockAddress();
+            await editPending.clickButton();
+            await createRetailer.backToHomePAge();
         });
     });
 });
