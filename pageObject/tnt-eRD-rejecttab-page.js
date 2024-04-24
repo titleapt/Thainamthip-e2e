@@ -127,4 +127,23 @@ exports.eRDrejectTab = class eRDrejectTab {
         await this.page.getByTestId('submit').click();
     }
 
+    async clearAllField() {
+        // await this.NameTH.click();
+        await this.NameTH.clear();
+
+        await this.page.locator('id=firstName').clear();
+        await this.page.locator('id=lastName').clear();
+        await this.page.locator('id=taxId').clear();
+        await this.page.locator('id=mobilePhoneNumber').clear();
+        await this.page.locator('id=secondaryPhoneNumber').clear();
+        await this.page.locator('id=email').clear();
+        await this.page.getByTestId('customerTypeId').getByTitle('Clear all').click();
+        await this.page.locator('id=postCode').clear();
+        await this.page.getByTestId('address').getByPlaceholder('กรอกที่อยู่').clear();
+        await this.page.getByTestId('isUseAddress').uncheck();
+        await this.page.locator('id=billingPostCode').clear();
+        await this.page.locator('id=billingAddress').clear();
+        
+    }
+
 }

@@ -5,7 +5,7 @@ const { TNTCreateRetail } = require("../../pageObject/create-retailer");
 const { LoginPageAura } = require("../../pageObject/allCase/aura-web");
 const { users } = require("../../data-test/data.json");
 const { StatusPending } = require("../../pageObject/tap-pending");
-// const { LoginPageAura } = require("../pageObject/allCase/aura-web");
+const { eRDrejectTab } = require('../../pageObject/tnt-eRD-rejecttab-page');
 const { log } = require("console");
 const { setTimeout } = require("timers");
 
@@ -42,6 +42,7 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
             users.adminERD.password
         );
         const createRetailer = new TNTCreateRetail(page);
+        const editPending = new StatusPending(page);
         await test.step(" CASE : ERD => Create => validate empty field [approve]", async () => {
 
             // const createRetailer = new TNTCreateRetail(page);
@@ -75,64 +76,55 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
             // await page.waitForTimeout(500)
             await createRetailer.backToHomePAge();
         });
+        await test.step(" CASE : ERD can clear data  ", async () => {
 
-        // await test.step("ERD edit retailer at Pending Tab", async () => {
-        //     const editPending = new StatusPending(page);
-        //     //   await editPending.addStore();
-        //     const testData01 = {
-        //         storeName: "PendingShop",
-        //         name: "อิ้งอิ้ง",
-        //         surname: "อิ้งอิ้งอิ้ง",
-        //         color: "GRAPHITE",
-        //         taxNumber: "1234321234562",
-        //         cusType: "TT-DSD",
-        //         storeType: "สถานศึกษา",
-        //         mobileNo: "09403943049",
-        //         secondMobile: "0652361671",
-        //         email: "ink@odds.team",
-        //         postCode: "10900",
-        //         subdistrict: "ลาดยาว",
-        //         address: "19/88",
-        //     };
+            // const createRetailer = new TNTCreateRetail(page);
+            const RejectTab = new eRDrejectTab(page);
+            await RejectTab.gotoRejectTab();
+            await expect(page.getByText('ถูกปฏิเสธ')).toBeVisible();
+            await RejectTab.gotoRow();
 
-        //     await editPending.chooseIds();
-        //     await editPending.editStoreName(testData01.storeName);
-        //     await editPending.editName(testData01.name);
-        //     await editPending.editSurname(testData01.surname);
-        //     await editPending.editTaxNumber(testData01.taxNumber);
-        //     const loginAura = new LoginPageAura(page);
-        //     const phoneNumber = await loginAura.randomPhoneNumber(10);
-        //     await editPending.editMobileNo(phoneNumber);
-        //     const secNumber = await loginAura.randomPhoneNumber(10);
-        //     await editPending.editSecondMobile(secNumber);
-        //     await editPending.editMail(testData01.email);
-        //     //ต้องการกรอกในหน้านี้
-        //     const createRetailer = new TNTCreateRetail(page);
-        //     await createRetailer.fillStoreInfo(
-        //         testData01.cusType,
-        //         testData01.storeType
-        //     );
-        //     await createRetailer.fillOpenTime("07", "00");
-        //     await createRetailer.fillCloseTime("18", "00");
-        //     await createRetailer.fillDayWork("ศ");
-        //     await createRetailer.fillDayWork("อา");
-        //     await createRetailer.fillDayWork("พ");
+            await RejectTab.clearAllField();
+            await RejectTab.gotoSubmit();
+            await page.waitForTimeout(500);
+            await createRetailer.backToHomePAge();
+            // await expect(page.getByText()).toBeVisible();
+           
+        });
 
-        //     await editPending.editFieldPostCode(testData01.postCode);
-        //     await createRetailer.fillSubDistrict_1(testData01.subdistrict);
-        //     await createRetailer.fillAddress_1(testData01.address);
-        //     //   await editPending.editCheckBlockAddress();
-        //     await editPending.clickButton();
-        // });
-        // await test.step("ERD edit Pending => Reject", async () => {
-        //     const editPending = new StatusPending(page);
-        //     //   await editPending.addStore();
-        //     await editPending.chooseIds();
-        //     await editPending.selectStatusReject();
-        //     await editPending.popupReject();
-        //     await editPending.clickButton();
-        //     await createRetailer.backToHomePAge();
-        // });
+        await test.step(" CASE : ERD => goto Tab Approve => Check Validate Field ", async () => {
+
+            // const createRetailer = new TNTCreateRetail(page);
+            const RejectTab = new eRDrejectTab(page);
+            await page.getByText('อนุมัติแล้ว').click();
+            await editPending.chooseIds();
+            await RejectTab.clearAllField();
+            await editPending.clickButton();
+            await page.waitForTimeout(500);
+            await createRetailer.checkErrorById("retailerName", "กรุณากรอกข้อมูล");
+            await createRetailer.checkErrorById("firstName", "กรุณากรอกข้อมูล");
+            await createRetailer.checkErrorById("lastName", "กรุณากรอกข้อมูล");
+            await createRetailer.checkErrorById("mobilePhoneNumber", "กรุณากรอกข้อมูล");
+
+            await createRetailer.checkErrorById("customerTypeId", "กรุณากรอกข้อมูล");
+                //เหลือ เช็คเวลาให้ตรงกัน [manual]
+
+            await createRetailer.checkErrorById("postCode", "กรุณากรอกข้อมูล");
+            await createRetailer.checkErrorById("subdistrict", "กรุณากรอกข้อมูล");
+            await createRetailer.checkErrorById("district", "กรุณากรอกข้อมูล");
+            await createRetailer.checkErrorById("province", "กรุณากรอกข้อมูล");
+            await createRetailer.checkErrorById("address", "กรุณากรอกข้อมูล");
+
+            await createRetailer.checkErrorById("billingPostCode", "กรุณากรอกข้อมูล");
+            await createRetailer.checkErrorById("billingSubdistrict", "กรุณากรอกข้อมูล");
+            await createRetailer.checkErrorById("billingDistrict", "กรุณากรอกข้อมูล");
+            await createRetailer.checkErrorById("billingProvince", "กรุณากรอกข้อมูล");
+            await createRetailer.checkErrorById("billingProvince", "กรุณากรอกข้อมูล");
+            // await expect(page.getByText()).toBeVisible();
+           
+        });
+
+       
 
 
     });
