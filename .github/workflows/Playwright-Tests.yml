@@ -31,19 +31,19 @@ jobs:
         run: npm install --save-dev allure-commandline
         
       - name: Run Tests 
-        run: npx playwright test
+        run: npx playwright test - reporter=line,allure-playwright
 
       - name: Generate Allure report
-        run: allure report  # Creates Allure report directory
+        run: npx allure generate ./allure-results --clean
 
       - name: Upload Allure report (optional)
         uses: actions/upload-artifact@v3  # Store Allure report for viewing
         with:
           name: allure-report
-          path: allure-results  # Adjust path if needed
-          # path: playwright-report/*.{html,json}  # Include both HTML and JSON reports
-      # - name: Generate Allure Report
-      #     run: allure report
+          path: allure-results/*.{html,json}
+          
+      - name: open Allure Report
+        run: npx allure open ./allure-report
 
 
      
