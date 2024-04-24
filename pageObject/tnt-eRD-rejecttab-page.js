@@ -32,7 +32,7 @@ exports.eRDrejectTab = class eRDrejectTab {
     }
 
     async gotoRow() {
-        await this.page.locator('xpath=/html/body/app-root/app-layout-main/div/div/div/app-list/div[2]/div[2]/app-datatable/div[1]/table/tbody/tr[8]/td[6]/div/button[1]').click();
+        await this.page.locator('xpath=/html/body/app-root/app-layout-main/div/div/div/app-list/div[2]/div[2]/app-datatable/div[1]/table/tbody/tr[4]/td[6]/div/button[1]').click();
     }
 
     async gotoChangeStatus() {
