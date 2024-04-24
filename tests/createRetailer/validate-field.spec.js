@@ -51,7 +51,7 @@ test.describe("ตรวจสอบการเพิ่มที่อยู�
       await createRetailer.fillidTax("123");
       await createRetailer.subMitNew();
       await createRetailer.checkErrorTx(
-        "จำนวนตัวเลขหรือตัวอักษรขั้นต่ำ 13 ตัว"
+        "จำนวนขั้นต่ำ 13 ตัว"
       );
     });
     await test.step("User ไม่สามารถเพิ่มหมายเลขโทรศัพท์น้อยกว่า 10 หลักได้", async () => {
@@ -61,7 +61,7 @@ test.describe("ตรวจสอบการเพิ่มที่อยู�
       await createRetailer.fillMoblie("09000");
       await createRetailer.subMitNew();
       await createRetailer.checkErrorTx(
-        "จำนวนตัวเลขหรือตัวอักษรขั้นต่ำ 10 ตัว"
+        "จำนวนขั้นต่ำ 10 ตัว"
       );
     });
     await test.step("User ไม่สามารถเพิ่มหมายเลขโทรศัพท์สำรองน้อยกว่า 10 หลักได้", async () => {
@@ -72,7 +72,7 @@ test.describe("ตรวจสอบการเพิ่มที่อยู�
       await createRetailer.subMitNew();
       await createRetailer.checkErrorById(
         "secondaryPhoneNumber",
-        "จำนวนตัวเลขหรือตัวอักษรขั้นต่ำ 10 ตัว"
+        "จำนวนขั้นต่ำ 10 ตัว"
       );
     });
 

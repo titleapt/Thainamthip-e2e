@@ -7,7 +7,8 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     this.page = page;
     // this.textTitlePageName = page.getByText('รายละเอียดร้านค้าปลีก');
 
-    this.addReTH = page.getByRole("link", { name: "เพิ่มร้านค้าปลีก" });
+    // this.addRetailButton = page.getByRole("link", { name: "เพิ่มร้านค้าปลีก" });
+    this.addRetailButton = page.locator("//html/body/app-root/app-layout-main/div/div/div/app-list/div[1]/div[2]/a")
     this.addReEN = page.getByRole("link", { name: "Add Retailer" });
     // this.statusBar = page.locator('id=status');
     this.statusBar = page.getByTestId("status").getByRole("combobox");
@@ -77,7 +78,7 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
   //------------------------------------------------------------------------------------
 
   async gotoCreateRePage() {
-    await this.addReTH.click();
+    await this.addRetailButton.click();
   }
   async backToHomePAge() {
     await this.page.locator('app-side-bar div').filter({ hasText: /^ร้านค้าปลีก$/ }).click();
