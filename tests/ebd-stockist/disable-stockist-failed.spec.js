@@ -50,7 +50,6 @@ test.beforeEach(async ({ page }) => {
 });
 test.describe('ผู้ใช้งานต้องการแก้ไขข้อมูลร้านค้าส่งใน Tab ปิดการใช้งาน ไม่สำเร็จ', async () => {
     test('ผู้ใช้งานแก้ไขข้อมูล Tab Menu ข้อมูลร้านค้า โดยไม่ได้กรอกข้อมูลในส่วนของผู้ลงทะเบียน', async ({ page }) => {
-        
         const element = page.locator('//div[@class=\'del\']//img[1]'); //กำหนดตัวแปรเพื่อใช้ในการตรวจสอบ
         const InformationStockist = new TNTEditPage(page);
         const errorMessage = new TNTErrormessage(page)
@@ -99,6 +98,53 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
             await save.buttonSaveedit();
             await errorMessage.checkErrorMessageOfRegistrantInformation('ชื่อบัญชีรับเงิน*กรุณากรอกข้อมูล');                  
         });
+});
+test('ผู้ใช้งานแก้ไขข้อมูล Tab Menu ข้อมูลร้านค้า โดยไม่ได้กรอกเลขประจำตัวผู้เสียภาษีอากรไม่ครบ', async ({ page }) => {
+    const element = page.locator('//div[@class=\'del\']//img[1]'); //กำหนดตัวแปรเพื่อใช้ในการตรวจสอบ
+    const InformationStockist = new TNTEditPage(page);
+    const errorMessage = new TNTErrormessage(page)
+
+    await test.step('กด Tab ข้อมูลร้านค้า', async () => {
+        await page.getByRole('button', { name: 'ข้อมูลร้านค้า' }).click();
+    })
+    await page.waitForTimeout(1500);
+    await test.step('แก้ไขโลโก้ร้านค้า', async () => {
+        if (await element.isVisible()) { 
+            await page.locator(`//div[@class=\'del\']//img[1]`).click();       //ถ้ามี กดปุ่มลบ
+            await page.locator(`//button[text()='ลบ']`).click();           //กดปุ่มลบบน Modal
+            const filePath = './../../data-test/image1.png';
+            await page.setInputFiles('input[type=file]', filePath);
+            await page.waitForTimeout(3000);
+        } else {
+            const filePath = './../../data-test/image1.png';
+            await page.setInputFiles('input[type=file]', filePath);
+            await page.waitForTimeout(3000);
+        }
+    })
+    await test.step('แก้ไขชื่อร้านค้า', async () => {
+        await InformationStockist.editStoreName(dataRegisInfo.StoreName);
+    })
+    await test.step('แก้ไขชื่อที่จดทะเบียน', async () => {
+        await InformationStockist.editRegisteredName(dataRegisInfo.RegisteredName);
+    })
+    await test.step('แก้ไขเลขประจําตัวผู้เสียภาษี', async () => {
+        await InformationStockist.editTaxID(dataRegisInfo.TaxIDNotComplete);
+    })
+    await test.step('แก้ชื่อและนามสกุล', async () => {
+        await InformationStockist.editFirstNameAndLastName(dataRegisInfo.FirstName, dataRegisInfo.LastName);
+    })
+    await test.step('แก้ไขธนาคารบัญชีรับเงิน', async () => {
+        await InformationStockist.editBankServiceProvider(dataRegisInfo.RegistrantSubdistrict); //ชื่อธนาคาร
+    })
+    await test.step('แก้ไขเลขบัญชีบัญชีรับเงิน', async () => {
+        await InformationStockist.editBankAccountNo(dataRegisInfo.BankAccountNo);
+    })
+    await test.step('กดบันทึกการแก้ไข', async () => {
+        const save = new TNTEditPage(page);
+        await page.waitForTimeout(500);
+        await save.buttonSaveedit();
+        await errorMessage.errormessageTaxIdNotComplete('จำนวนขั้นต่ำ 13 ตัว');                  
+    });
 });
     test('ผู้ใช้งานแก้ไขข้อมูล Tab Menu ข้อมูลร้านค้า โดยไม่ได้กรอกข้อมูลในส่วนของที่ตั้งร้่านค้า', async ({ page }) => {
         const element = page.locator('//div[@class=\'del\']//img[1]'); //กำหนดตัวแปรเพื่อใช้ในการตรวจสอบ

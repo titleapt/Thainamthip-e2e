@@ -82,7 +82,8 @@ exports.TNTErrormessage = class TNTErrormessage {
         await expect(this.page.locator('//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[5]/div[2]/div[3]/div/app-input/div/div')).toHaveText(text);
     }
     async errormessageTaxIdNotComplete(text){
-        await expect(this.errorMessage_tax_id_notComplete).toHaveText(text)
+        await this.storeName.scrollIntoViewIfNeeded()
+        await expect(this.page.getByText(text)).toBeVisible();
     }
     async checkErrorMessageStore(text) {
         await this.storeName.scrollIntoViewIfNeeded()
