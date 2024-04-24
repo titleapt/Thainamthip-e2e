@@ -61,6 +61,7 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
         await test.step('แก้ไขที่ตั้งร้านค้า', async () => {
             await shopAddressStockist.editPostCode(dataShopAddress.shopPostCode);
             await shopAddressStockist.editAddress(dataShopAddress.shopAddress);
+            await page.locator('//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[5]/div[2]/div[1]/div/input').check();
         });
         await test.step('กดปุ่มบันทึก', async () => {
             await clickSaveButton.buttonSaveedit();
@@ -90,9 +91,14 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
             await CheckErrorMessage.errormessageShopAddres_billingAddress('กรุณากรอกข้อมูล');
         });
         await test.step('เช็คข้อมูลเลขะจำตัวผู้เสียภาษีกรณีกรอกไม่ครบ 13 ตัว',async () => {
+            await InformationStockist.editMobilePhoneNo('080');
+            await clickSaveButton.buttonSaveedit();
+            await CheckErrorMessage.errormessageInformation_phoneNumber('จำนวนขั้นต่ำ 10 ตัว');
+        });
+        await test.step('เช็คข้อมูลเลขะจำตัวผู้เสียภาษีกรณีกรอกไม่ครบ 13 ตัว',async () => {
             await InformationStockist.editTaxID('1-11');
             await clickSaveButton.buttonSaveedit();
-            await CheckErrorMessage.errormessageInformation_taxIDnot('จำนวนขั้นต่ำ 13 ตัว');
+            await CheckErrorMessage.errormessageInformation_taxID('จำนวนขั้นต่ำ 13 ตัว');
         });
     });
 });

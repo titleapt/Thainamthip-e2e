@@ -10,7 +10,6 @@ exports.TNTErrormessage = class TNTErrormessage {
         this.storeName = page.locator('id=name')
         this.address = page.locator('id=address')
         this.tel_no = page.locator('id=phoneNumber')
-        this.errorMessage_tax_id_notComplete = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[3]/app-input/div/div')
         this.messageError_store = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[1]/app-input/div/div')
         this.messageError_postCodeForCreate = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[4]/div[2]/div[1]/div[1]/app-input/div/div')
         this.messageError_addressForCreate = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[4]/div[2]/div[2]/div/app-input/div/div')
@@ -29,9 +28,6 @@ exports.TNTErrormessage = class TNTErrormessage {
         await expect(this.page.locator('//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[1]/app-input/div/div')).toHaveText(text);
     }
     async errormessageInformation_taxID(text) {
-        await expect(this.page.locator('//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[3]/app-input/div/div')).toHaveText(text);
-    }
-    async errormessageInformation_taxIDnot(text) {
         await expect(this.page.locator('//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[3]/app-input/div/div')).toHaveText(text);
     }
     async errormessageInformation_firstName(text) {
