@@ -74,7 +74,7 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
         //     //   await page.getByText("อนุมัติแล้ว").click();
         //     //   await expect(page.getByRole("cell", { name: phoneNumber })).toBeVisible();
         // });
-
+        const createRetailer = new TNTCreateRetail(page);
         await test.step(" CASE : ERD create retailer pending", async () => {
             const adminLogin = new TNTLoginPage(page);
             await adminLogin.gotoLoginAdminPage();
@@ -82,7 +82,7 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
                 users.adminERD.username,
                 users.adminERD.password
             );
-            const createRetailer = new TNTCreateRetail(page);
+            // const createRetailer = new TNTCreateRetail(page);
             await createRetailer.gotoCreateRePage();
             await createRetailer.selectPending();
             await createRetailer.fillShopNme(dataTest.ShopName);
@@ -120,7 +120,7 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
             const editPending = new StatusPending(page);
             //   await editPending.addStore();
             const testData01 = {
-                storeName: "CaseShop",
+                storeName: "PendingShop",
                 name: "อิ้งอิ้ง",
                 surname: "อิ้งอิ้งอิ้ง",
                 color: "GRAPHITE",
@@ -134,6 +134,7 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
                 subdistrict: "ลาดยาว",
                 address: "19/88",
             };
+
             await editPending.chooseIds();
             await editPending.editStoreName(testData01.storeName);
             await editPending.editName(testData01.name);
@@ -170,6 +171,7 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
             await editPending.selectStatusReject();
             await editPending.popupReject();
             await editPending.clickButton();
+            await createRetailer.backToHomePAge();
         });
 
 
@@ -177,7 +179,7 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
             const editPending = new StatusPending(page);
             //   await editPending.addStore();
             const testData02 = {
-                storeName: "RejectShop",
+                storeName: "RejectShop-1",
                 name: "ปฎิเสธ",
                 surname: "นะคะ",
                 taxNumber: "1234848383838",
@@ -220,14 +222,24 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
             await createRetailer.fillAddress_1(testData02.address);
             //   await editPending.editCheckBlockAddress();
             await editPending.clickButton();
+            await createRetailer.backToHomePAge();
         });
         await test.step("edit status Reject => Approve", async () => {
             const editPending = new StatusPending(page);
             //   await editPending.addStore();
-            await editPending.chooseIds();
             await page.getByText('ถูกปฏิเสธ').click();
+            await editPending.chooseIds();
+           
             await editPending.selectStatusApprove();
-            await editPending.popupReject();
+            // await page.getByTestId('status').getByRole('combobox').click();
+            // await page.getByRole('option', { name: 'อนุมัติ' }).click();
+            await page.getByRole('combobox').click();
+            await page.getByRole('option', { name: 'เอกสารที่อัปโหลดหายไป' }).click();
+            // await page.getByPlaceholder('แสดงความคิดเห็น').click();
+            await page.getByPlaceholder('แสดงความคิดเห็น').fill('test');
+            await page.getByPlaceholder('แสดงความคิดเห็น').press('Enter');
+            await page.getByTestId('Approved').click();
+            // await editPending.popupReject();
             await editPending.clickButton();
         });
     });
