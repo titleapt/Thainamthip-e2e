@@ -13,27 +13,6 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
     test("User สามารถสร้างร้านค้าได้ => Login OTP ครั้งแรกสำเร็จ", async ({
         page,
     }) => {
-        const dataTest = {
-            ShopName: "AllShopTest-3",
-            firstName: "Jame",
-            lastName: "smith",
-            idTax: "1320304040300",
-            // mobileNo: "0629222222",
-            // mobileSec: "0930213096",
-            email: "user1@odds.team",
-            cusType: "TT-DS",
-            storeType: "ร้านเบ็ดเตล็ด",
-            openHours: "01",
-            openMin: "01",
-            closeH: "08",
-            closeM: "08",
-            postCode: "74110",
-            subdistrict: "ตลาดกระทุ่มแบน",
-            address: "39/3",
-            billpoCode: "74110",
-            billsubdistrict: "คลองมะเดื่อ",
-            billaddress: "49/3 หมู่ 3",
-        };
         //   -----------------------------------------------------------------------
         const adminLogin = new TNTLoginPage(page);
         await adminLogin.gotoLoginAdminPage();
@@ -43,6 +22,7 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
         );
         const createRetailer = new TNTCreateRetail(page);
         const editPending = new StatusPending(page);
+        
         await test.step(" CASE : ERD => Create => validate empty field [approve]", async () => {
 
             // const createRetailer = new TNTCreateRetail(page);
@@ -76,6 +56,57 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
             // await page.waitForTimeout(500)
             await createRetailer.backToHomePAge();
         });
+        await test.step("User ไม่สามารถกรอกหมายเลขโทรศัพท์ซ้ำเบอร์ที่มีอยู่ในระบบได้", async () => {
+            await createRetailer.gotoCreateRePage();
+            await createRetailer.selectApprove();
+            await createRetailer.fillMoblie("0958688888");
+            await createRetailer.checkErrorTx("หมายเลขโทรศัพท์มือถือนี้ถูกใช้ไปแล้ว");
+          });
+          await test.step("User ไม่สามารถเพิ่มเลขภาษีอากรน้อยกว่า 13 หลักได้", async () => {
+            // const createRetailer = new TNTCreateRetail(page);
+            // await createRetailer.gotoCreateRePage();
+            // await createRetailer.selectPending();
+            await createRetailer.fillidTax("123");
+            await createRetailer.subMitNew();
+            await createRetailer.checkErrorTx(
+              "จำนวนขั้นต่ำ 13 ตัว"
+            );
+          });
+          await test.step("User ไม่สามารถเพิ่มหมายเลขโทรศัพท์น้อยกว่า 10 หลักได้", async () => {
+            // const createRetailer = new TNTCreateRetail(page);
+            // await createRetailer.gotoCreateRePage();
+            // await createRetailer.selectPending();
+            await createRetailer.fillMoblie("09000");
+            await createRetailer.subMitNew();
+            await createRetailer.checkErrorTx(
+              "จำนวนขั้นต่ำ 10 ตัว"
+            );
+          });
+          await test.step("User ไม่สามารถเพิ่มหมายเลขโทรศัพท์สำรองน้อยกว่า 10 หลักได้", async () => {
+            // const createRetailer = new TNTCreateRetail(page);
+            // await createRetailer.gotoCreateRePage();
+            // await createRetailer.selectPending();
+            await createRetailer.fillMoblieSec("08123");
+            await createRetailer.subMitNew();
+            await createRetailer.checkErrorById(
+              "secondaryPhoneNumber",
+              "จำนวนขั้นต่ำ 10 ตัว"
+            );
+          });
+      
+          await test.step("User ไม่สามารถเพิ่มอีเมลไม่ถูกต้อง", async () => {
+            await createRetailer.fillEmail("jjjjj");
+            await createRetailer.subMitNew();
+            await createRetailer.checkErrorTx("กรุณาตรวจสอบอีเมล");
+          });
+          await test.step("User ไม่สามารถ กรอกเวลาเปิด-ปิดร้านค้าเป็นเวลาเดียวกันได้", async () => {
+            await createRetailer.fillOpenTime("02", "02");
+            await createRetailer.fillCloseTime("02", "02");
+            await createRetailer.subMitNew();
+            await createRetailer.checkErrorTx("เวลาปิดซ้ำกับเวลาเปิด");
+            await createRetailer.backToHomePAge();
+        });
+        
         await test.step(" CASE : ERD can clear data  ", async () => {
 
             // const createRetailer = new TNTCreateRetail(page);
@@ -93,8 +124,6 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
         });
 
         await test.step(" CASE : ERD => goto Tab Approve => Check Validate Field ", async () => {
-
-            // const createRetailer = new TNTCreateRetail(page);
             const RejectTab = new eRDrejectTab(page);
             await page.getByText('อนุมัติแล้ว').click();
             await editPending.chooseIds();
@@ -120,9 +149,10 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
             await createRetailer.checkErrorById("billingDistrict", "กรุณากรอกข้อมูล");
             await createRetailer.checkErrorById("billingProvince", "กรุณากรอกข้อมูล");
             await createRetailer.checkErrorById("billingProvince", "กรุณากรอกข้อมูล");
-            // await expect(page.getByText()).toBeVisible();
-           
+            await createRetailer.backToHomePAge();
         });
+        //----------------------------------------------------------------//
+        
 
        
 
