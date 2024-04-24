@@ -207,6 +207,7 @@ test.describe("Role ERD ต้องการแก้ไขข้อมูล�
     const editPending = new StatusPending(page);
 
     await test.step("เลือกสถานะเป็น อนุมัติ", async () => {
+      await editPending.addStore();
       await editPending.chooseIds();
       await editPending.selectStatusApprove();
     });
