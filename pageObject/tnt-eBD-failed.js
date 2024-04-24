@@ -9,6 +9,7 @@ exports.TNTErrormessage = class TNTErrormessage {
         this.addressPostcode = page.locator('id=postCode')
         this.storeName = page.locator('id=name')
         this.address = page.locator('id=address')
+        this.tel_no = page.locator('id=phoneNumber')
         this.errorMessage_tax_id_notComplete = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[3]/app-input/div/div')
         this.messageError_store = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[3]/div[2]/div[1]/div[1]/app-input/div/div')
         this.messageError_postCodeForCreate = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/app-form/app-form-detail/form/div/div[4]/div[2]/div[1]/div[1]/app-input/div/div')
@@ -83,6 +84,10 @@ exports.TNTErrormessage = class TNTErrormessage {
     }
     async errormessageTaxIdNotComplete(text){
         await this.storeName.scrollIntoViewIfNeeded()
+        await expect(this.page.getByText(text)).toBeVisible();
+    }
+    async errormessageTelNoNotComplete(text){
+        await this.tel_no.scrollIntoViewIfNeeded()
         await expect(this.page.getByText(text)).toBeVisible();
     }
     async checkErrorMessageStore(text) {

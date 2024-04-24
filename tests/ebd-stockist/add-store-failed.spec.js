@@ -13,6 +13,7 @@ const testData = {
   first_name: "มีสุข",
   last_name: "ลืมเมือง",
   tel_no: "0879876654",
+  tel_no_not_complete: "12345",
   bank_account_name: "มีสุข ลืมเมือง",
   bank: "ธนาคารทิสโก้",
   account_no: "111111111111111111",
@@ -206,6 +207,52 @@ test.describe("ตรวจสอบการสร้างข้อมูล�
     await test.step("ตรวจสอบการกดปุ่มตกลงเมื่อกรอกข้อมูลแล้ว", async () => {
       await addStockist.clickOkButton();
       await errorMessage.errormessageTaxIdNotComplete('จำนวนขั้นต่ำ 13 ตัว')
+    });
+  });
+  test("ผู้ใช้งานสร้างข้อมูลร้านค้าโดยกรอกหมายเลขโทรศัพท์ไม่ครบ", async ({ page }) => {
+    const adminLogin = new TNTLoginPage(page);
+    const addStockist = new AddStockistPage(page);  
+    const errorMessage = new TNTErrormessage(page)
+
+    await test.step("ตรวจสอบการ login ด้วย role eBD", async () => {
+      await adminLogin.gotoLoginAdminPage();
+      await adminLogin.loginAdminPage(
+        users.adminEBD.username,
+        users.adminEBD.password
+      );
+    });
+    await test.step("ตรวจสอบการกดปุ่มเพิ่มร้านค้า", async () => {
+      await addStockist.clickButtonAddStockist();
+    });
+
+    await test.step("ตรวจสอบการกรอกข้อมูลการสร้างบัญชี Aura", async () => {
+      await addStockist.inputEmail('#*');
+      await addStockist.uploadLogo(testData.logo);
+    });
+
+    await test.step("ตรวจสอบการกรอกข้อมูลผู้ลงทะเบียน", async () => {
+      await addStockist.inputStoreName(testData.store_name);
+      await addStockist.inputRegisteredName(testData.registered_name);
+      await addStockist.inputTaxId(testData.tax_id);
+      await addStockist.inputFirstName(testData.first_name);
+      await addStockist.inputLastName(testData.last_name);
+      await addStockist.inputTelNo(testData.tel_no_not_complete);
+      await addStockist.inputNameAccount(testData.bank_account_name);
+      await addStockist.chooseYourBank(testData.bank);
+      await addStockist.inputNoAccount(testData.account_no);
+    });
+    await test.step("ตรวจสอบการกรอกข้อมูลที่ตั้งร้านค้า", async () => {
+      await addStockist.inputPostCode(testData.postcode);
+      await page.waitForTimeout(400);
+      await addStockist.chooseYourSubDistrict(testData.sub_district);
+    });
+    await test.step("ตรวจสอบการกด check box เมื่อเป็นที่อยู่เดียวกับร้านค้า", async () => {
+        await addStockist.checkboxSameAddress();
+        await page.waitForTimeout(1000)
+      });
+    await test.step("ตรวจสอบการกดปุ่มตกลงเมื่อกรอกข้อมูลแล้ว", async () => {
+      await addStockist.clickOkButton();
+      await errorMessage.errormessageTelNoNotComplete('จำนวนขั้นต่ำ 10 ตัว')
     });
   });
 });
