@@ -37,6 +37,11 @@ exports.CaseFailed = class CaseFailed {
         // await this.page.getByTestId('mobilePhoneNumber').getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือ').click();
         await this.page.locator('id=mobilePhoneNumber').fill('091-2345678');
     }
+
+    async gotofiledmobilephonenumbernotcomplete() {
+        // await this.page.getByTestId('mobilePhoneNumber').getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือ').click();
+        await this.page.locator('id=mobilePhoneNumber').fill('091-23458');
+    }
     
     async gotofiledsecondphonenumber() {
         // await this.page.getByPlaceholder('กรอกหมายเลขโทรศัพท์มือถือสำรอง').click();
@@ -64,4 +69,8 @@ exports.CaseFailed = class CaseFailed {
         await this.page.locator('id=postCode').fill('20000');
         // await this.page.getByTestId('subdistrict').getByText('ตำบล *').click();
     }
+
+    async gotofiledTaxID() {
+        await this.page.locator('id=taxId').fill('1-1111-11111-11');
+    } 
 }

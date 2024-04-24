@@ -108,8 +108,59 @@ test.describe('แก้ไขข้อมูลร้านค้าแถบ�
 
     });
 });
+
+    test('กรณีเปลี่ยนสถานะเป็นอนุมัติแต่กรอกเลขผู้เสียภาษีไม่ครบ 13 ตัว' , async({page}) => {
+        const TestFailed = new CaseFailed(page);
+        const RejectTab = new eRDrejectTab(page);
+
+        await test.step('เปลี่ยนสถานะเป็นอนุมัติ', async () => {
+            await expect(page.getByTestId('status').getByRole('combobox')).toBeVisible();
+            await RejectTab.gotoChangeStatus();
+            await RejectTab.gotoWriteRemark();
+
+    });
+
+    await test.step('กรอกเลขผู้เสียภาษีแค่ 12 หลัก', async() => {
+        await TestFailed.gotofiledTaxID();
+     
+    });
+
+        await test.step('กดบันทึก', async() => {
+            await RejectTab.gotoSubmit();
+            await expect(
+                page.getByText('จำนวนขั้นต่ำ 13 ตัว')
+                
+              ).toHaveText("จำนวนขั้นต่ำ 13 ตัว");
+         
+        });
 });
 
+test('กรณีเปลี่ยนสถานะเป็นอนุมัติแต่กรอกหมายเลขโทรศัพท์ไม่ครบ 10 ตัว' , async({page}) => {
+    const TestFailed = new CaseFailed(page);
+    const RejectTab = new eRDrejectTab(page);
+
+    await test.step('เปลี่ยนสถานะเป็นอนุมัติ', async () => {
+        await expect(page.getByTestId('status').getByRole('combobox')).toBeVisible();
+        await RejectTab.gotoChangeStatus();
+        await RejectTab.gotoWriteRemark();
+
+});
+
+await test.step('กรอกหมายเลขโทรศัพท์ 8 ตัว', async() => {
+    await TestFailed.gotofiledmobilephonenumbernotcomplete();
+ 
+});
+
+    await test.step('กดบันทึก', async() => {
+        await RejectTab.gotoSubmit();
+        await expect(
+            page.getByText('จำนวนขั้นต่ำ 10 ตัว')
+            
+          ).toHaveText("จำนวนขั้นต่ำ 10 ตัว");
+     
+    });
+});
+});
 
 
 
@@ -140,4 +191,4 @@ test.describe('แก้ไขข้อมูลร้านค้าแถบ�
 // await page.getByTestId('status').locator('span').first().click();
 // await page.getByRole('option', { name: 'อนุมัติ' }).click();
 // await page.getByTestId('Approved').click();
-// await page.getByTestId('approveCategory').getByText('กรุณากรอกข้อมูล').click();
+// await page.getByTestId('approveCategory').getByText('กรุณากรอกข้อมูล').click(); จำนวนขั้นต่ำ 13 ตัว จำนวนขั้นต่ำ 10 ตัว
