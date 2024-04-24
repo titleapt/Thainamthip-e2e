@@ -292,6 +292,7 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
             //   await editPending.editCheckBlockAddress();
             await editPending.clickButton();
             await createRetailer.backToHomePAge();
+            //เหลือ dropdown อำเภอ ประเภทลค
         });
     });
 });
