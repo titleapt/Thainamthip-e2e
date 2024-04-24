@@ -82,13 +82,13 @@ exports.eRDrejectTab = class eRDrejectTab {
         // await this.page.getByRole('option', { name: 'ร้านเบ็ดเตล็ด' }).click();
         // page.getByTestId('startHours').getByRole('combobox')
         await this.page.getByTestId('startHours').getByRole('combobox').click();
-        await this.page.getByRole('option', { name: '03' }).click();
+        await this.page.getByRole('option', { name: '15' }).click();
         await this.page.getByTestId('startMin').getByRole('combobox').click();
-        await this.page.getByRole('option', { name: '00' }).click();
+        await this.page.getByRole('option', { name: '46' }).click();
         await this.page.getByTestId('endHours').getByRole('combobox').click();
-        await this.page.getByRole('option', { name: '19' }).click();
+        await this.page.getByRole('option', { name: '05' }).click();
         await this.page.getByTestId('endMin').getByRole('combobox').click();
-        await this.page.getByRole('option', { name: '00' }).click();
+        await this.page.getByRole('option', { name: '46' }).click();
         await this.page.getByText('จ', { exact: true }).click();
         await this.page.getByText('อ', { exact: true }).click();
         await this.page.getByText('พ', { exact: true }).click();
