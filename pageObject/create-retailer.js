@@ -80,6 +80,9 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
   async gotoCreateRePage() {
     await this.addRetailButton.click();
   }
+  async gotoUploadPage() {
+    await this.page.getByRole('button', { name: 'เอกสารร้านค้า' }).click();
+  }
   async backToHomePAge() {
     await this.page.locator('app-side-bar div').filter({ hasText: /^ร้านค้าปลีก$/ }).click();
   }
@@ -201,6 +204,16 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
   async fillAddress_2(address) {
     await this.billAddress.fill(address);
   }
+  //uploaddddddddddd Doc
+  async uploadby_IdFile(id) {
+      // await this.page.getByTestId(id).getByText('เพิ่มไฟล์').click();
+      // await this.page.locator('body').setInputFiles(file);
+      const filePath = './../data-test/upload-file.png';
+    //  await this.page.getByRole('app-upload-image-custom', { name: '' }).click();
+    //  await this.page.getByTestId('image_ID_card').locator('div').first().click();
+    await this.page.getByTestId('image_LiquorLicense').locator('div').first().setInputFiles(filePath);
+
+  }
 
 
   //botton
@@ -212,4 +225,8 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await this.page.getByTestId('cancel').click();
     await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
   }
+  
+  
 };
+
+

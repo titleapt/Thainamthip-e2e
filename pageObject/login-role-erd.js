@@ -22,4 +22,8 @@ exports.LoginPage = class LoginPage {
             await this.selectLanguage.click();
             await this.selectTH.click();
           }
+
+        async gotoWebAura() {
+            await this.page.goto('https://tnt-stockist-dev.odd.works/',{ timeout: 60000 });
+        }
     }
