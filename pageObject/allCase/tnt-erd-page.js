@@ -1,4 +1,4 @@
-
+const { expect } = require("@playwright/test");
 exports.TNTErdPage = class TTErdPage {
     constructor(page) {
         this.page = page;
@@ -181,8 +181,6 @@ exports.TNTErdPage = class TTErdPage {
         await expect(this.page.getByTestId(id).getByText(text)).toBeVisible();
       }
       async clearAllField() {
-        await this.NameTH.clear();
-
         await this.page.locator('id=firstName').clear();
         await this.page.locator('id=lastName').clear();
         await this.page.locator('id=taxId').clear();

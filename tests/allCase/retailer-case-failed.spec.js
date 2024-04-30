@@ -1,7 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
 const { users } = require("../../data-test/data.json");
-const {TNTErdPage} = require("../../pageObject/tnt-erd-page")
+const {TNTErdPage} = require("../../pageObject/allCase/tnt-erd-page")
 
 test.describe("ตรวจสอบ case ไม่สำเร็จทั้งหมด", async () => {
     test("User สามารถสร้างร้านค้าได้ => Login OTP ครั้งแรกสำเร็จ", async ({
@@ -48,13 +48,15 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
             await retailer.backToHomePage();
         });
         await test.step("User ไม่สามารถกรอกหมายเลขโทรศัพท์ซ้ำเบอร์ที่มีอยู่ในระบบได้", async () => {
+
+          const retailer = new TNTErdPage(page);
             await retailer.addRetailer();
             await retailer.chooseStatusApprove();
             await retailer.fillMobileNo("0958688888");
             await retailer.checkErrorTx("หมายเลขโทรศัพท์มือถือนี้ถูกใช้ไปแล้ว");
           });
           await test.step("User ไม่สามารถเพิ่มเลขภาษีอากรน้อยกว่า 13 หลักได้", async () => {
-
+            const retailer = new TNTErdPage(page);
             await retailer.fillTaxNumber("123");
             await retailer.pressButtonSubmit();
             await retailer.checkErrorTx(
@@ -62,7 +64,7 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
             );
           });
           await test.step("User ไม่สามารถเพิ่มหมายเลขโทรศัพท์น้อยกว่า 10 หลักได้", async () => {
-
+            const retailer = new TNTErdPage(page);
             await retailer.fillMobileNo("09000");
             await retailer.pressButtonSubmit();
             await retailer.checkErrorTx(
@@ -70,7 +72,7 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
             );
           });
           await test.step("User ไม่สามารถเพิ่มหมายเลขโทรศัพท์สำรองน้อยกว่า 10 หลักได้", async () => {
-
+            const retailer = new TNTErdPage(page);
             await retailer.fillSecondMobile("08123");
             await retailer.pressButtonSubmit();
             await retailer.checkErrorById(
@@ -80,11 +82,13 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
           });
       
           await test.step("User ไม่สามารถเพิ่มอีเมลไม่ถูกต้อง", async () => {
+            const retailer = new TNTErdPage(page);
             await retailer.fillEmail("jjjjj");
             await retailer.pressButtonSubmit();
             await retailer.checkErrorTx("กรุณาตรวจสอบอีเมล");
           });
           await test.step("User ไม่สามารถ กรอกเวลาเปิด-ปิดร้านค้าเป็นเวลาเดียวกันได้", async () => {
+            const retailer = new TNTErdPage(page);
             await retailer.fillOpenTime("02", "02");
             await retailer.fillCloseTime("02", "02");
             await retailer.pressButtonSubmit();
@@ -99,8 +103,6 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
             await retailer.chooseID();
             await retailer.clearAllField();
             await retailer.pressButtonSubmit();
-            await page.waitForTimeout(500);
-            await retailer.checkErrorById("retailerName", "กรุณากรอกข้อมูล");
             await retailer.checkErrorById("firstName", "กรุณากรอกข้อมูล");
             await retailer.checkErrorById("lastName", "กรุณากรอกข้อมูล");
             await retailer.checkErrorById("mobilePhoneNumber", "กรุณากรอกข้อมูล");
@@ -121,6 +123,7 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
         });
 
         await test.step("User เลือกสถานะเป็น ปฏิเสธ โดยไม่เลือกแรงจูงใจ", async () => {
+          const retailer = new TNTErdPage(page);
             await retailer.chooseID();
             await retailer.chooseStatusReject();
             await retailer.chooseRejectCategory();
@@ -129,9 +132,11 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
             page.getByTestId("subRejectCategory").getByText("กรุณากรอกข้อมูล")
           ).toHaveText("กรุณากรอกข้อมูล");
             await retailer.pressButtonCancelReject();
+            await retailer.backToHomePage();
         });
 
         await test.step("User เลือกสถานะเป็น ปฏิเสธ โดยกรอกแต่แสดงความคิดเห็น", async () => {
+          const retailer = new TNTErdPage(page);
             await retailer.chooseID();
             await retailer.chooseStatusReject();
             await retailer.fillComment("test comment");

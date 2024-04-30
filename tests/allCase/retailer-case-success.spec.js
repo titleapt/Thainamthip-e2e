@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
 const { LoginPageAura } = require("../../pageObject/allCase/aura-web");
 const { users } = require("../../data-test/data.json");
-const {TNTErdPage} = require("../../pageObject/tnt-erd-page")
+const {TNTErdPage} = require("../../pageObject/allCase/tnt-erd-page")
 
 test.describe("ตรวจสอบ case ที่สำเร็จ", async () => {
     test("User สามารถสร้างร้านค้าได้ => Login OTP ครั้งแรกสำเร็จ", async ({
