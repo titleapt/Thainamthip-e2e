@@ -12,12 +12,18 @@ module.exports = defineConfig({
   workers: process.env.CI ? 1 : undefined,
 
   reporter: [
-    ['html']
-
+    ['html'],
+    ['allure-playwright', {
+      details: true,
+      outputDir: 'allure-results',
+      suiteTitle: false
+    }],
+    ['list']
   ],
+
   timeout: 180000,
   expect: { timeout: 30000 },
- 
+
   use: {
     actionTimeout: 30_000,
     navigationTimeout: 30_000,
@@ -26,6 +32,7 @@ module.exports = defineConfig({
     viewport: { width: 768, height: 1000 },
     baseURL: '',
     trace: "on-first-retry",
+    colorScheme: 'dark',
     ignoreHTTPSErrors: true,
     video: "on",
     screenshot: { mode: "only-on-failure", fullPage: true, omitBackground: false },
