@@ -5,16 +5,10 @@ const { parse } = require("path");
 exports.TNTCreateRetail = class TNTCreateRetailer {
   constructor(page) {
     this.page = page;
-    // this.textTitlePageName = page.getByText('รายละเอียดร้านค้าปลีก');
-
-    // this.addRetailButton = page.getByRole("link", { name: "เพิ่มร้านค้าปลีก" });
     this.addRetailButton = page.locator("//html/body/app-root/app-layout-main/div/div/div/app-list/div[1]/div[2]/a")
     this.addReEN = page.getByRole("link", { name: "Add Retailer" });
-    // this.statusBar = page.locator('id=status');
     this.statusBar = page.getByTestId("status").getByRole("combobox");
-
     this.statusSeEN = page.getByRole("option", { name: "Pending" });
-    // this.statusSeTH = page.getByRole('option', { name: 'รอดำเนินการ / ดราฟท์' });
 
     this.shopNameTH = page.getByPlaceholder("กรอกชื่อร้านค้า");
     this.firstNameTH = page.locator("id=firstName");
@@ -79,6 +73,9 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
 
   async gotoCreateRePage() {
     await this.addRetailButton.click();
+  }
+  async gotoUploadPage() {
+    await this.page.getByRole('button', { name: 'เอกสารร้านค้า' }).click();
   }
   async backToHomePAge() {
     await this.page.locator('app-side-bar div').filter({ hasText: /^ร้านค้าปลีก$/ }).click();
@@ -201,6 +198,16 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
   async fillAddress_2(address) {
     await this.billAddress.fill(address);
   }
+  //uploaddddddddddd Doc
+  async uploadby_IdFile(id) {
+      // await this.page.getByTestId(id).getByText('เพิ่มไฟล์').click();
+      // await this.page.locator('body').setInputFiles(file);
+      const filePath = './../data-test/upload-file.png';
+    //  await this.page.getByRole('app-upload-image-custom', { name: '' }).click();
+    //  await this.page.getByTestId('image_ID_card').locator('div').first().click();
+    await this.page.getByTestId('image_LiquorLicense').locator('div').first().setInputFiles(filePath);
+
+  }
 
 
   //botton
@@ -212,4 +219,8 @@ exports.TNTCreateRetail = class TNTCreateRetailer {
     await this.page.getByTestId('cancel').click();
     await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
   }
+  
+  
 };
+
+

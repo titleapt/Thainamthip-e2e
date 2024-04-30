@@ -61,6 +61,7 @@ test.describe("ตรวจสอบการสร้างข้อมูล�
 
     await test.step("ตรวจสอบการกด check box เมื่อเป็นที่อยู่เดียวกับร้านค้า", async () => {
       await addStockist.checkboxSameAddress();
+      await page.waitForTimeout(1000)
     });
 
     await test.step("ตรวจสอบการกดปุ่มตกลงเมื่อกรอกข้อมูลครบแล้ว", async () => {
