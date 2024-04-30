@@ -5,16 +5,10 @@ const { parse } = require("path");
 exports.TNTCreateRetail = class TNTCreateRetailer {
   constructor(page) {
     this.page = page;
-    // this.textTitlePageName = page.getByText('รายละเอียดร้านค้าปลีก');
-
-    // this.addRetailButton = page.getByRole("link", { name: "เพิ่มร้านค้าปลีก" });
     this.addRetailButton = page.locator("//html/body/app-root/app-layout-main/div/div/div/app-list/div[1]/div[2]/a")
     this.addReEN = page.getByRole("link", { name: "Add Retailer" });
-    // this.statusBar = page.locator('id=status');
     this.statusBar = page.getByTestId("status").getByRole("combobox");
-
     this.statusSeEN = page.getByRole("option", { name: "Pending" });
-    // this.statusSeTH = page.getByRole('option', { name: 'รอดำเนินการ / ดราฟท์' });
 
     this.shopNameTH = page.getByPlaceholder("กรอกชื่อร้านค้า");
     this.firstNameTH = page.locator("id=firstName");

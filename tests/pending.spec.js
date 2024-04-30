@@ -1,5 +1,5 @@
 const { test, expect, beforeEach, afterEach } = require("@playwright/test");
-const { LoginPage } = require("../pageObject/login-role-erd");
+const { TNTLoginPage } = require("../pageObject/tnt-login-page");
 const { users } = require("../data-test/data.json");
 const { StatusPending } = require("../pageObject/tap-pending");
 
@@ -21,7 +21,7 @@ const testData = {
 
 test.describe("Role ERD ต้องการแก้ไขข้อมูลแท็ปรอดำเนินการ", async () => {
   beforeEach(async ({ page }) => {
-    const erdLogin = new LoginPage(page);
+    const erdLogin = new TNTLoginPage(page);
     await erdLogin.gotoLoginPage();
     await erdLogin.selectLanguageTH();
     await erdLogin.loginRoleERD(
