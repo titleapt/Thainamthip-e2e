@@ -199,8 +199,8 @@ test.describe("ตรวจสอบ case ที่สำเร็จ", async ()
             await retailer.fillEmail(testData03.email);
 
             await retailer.fillStoreInfo("TT-DSD", "ร้านเบ็ดเตล็ด");
-            await retailer.fillOpenTime("03", "01");
-            await retailer.fillCloseTime("09", "05");
+            await retailer.fillOpenTime("09", "05");
+            await retailer.fillCloseTime("04", "10");
             await retailer.fillDayWork("อา");
             await retailer.fillDayWork("พ");
             await retailer.fillDayWork("พฤ");

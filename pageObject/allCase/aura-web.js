@@ -7,7 +7,7 @@ exports.LoginPageAura = class LoginPageAura {
         this.buttonNext =  page.getByRole('button', { name: 'ถัดไป' })
     }
     async fetchOTP(msisdn) {
-        const url = "https://tnt-api-dev.odd.works/sms"; // Replace with actual API endpoint
+        const url = "https://admin.aura-dev.site/api/sms"; // Replace with actual API endpoint
 
         try {
             const response = await fetch(url);

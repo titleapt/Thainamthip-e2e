@@ -91,8 +91,7 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
   });
   test("กรณีล็อคอินเข้าเว็ป Aura โดยมี password แล้ว", async ({ page }) => {
     const loginAura = new LoginPageAura(page);
-    const retailerLogin = new LoginPage(page);
-
+    
     await test.step("ล็อคอินเข้าเว็ป Aura", async () => {
       await retailerLogin.gotoWebAura();
       await loginAura.pressButtonRetailer();
