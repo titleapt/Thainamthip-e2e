@@ -63,7 +63,7 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
       await page.getByText("อนุมัติแล้ว").click();
       await expect(page.getByRole("cell", { name: phoneNumber })).toBeVisible();
 
-      await page.goto("https://tnt-retailer-dev.odd.works/auth");
+      await await adminLogin.gotoLoginRetailerPage();
 
       await page.getByLabel("หมายเลขโทรศัพท์มือถือ*").fill(phoneNumber);
       await page.getByRole("button", { name: "ถัดไป" }).click();

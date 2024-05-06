@@ -20,12 +20,10 @@ exports.TNTLoginPage = class TNTLoginPage {
 
     async gotoLoginRetailerPage() {
         await this.page.goto('https://retailer.aura-dev.site/');
-        // await expect(this.aura).toBeVisible();
     }
     async gotoLoginStockistPage() {
         await this.page.goto('https://stockist.aura-dev.site/');
 
-        // await expect(this.aura).toBeVisible();
     }
 
     async loginAdminPage(username, password) {
