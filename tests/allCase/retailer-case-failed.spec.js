@@ -52,7 +52,7 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
           const retailer = new TNTErdPage(page);
             await retailer.addRetailer();
             await retailer.chooseStatusApprove();
-            await retailer.fillMobileNo("0958688888");
+            await retailer.fillMobileNo("0986543456");
             await retailer.checkErrorTx("หมายเลขโทรศัพท์มือถือนี้ถูกใช้ไปแล้ว");
           });
           await test.step("User ไม่สามารถเพิ่มเลขภาษีอากรน้อยกว่า 13 หลักได้", async () => {
@@ -108,6 +108,7 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
             await retailer.checkErrorById("mobilePhoneNumber", "กรุณากรอกข้อมูล");
 
             await retailer.checkErrorById("customerTypeId", "กรุณากรอกข้อมูล");
+            await retailer.checkErrorById("storeTypeId", "กรุณากรอกข้อมูล");
             await retailer.checkErrorById("postCode", "กรุณากรอกข้อมูล");
             await retailer.checkErrorById("subdistrict", "กรุณากรอกข้อมูล");
             await retailer.checkErrorById("district", "กรุณากรอกข้อมูล");

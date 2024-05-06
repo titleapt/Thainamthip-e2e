@@ -11,19 +11,19 @@ exports.TNTLoginPage = class TNTLoginPage {
     }
 
     async gotoLoginAdminPage() {
-        await this.page.goto('https://tnt-admin-dev.odd.works/auth',{ timeout: 60000 });
+        await this.page.goto('https://admin.aura-dev.site/',{ timeout: 60000 });
         await this.page.locator('#kc-current-locale-link').click();
-        await this.page.getByRole('link', { name: 'ไทย' }).click();
+        await this.page.getByRole('menuitem', { name: 'ไทย' }).click();
         await expect(this.textTitlePageName).toBeVisible();
      
     }
 
     async gotoLoginRetailerPage() {
-        await this.page.goto('https://tnt-retailer-dev.odd.works/');
+        await this.page.goto('https://retailer.aura-dev.site/');
         // await expect(this.aura).toBeVisible();
     }
     async gotoLoginStockistPage() {
-        await this.page.goto('https://tnt-stockist-dev.odd.works/');
+        await this.page.goto('https://stockist.aura-dev.site/');
 
         // await expect(this.aura).toBeVisible();
     }
