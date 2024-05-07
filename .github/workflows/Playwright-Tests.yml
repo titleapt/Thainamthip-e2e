@@ -36,30 +36,26 @@ jobs:
         run: allure generate allure-results/ -o allure-report/
         if: always()
 
-      - uses: actions/upload-artifact@v3
+      - name: Upload Allure Report as artifact
+        uses: actions/upload-artifact@v3
         if: always()
         with:
-          name: allure-report # Change to allure-report if desired
+          name: allure-report # Change if desired
           path: allure-report/ # Change path if allure report folder differs
           retention-days: 30
 
-      - name: Discord Notification
-        if: ${{ success() }}
+      - name: Notify Discord on Success (Optional)
         env:
           DISCORD_USERNAME: E2E Tests (Playwright)
           DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237288475431141377/S84PKE0bC6RFwtL40CV2DCzrGFg7S8Y-ykNc-BCsdsh1pPFLLR6w3aHqMfzRf73ptM5b
-          DISCORD_EMBED: '[{"tyoe": "rich", "title": "E2E Tests (Playwright)", "description": "All tests passed successfully", "color": 3066993}]'
         uses: Ilshidur/action-discord@master
 
-      # - name: Install Playwright (if not cached)
-      #   run: npx playwright install --with-deps
+        # Successful Test Run Notification
+        if: success()
+          with:
+            DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright)", "description": "All tests passed successfully!", "color": 3066993}]'
 
-      # - name: Run Playwright tests
-      #   run: npx playwright test
-
-      # - uses: actions/upload-artifact@v3
-      #   if: always()
-      #   with:
-      #     name: playwright-report
-      #     path: test-results/
-      #     retention-days: 30
+        # Failed Test Run Notification
+        if: failure()
+          with:
+            DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - FAILED", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]'
