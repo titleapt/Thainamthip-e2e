@@ -38,15 +38,17 @@ jobs:
         run: allure generate allure-results/ -o allure-report/
         if: always()
 
-      - name: Notify Discord on Success/Failure (Optional)
-        if: always()  # Send notification on success or failure
+      - name: Notify Discord on Success (Optional)
+        if: success()
         run: |
-          echo "::set-env name=DISCORD_WEBHOOK::https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7"
-          echo "::set-env name=DISCORD_USERNAME::E2E Tests (Playwright)"
-        env:
-          DISCORD_USERNAME: E2E Tests (Playwright)
-          DISCORD_EMBED: ${{ success() && '{"content":"E2E Tests (Playwright) - ✅ Success","embeds":[{"type":"rich","title":"E2E Tests (Playwright) - ✅ Success","description":"All tests passed successfully!","color":3066993}]}' || '{"content":"E2E Tests (Playwright) - ❌ Failed","embeds":[{"type":"rich","title":"E2E Tests (Playwright) - ❌ Failed","description":"Some tests failed! Check the Allure report for details.","color":16711680}]' }}
-          uses: Ilshidur/action-discord@master
+          curl -H "Content-Type: application/json" -X POST -d '{"username": "E2E Tests (Playwright)", "content": "E2E Tests (Playwright) - ✅ Success", "embeds": [{"type": "rich", "title": "E2E Tests (Playwright) - ✅ Success", "description": "All tests passed successfully!", "color": 3066993}]}' ${{ https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7 }}
+
+      - name: Notify Discord on Failure (Optional)
+        if: failure()
+        run: |
+          curl -H "Content-Type: application/json" -X POST -d '{"username": "E2E Tests (Playwright)", "content": "E2E Tests (Playwright) - ❌ Failed", "embeds": [{"type": "rich", "title": "E2E Tests (Playwright) - ❌ Failed", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]}' ${{ shttps://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7 }}
+
+
 
 
 
