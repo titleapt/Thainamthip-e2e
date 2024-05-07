@@ -43,17 +43,14 @@ jobs:
           name: allure-report # Change if desired
           path: allure-report/ # Change path if allure report folder differs
           retention-days: 30
-
       - name: Notify Discord on Success (Optional)
         env:
           DISCORD_USERNAME: E2E Tests (Playwright)
           DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7
-        uses: Ilshidur/action-discord
-
+        uses: Ilshidur/action-discord@master
         if: success()
-        with:
+          with:  # Configuration for Discord message on success
             DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright)", "description": "All tests passed successfully!", "color": 3066993}]'
-
-        else: failure()
-        with:
+        if: failure()  # Use another 'if' for failure case
+          with:  # Configuration for Discord message on failure
             DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - FAILED", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]'
