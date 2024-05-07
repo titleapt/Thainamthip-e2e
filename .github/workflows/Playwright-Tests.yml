@@ -52,10 +52,10 @@ jobs:
 
         # Successful Test Run Notification
         if: success()
-          with:
-            DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright)", "description": "All tests passed successfully!", "color": 3066993}]'
+        with:
+        DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright)", "description": "All tests passed successfully!", "color": 3066993}]'
 
         # Failed Test Run Notification
         if: failure()
-          with:
-            DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - FAILED", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]'
+        with:
+        DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - FAILED", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]'
