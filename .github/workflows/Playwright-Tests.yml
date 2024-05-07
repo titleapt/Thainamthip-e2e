@@ -15,7 +15,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@v3
-      
+
       - uses: actions/setup-node@v3
         with:
           node-version: 20.11
@@ -43,7 +43,7 @@ jobs:
         uses: Ilshidur/action-discord@master
         if: success()
         with:
-         DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright)", "description": "All tests passed successfully!", "color": 3066993}]'
+          DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - ✅ Success", "description": "All tests passed successfully!", "color": 3066993}]'  # Green color for success
 
       - name: Notify Discord on Failure (Optional)
         env:
@@ -52,7 +52,7 @@ jobs:
         uses: Ilshidur/action-discord@master
         if: failure()
         with:
-          DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - FAILED", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]'
+          DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - ❌ Failed", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]'  # Red color for failure
 
       - name: Upload Allure Report as artifact (Optional)  # Assuming this is the upload step
         uses: actions/upload-artifact@v3
