@@ -41,7 +41,7 @@ test.beforeEach(async ({ page }) => {
     });
 
     await test.step('เลือกร้านค้าที่ต้องการแก้ไขผ่าน Tab Menu ปิดการใช้งาน', async () => {
-        await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
+        await expect(page).toHaveURL("https://stockist.aura-dev.site/");
         await page.waitForTimeout(500);
         await gotoeditpage.gotoStockistPageEditByDisable();
         await page.waitForTimeout(500);    

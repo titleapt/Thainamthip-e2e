@@ -13,7 +13,7 @@ test.beforeEach('เข้าสู่ระบบด้วย eBD ได้ส�
 
     await login.gotoLoginAdminPage();
     await login.loginAdminPage(users.adminEBD.username, users.adminEBD.password);
-    await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
+    await expect(page).toHaveURL("https://stockist.aura-dev.site/");
 });
 
 test.describe('ผู้ใช้งานต้องการแก้ไขเอกสารร้านค้า', async () => {
@@ -25,7 +25,7 @@ test.describe('ผู้ใช้งานต้องการแก้ไข�
     
         await test.step('กดปุ่มแก้ไขที่หน้ารายการ', async () => {
             await page.locator(`(//div[@class='tab-section']//div)[1]`).click();
-            await expect(page).toHaveURL("https://tnt-admin-dev.odd.works/stockist");
+            await expect(page).toHaveURL("https://stockist.aura-dev.site/");
             await page.waitForTimeout(500);
             await DashboardStockist.gotoStockistPageByEditBtn();
             await DocumentStockist.clickDocumenttab();
