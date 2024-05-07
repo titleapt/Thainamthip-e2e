@@ -36,13 +36,6 @@ jobs:
         run: allure generate allure-results/ -o allure-report/
         if: always()
 
-      - name: Upload Allure Report as artifact
-        uses: actions/upload-artifact@v3
-        if: always()
-        with:
-          name: allure-report # Change if desired
-          path: allure-report/ # Change path if allure report folder differs
-          retention-days: 30
       - name: Notify Discord on Success (Optional)
         env:
           DISCORD_USERNAME: E2E Tests (Playwright)
@@ -54,3 +47,11 @@ jobs:
         else:  # Implicit 'if: failure()' for failed runs
           with:  # Configuration for Discord message on failure
             DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - FAILED", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]'
+
+      - name: Upload Allure Report as artifact (Optional)  # Assuming this is the upload step
+        uses: actions/upload-artifact@v3
+        if: always()  # Upload report on success or failure
+        with:
+          name: allure-report  # Change if desired
+          path: allure-report/  # Change path if allure report folder differs
+          retention-days: 30  # This line should be here
