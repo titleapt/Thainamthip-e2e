@@ -44,7 +44,7 @@ jobs:
           path: allure-report/ # Change path if allure report folder differs
           retention-days: 30
 
-            - name: Notify Discord on Success (Optional)
+      - name: Notify Discord on Success (Optional)
         env:
           DISCORD_USERNAME: E2E Tests (Playwright)
           DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237288475431141377/S84PKE0bC6RFwtL40CV2DCzrGFg7S8Y-ykNc-BCsdsh1pPFLLR6w3aHqMfzRf73ptM5b
