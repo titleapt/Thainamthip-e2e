@@ -43,7 +43,6 @@ jobs:
           name: allure-report # Change if desired
           path: allure-report/ # Change path if allure report folder differs
           retention-days: 30
-
       - name: Notify Discord on Success (Optional)
         env:
           DISCORD_USERNAME: E2E Tests (Playwright)
