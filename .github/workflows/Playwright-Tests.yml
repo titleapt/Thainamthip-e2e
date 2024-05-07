@@ -55,4 +55,4 @@ jobs:
 
           if: failure()  # Explicit 'if' for failure case
           with:  # Configuration for Discord message on failure
-            DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - FAILED", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]'
+              DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - FAILED", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]'
