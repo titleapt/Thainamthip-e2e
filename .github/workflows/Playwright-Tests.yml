@@ -47,13 +47,13 @@ jobs:
       - name: Notify Discord on Success (Optional)
         env:
           DISCORD_USERNAME: E2E Tests (Playwright)
-          DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237288475431141377/S84PKE0bC6RFwtL40CV2DCzrGFg7S8Y-ykNc-BCsdsh1pPFLLR6w3aHqMfzRf73ptM5b
+          DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7
         uses: Ilshidur/action-discord@master
 
-        if: success()  # Check if previous steps succeeded
-          with:  # Configuration for Discord message on success
+        if: success()
+          with:
             DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright)", "description": "All tests passed successfully!", "color": 3066993}]'
-        # Failed Test Run Notification
+       
         if: failure()
           with:
             DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - FAILED", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]'
