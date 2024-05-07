@@ -48,12 +48,12 @@ jobs:
         env:
           DISCORD_USERNAME: E2E Tests (Playwright)
           DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7
-        uses: Ilshidur/action-discord@master
+        uses: Ilshidur/action-discord
 
         if: success()
-          with:
+        with:
             DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright)", "description": "All tests passed successfully!", "color": 3066993}]'
        
         if: failure()
-          with:
+        with:
             DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - FAILED", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]'
