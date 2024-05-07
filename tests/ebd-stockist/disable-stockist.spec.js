@@ -40,7 +40,7 @@ test.beforeEach(async ({ page }) => {
     });
 
     await test.step('เลือกร้านค้าที่ต้องการแก้ไขผ่าน Tab Menu ปิดการใช้งาน', async () => {
-        await expect(page).toHaveURL("https://stockist.aura-dev.site/");
+        await expect(page).toHaveURL("https://admin.aura-dev.site/stockist");
         await page.waitForTimeout(500);
         await gotoeditpage.gotoStockistPageEditByDisable();
         await page.waitForTimeout(500);    // รอ 0.5 วินาที

@@ -10,8 +10,8 @@ exports.TNTDashboardPage = class TNTDashboardPage {
     }
 
     async gotoStockistPage() {
-        await this.page.goto('https://stockist.aura-dev.site/');
-        await expect(this.page).toHaveURL("https://stockist.aura-dev.site/");
+        await this.page.goto('https://admin.aura-dev.site/stockist');
+        await expect(this.page).toHaveURL("https://admin.aura-dev.site/stockist");
     }
 
     async gotoStockistPageByAddBtn() {
