@@ -50,9 +50,9 @@ jobs:
           DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7  # Replace with your webhook URL
         uses: Ilshidur/action-discord@master
         if: success()
-          with:  # Configuration for Discord message on success
+        with:  # Configuration for Discord message on success
             DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright)", "description": "All tests passed successfully!", "color": 3066993}]'
 
         if: failure()  # Explicit 'if' for failure case
-          with:  # Configuration for Discord message on failure
+        with:  # Configuration for Discord message on failure
                                       DISCORD_EMBED:  '[{"type": "rich", "title": "E2E Tests (Playwright) - FAILED", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]'
