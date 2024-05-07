@@ -34,7 +34,7 @@ jobs:
 
       - name: Generate Allure Report (optional)
         run: allure generate allure-results/ -o allure-report/
-          if: always()
+        if: always()
 
       - name: Notify Discord on Success (Optional)
           env:
