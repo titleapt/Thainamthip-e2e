@@ -53,6 +53,6 @@ jobs:
         with:  # Configuration for Discord message on success
             DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright)", "description": "All tests passed successfully!", "color": 3066993}]'
 
-        if: failure()  # Explicit 'if' for failure case
-        with:  # Configuration for Discord message on failure
+          if: failure()  # Explicit 'if' for failure case
+            with:  # Configuration for Discord message on failure
                                       DISCORD_EMBED:  '[{"type": "rich", "title": "E2E Tests (Playwright) - FAILED", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]'
