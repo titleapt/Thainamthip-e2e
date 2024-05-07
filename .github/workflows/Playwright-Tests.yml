@@ -40,16 +40,19 @@ jobs:
 
       - name: Notify Discord on Success (Optional)
         if: success()
-        run: |
-          curl -H "Content-Type: application/json" -X POST -d '{"username": "E2E Tests (Playwright)", "content": "E2E Tests (Playwright) - ✅ Success", "embeds": [{"type": "rich", "title": "E2E Tests (Playwright) - ✅ Success", "description": "All tests passed successfully!", "color": 3066993}]}' ${{ https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7 }}
+        uses: appleboy/telegram-action@master
+        with:
+         url: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7
+         method: POST
+         body: '{"username": "E2E Tests (Playwright)", "content": "E2E Tests (Playwright) - ✅ Success", "embeds": [{"type": "rich", "title": "E2E Tests (Playwright) - ✅ Success", "description": "All tests passed successfully!", "color": 3066993}]}'
 
       - name: Notify Discord on Failure (Optional)
         if: failure()
-        run: |
-          curl -H "Content-Type: application/json" -X POST -d '{"username": "E2E Tests (Playwright)", "content": "E2E Tests (Playwright) - ❌ Failed", "embeds": [{"type": "rich", "title": "E2E Tests (Playwright) - ❌ Failed", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]}' ${{ shttps://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7 }}
-
-
-
+        uses: appleboy/telegram-action@master
+        with:
+         url: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7
+         method: POST
+         body: '{"username": "E2E Tests (Playwright)", "content": "E2E Tests (Playwright) - ❌ Failed", "embeds": [{"type": "rich", "title": "E2E Tests (Playwright) - ❌ Failed", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]}'
 
 
 
