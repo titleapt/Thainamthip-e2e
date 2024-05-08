@@ -14,13 +14,10 @@ jobs:
         browser: [chromium]
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
         with:
-          node-version: '20.x'
+          node-version: '20'
 
       - name: Install dependencies
         run: npm ci
@@ -43,7 +40,7 @@ jobs:
         uses: Ilshidur/action-discord@master  # Assuming latest version
         with:
           DISCORD_USERNAME: E2E Tests (Playwright)
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}  # Assuming webhook URL is a secret
+          DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7  # Assuming webhook URL is a secret
           message: |-
             {
               "embeds": [
@@ -60,7 +57,7 @@ jobs:
         uses: Ilshidur/action-discord@master  # Assuming latest version
         with:
           DISCORD_USERNAME: E2E Tests (Playwright)
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}  # Assuming webhook URL is a secret
+          DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7  # Assuming webhook URL is a secret
           message: |-
             {
               "embeds": [
