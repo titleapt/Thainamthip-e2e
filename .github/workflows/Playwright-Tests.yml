@@ -48,7 +48,7 @@ jobs:
                   "type": "rich",
                   "title": "E2E Tests (Playwright) - ✅ Success",
                   "description": "All tests passed successfully!",
-                  "color": #397D54
+                  "color": 397D54
               }
              ]
             }
@@ -65,7 +65,7 @@ jobs:
                   "type": "rich",
                   "title": "E2E Tests (Playwright) - ❌ Failed",
                   "description": "Some tests failed! Check the Allure report for details.",
-                  "color": #DC143C
+                  "color": DC143C
               }
              ]
             }
