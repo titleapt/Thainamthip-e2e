@@ -5,7 +5,7 @@ const { Manufacturer } = require("../../pageObject/oa1/Manufacturer");
 const { users } = require("../../data-test/data.json");
 const { TNTBrandOA } = require("../../pageObject/oa1/brand-oa1");
 const { CreateProduct } = require("../../pageObject/oa1/create-products");
-// const { TabCreategory } = require('../../pageObject/oa1/tab-Category');
+
 
 const manufac_1 = {
     manufacturernameTH: "ทดสอบผู้ผลิต",
@@ -19,8 +19,6 @@ const brand_1 = {
 };
 
 const category_1 = {
-    // inputNameThCategory1_1 : "อาหาร",
-    // inputNameEnCategory1_1 : "Food",
     category_1_TH: "เครื่องดื่มชูกำลัง",
     category_1_EN: "Sweet drink",
     category_2_TH: "ไม่มีน้ำตาล",
@@ -50,7 +48,6 @@ test.describe("senario : Success Case", () => {
             users.adminOA1.username,
             users.adminOA1.password
         );
-        // await expect(page.getByTestId('tittle-manufacturer')).toHaveText('ผู้ผลิต');
     });
         test("CASE : สร้างหมวดหมู่ ถึงระดับ 3 สำเร็จ", async ({ page }) => {
         const tabCategory = new TabCreategory(page);
@@ -124,7 +121,6 @@ test.describe("senario : Success Case", () => {
             await page.waitForTimeout(500);
             await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
             await OAaddBrand.Brandtap();
-            // await expect(page.getByRole('cell', { name: brand_1.Brandname })).toBeVisible();
         });
     });
     test("CASE : กรณีเพิ่มข้อมูลผู้ผลิต สำเร็จ", async ({ page }) => {
@@ -152,9 +148,6 @@ test.describe("senario : Success Case", () => {
             await page.waitForTimeout(1000);
             await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
         });
-        // await test.step("ตรวจสอบข้อมูลที่เพิ่มไป", async () => {
-        //     await expect(page.getByRole('cell', { name: manufac_1.manufacturernameTH })).toBeVisible();
-        // });
     });
 
  
@@ -181,9 +174,6 @@ test.describe("senario : Success Case", () => {
             await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
             await createProduct.pressTabProduct();
         });
-        // await test.step("ตรวจสอบข้อมูลที่เพิ่มไป", async () => {
-        //     await expect(await page.getByRole('cell', { name: product_1.nameTH })).toBeVisible();
-        // });
     });
 
     // CASE : Edit
@@ -211,9 +201,7 @@ test.describe("senario : Success Case", () => {
             await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
             await OAaddBrand.Brandtap();
         });
-        // await test.step("ตรวจสอบข้อมูลที่เพิ่มไป", async () => {
-        //     await expect(page.getByRole('cell', { name: edit_data1.Brandname })).toBeVisible();
-        // });
+
     });
     const edit_man = {
         NameTH: "ทดสอบทดสอบ",
@@ -239,9 +227,6 @@ test.describe("senario : Success Case", () => {
         await test.step("กลับไปที่หน้าแรก", async () => {
             await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
         });
-        // await test.step("ตรวจสอบข้อมูลที่เพิ่มไป", async () => {
-        //     await expect(page.getByRole('cell', { name: edit_man.NameTH })).toBeVisible();
-        // });
     });
 
     const edit_data2 = {
@@ -293,9 +278,6 @@ test.describe("senario : Success Case", () => {
             await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
             await createProduct.pressTabProduct();
         });
-        // await test.step("ตรวจสอบข้อมูลที่เพิ่มไป", async () => {
-        //     await expect(page.getByRole('cell', { name: edit_data3.nameTHForEdit })).toBeVisible();
-        // });
     });
 
     test("CASE : กรณี ลบแบรนด์ ( row ที่ 1 ) ได้สำเร็จ", async ({ page }) => {
