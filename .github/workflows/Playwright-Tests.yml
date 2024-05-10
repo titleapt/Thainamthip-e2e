@@ -36,57 +36,24 @@ jobs:
         if: always()
 
 
+     
       - name: Notify Discord on Success (Optional)
-        uses: Ilshidur/action-discord@master  # Assuming latest version
+        env:
+         DISCORD_USERNAME: E2E Tests (Playwright)
+         DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7
+        uses: Ilshidur/action-discord@master
+        if: success()
         with:
-          DISCORD_USERNAME: E2E Tests (Playwright)
-          DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7  # Assuming webhook URL is a secret
-          message: |-
-            {
-              "embeds": [
-               {
-                  "type": "rich",
-                  "title": "E2E Tests (Playwright) - ✅ Success",
-                  "description": "All tests passed successfully!",
-                  "color": 397D54
-              }
-             ]
-            }
+          DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - ✅ Success", "description": "All tests passed successfully!", "color": 3066993}]'  # Green color for success
 
       - name: Notify Discord on Failure (Optional)
-        uses: Ilshidur/action-discord@master  # Assuming latest version
-        with:
+        env:
           DISCORD_USERNAME: E2E Tests (Playwright)
-          DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7  # Assuming webhook URL is a secret
-          message: |-
-            {
-              "embeds": [
-               {
-                  "type": "rich",
-                  "title": "E2E Tests (Playwright) - ❌ Failed",
-                  "description": "Some tests failed! Check the Allure report for details.",
-                  "color": DC143C
-              }
-             ]
-            }
-
-      # - name: Notify Discord on Success (Optional)
-      #   env:
-      #    DISCORD_USERNAME: E2E Tests (Playwright)
-      #    DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7
-      #   uses: Ilshidur/action-discord@master
-      #   if: success()
-      #   with:
-      #     DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - ✅ Success", "description": "All tests passed successfully!", "color": 3066993}]'  # Green color for success
-
-      # - name: Notify Discord on Failure (Optional)
-      #   env:
-      #     DISCORD_USERNAME: E2E Tests (Playwright)
-      #     DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7
-      #   uses: Ilshidur/action-discord@master
-      #   if: failure()
-      #   with:
-      #     DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - ❌ Failed", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]'  # Red color for failure
+          DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7
+        uses: Ilshidur/action-discord@master
+        if: failure()
+        with:
+          DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - ❌ Failed", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680}]'  # Red color for failure
 
       - name: Upload Allure Report as artifact (Optional)  # Assuming this is the upload step
         uses: actions/upload-artifact@v4
