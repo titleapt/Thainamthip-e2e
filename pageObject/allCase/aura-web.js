@@ -65,11 +65,11 @@ exports.LoginPageAura = class LoginPageAura {
     } 
 
     async inputFieldPhonenumber(){
-        await this.fieldPhoneNumber.fill("0642361671")
+        await this.fieldPhoneNumber.fill("0538395074")
     }
 
     async inputFieldPasswordAura(){
-        await this.fieldPasswordAura.fill("Ink1212312121")
+        await this.fieldPasswordAura.fill("Test12123")
     }
 
     async pressButtonNext(){
