@@ -2,11 +2,30 @@ const { test, expect } = require("@playwright/test");
 const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
 const { users } = require("../../data-test/data.json");
 const {TNTErdPage} = require("../../pageObject/allCase/tnt-erd-page")
-
+const { Uploadfile } = require("../../pageObject/allCase/upload-file-erd-page")
 test.describe("ตรวจสอบ case ไม่สำเร็จทั้งหมด", async () => {
     test("User สามารถสร้างร้านค้าได้ => Login OTP ครั้งแรกสำเร็จ", async ({
         page,
     }) => {
+      const dataTest = {
+        ShopName: "AllShopTest-3",
+        firstName: "Jame",
+        lastName: "smith",
+        idTax: "1320304040300",
+        email: "user1@odds.team",
+        cusType: "TT-DS",
+        storeType: "ร้านเบ็ดเตล็ด",
+        openHours: "01",
+        openMin: "01",
+        closeH: "08",
+        closeM: "08",
+        postCode: "74110",
+        subdistrict: "ตลาดกระทุ่มแบน",
+        address: "39/3",
+        billpoCode: "74110",
+        billsubdistrict: "คลองมะเดื่อ",
+        billaddress: "49/3 หมู่ 3",
+    };
         const adminLogin = new TNTLoginPage(page);
         await adminLogin.gotoLoginAdminPage();
         await adminLogin.loginAdminPage(
@@ -47,6 +66,84 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
 
             await retailer.backToHomePage();
         });
+        await test.step(" User เพิ่มร้านค้าโดยเลือกสถานะเป็นรอดำเนินการ / ดราฟท์ และเลือกประเภทไฟล์ไม่ถูกต้อง", async () => {
+
+          await retailer.addRetailer();
+          await retailer.chooseStatusPending();
+          await retailer.fillStoreName(dataTest.ShopName);
+          await retailer.fillName(dataTest.firstName);
+          await retailer.fillSurname(dataTest.lastName);
+          await retailer.fillTaxNumber(dataTest.idTax);
+
+          const loginAura = new LoginPageAura(page);
+          const phoneNumber = await loginAura.randomPhoneNumber(10);
+          await retailer.fillMobileNo(phoneNumber);
+          const secNumber = await loginAura.randomPhoneNumber(10);
+          await retailer.fillSecondMobile(secNumber);
+          await retailer.fillEmail(dataTest.email);
+          await retailer.fillStoreInfo("TT-DS", "ร้านเบ็ดเตล็ด");
+          await retailer.fillOpenTime("08", "01");
+          await retailer.fillCloseTime("10", "01");
+          await retailer.fillDayWork("อา");
+          await retailer.fillDayWork("อ");
+
+          await retailer.fillPostCode(dataTest.postCode);
+          await retailer.chooseSubdistrict(dataTest.subdistrict);
+          await retailer.fillAddress(dataTest.address);
+
+          await retailer.checkBlockAddress();
+          await retailer.pressButtonSubmit();
+          await retailer.backToHomePage();
+
+          await expect(
+              page.getByRole("cell", { name: phoneNumber }).first()
+          ).toBeVisible();
+
+          const uploadfile = new Uploadfile(page);
+          await uploadfile.gotoDocumentTab();
+          await uploadfile.uploadFileIsNotPNG();
+          await retailer.checkErrorTx(
+              "ประเภทไฟล์ไม่ถูกต้อง"
+          );
+          await uploadfile.buttonsubmit();
+      });
+
+      await test.step(" User เพิ่มร้านค้าโดยเลือกสถานะเป็นรอดำเนินการ / ดราฟท์ และเลือกไฟล์มีขนาดใหญ่เกินไป", async () => {
+
+        await retailer.addRetailer();
+        await retailer.chooseStatusPending();
+        await retailer.fillStoreName(dataTest.ShopName);
+        await retailer.fillName(dataTest.firstName);
+        await retailer.fillSurname(dataTest.lastName);
+        await retailer.fillTaxNumber(dataTest.idTax);
+
+        const loginAura = new LoginPageAura(page);
+        const phoneNumber = await loginAura.randomPhoneNumber(10);
+        await retailer.fillMobileNo(phoneNumber);
+        const secNumber = await loginAura.randomPhoneNumber(10);
+        await retailer.fillSecondMobile(secNumber);
+        await retailer.fillEmail(dataTest.email);
+
+        await retailer.fillPostCode(dataTest.postCode);
+        await retailer.chooseSubdistrict(dataTest.subdistrict);
+        await retailer.fillAddress(dataTest.address);
+
+        await retailer.checkBlockAddress();
+        await retailer.pressButtonSubmit();
+        await retailer.backToHomePage();
+
+        await expect(
+            page.getByRole("cell", { name: phoneNumber }).first()
+        ).toBeVisible();
+
+        const uploadfile = new Uploadfile(page);
+        await uploadfile.gotoDocumentTab();
+        await uploadfile.uploadFileToBig();
+        await retailer.checkErrorTx(
+            " ไฟล์มีขนาดใหญ่เกินไป"
+        );
+        await uploadfile.buttonsubmit();
+    });
         await test.step("User ไม่สามารถกรอกหมายเลขโทรศัพท์ซ้ำเบอร์ที่มีอยู่ในระบบได้", async () => {
 
           const retailer = new TNTErdPage(page);

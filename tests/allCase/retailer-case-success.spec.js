@@ -3,6 +3,7 @@ const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
 const { LoginPageAura } = require("../../pageObject/allCase/aura-web");
 const { users } = require("../../data-test/data.json");
 const {TNTErdPage} = require("../../pageObject/allCase/tnt-erd-page")
+const { Uploadfile } = require("../../pageObject/allCase/upload-file-erd-page")
 
 test.describe("ตรวจสอบ case ที่สำเร็จ", async () => {
     test("User สามารถสร้างร้านค้าได้ => Login OTP ครั้งแรกสำเร็จ", async ({
@@ -66,6 +67,15 @@ test.describe("ตรวจสอบ case ที่สำเร็จ", async ()
             await expect(
                 page.getByRole("cell", { name: phoneNumber }).first()
             ).toBeVisible();
+
+            const uploadfile = new Uploadfile(page);
+            await uploadfile.gotoDocumentTab();
+            await uploadfile.uploadIDcard();
+            await uploadfile.uploadLiquorLicense();
+            await uploadfile.uploadTobaccoLicense();
+            await uploadfile.uploadStorePicture();
+            await uploadfile.uploadPORPOR20();
+            await uploadfile.buttonsubmit();
         });
 
         await test.step("User แก้ไขร้านค้าที่แท็ปสถานะรอดำเนินการ", async () => {
