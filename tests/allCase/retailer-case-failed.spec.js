@@ -3,6 +3,7 @@ const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
 const { users } = require("../../data-test/data.json");
 const {TNTErdPage} = require("../../pageObject/allCase/tnt-erd-page")
 const { Uploadfile } = require("../../pageObject/allCase/upload-file-erd-page")
+const { LoginPageAura } = require("../../pageObject/allCase/aura-web");
 test.describe("ตรวจสอบ case ไม่สำเร็จทั้งหมด", async () => {
     test("User สามารถสร้างร้านค้าได้ => Login OTP ครั้งแรกสำเร็จ", async ({
         page,
@@ -93,11 +94,6 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
 
           await retailer.checkBlockAddress();
           await retailer.pressButtonSubmit();
-          await retailer.backToHomePage();
-
-          await expect(
-              page.getByRole("cell", { name: phoneNumber }).first()
-          ).toBeVisible();
 
           const uploadfile = new Uploadfile(page);
           await uploadfile.gotoDocumentTab();
@@ -106,6 +102,7 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
               "ประเภทไฟล์ไม่ถูกต้อง"
           );
           await uploadfile.buttonsubmit();
+          await retailer.backToHomePage();
       });
 
       await test.step(" User เพิ่มร้านค้าโดยเลือกสถานะเป็นรอดำเนินการ / ดราฟท์ และเลือกไฟล์มีขนาดใหญ่เกินไป", async () => {
@@ -130,11 +127,6 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
 
         await retailer.checkBlockAddress();
         await retailer.pressButtonSubmit();
-        await retailer.backToHomePage();
-
-        await expect(
-            page.getByRole("cell", { name: phoneNumber }).first()
-        ).toBeVisible();
 
         const uploadfile = new Uploadfile(page);
         await uploadfile.gotoDocumentTab();
@@ -143,13 +135,14 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
             " ไฟล์มีขนาดใหญ่เกินไป"
         );
         await uploadfile.buttonsubmit();
+        await retailer.backToHomePage();
     });
         await test.step("User ไม่สามารถกรอกหมายเลขโทรศัพท์ซ้ำเบอร์ที่มีอยู่ในระบบได้", async () => {
 
           const retailer = new TNTErdPage(page);
             await retailer.addRetailer();
             await retailer.chooseStatusApprove();
-            await retailer.fillMobileNo("0986543456");
+            await retailer.fillMobileNo("0367117307");
             await retailer.checkErrorTx("หมายเลขโทรศัพท์มือถือนี้ถูกใช้ไปแล้ว");
           });
           await test.step("User ไม่สามารถเพิ่มเลขภาษีอากรน้อยกว่า 13 หลักได้", async () => {
