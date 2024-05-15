@@ -15,6 +15,7 @@ exports.CreateProduct = class CreateProduct {
         this.selectProduct = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-landing/app-product-list/div[2]/div[2]/app-datatable/div[1]/table/tbody/tr[1]/td[6]/div/button[1]/img')
         this.deleteOptions =  page.getByTitle('Clear all')
     }
+    //pageObject สินค้า
 
     async chooseProduct(){
         await this.selectProduct.click();

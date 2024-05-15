@@ -21,6 +21,7 @@ exports.AdminPage = class AdminPage {
         this.fieldSearch = page.getByTestId('search-box')
 
     }
+    //pageObject แอดมิน
     async chooseAdmin(){
         await this.selectAdmin.click();
     }
