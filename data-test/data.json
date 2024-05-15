@@ -19,6 +19,10 @@
         "adminERD": {
             "username": "erd1@aura.com",
             "password": "P@ssw0rd"
+        },
+        "adminOA1": {
+            "username": "oa1@aura.com",
+            "password": "P@ssw0rd"
         }
     }
 }

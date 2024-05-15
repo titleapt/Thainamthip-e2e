@@ -25,7 +25,6 @@ exports.TabCreategory = class TabCreategory {
         this.inputNameEN =  page.getByTestId('category-nameEN').first();
     }
 
-//pageObject หมวดหมู่
     async goToTabCategory(){
         await this.tabCategory.click();
     }
@@ -62,9 +61,6 @@ exports.TabCreategory = class TabCreategory {
     }
 
     async fillInNameLastElementLV2(nameThCategory2_2, nameEnCategory2_2){
-        // const allElementsLV2 = await this.page.locator('//div[class="d-flex flex-row"]').all();          //กรณีต้องนับ element
-        //     const elementCountLV2 = allElementsLV2.length; 
-
             await this.page.getByTestId('category_lv1-name').fill(nameThCategory2_2);
             await this.page.getByTestId('category_lv1-nameEN').fill(nameEnCategory2_2);
     }
@@ -84,9 +80,6 @@ exports.TabCreategory = class TabCreategory {
     }
 
     async fillInNameLastElementLV3(nameThCategory3_2, nameEnCategory3_2){
-        // const allElementsLV3 = await this.page.locator('//div[class="d-flex flex-row"]').all();
-        //     const elementCountLV3 = allElementsLV3.length;
-
             await this.page.getByTestId('category_lv2-name').fill(nameThCategory3_2);
             await this.page.getByTestId('category_lv2-nameEN').fill(nameEnCategory3_2);
     }
@@ -96,7 +89,6 @@ exports.TabCreategory = class TabCreategory {
         await this.page.waitForTimeout(2000);
     }
 
-//delete category
     async expand2(){
         await this.expandLV2.click();
         await this.page.waitForTimeout(2000);

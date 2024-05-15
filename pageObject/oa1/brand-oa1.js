@@ -22,7 +22,7 @@ exports.TNTBrandOA = class TNTBrandOA {
         this.buttonDelete = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-create/form/div[2]/div[2]/div[1]/div/a');
         this.buttonConfirmDelete = page.locator('//html/body/ngb-modal-window/div/div/app-modal-message/div[2]/div[4]/div[2]/button');
     }
-    //pageObject แบรนด์
+ 
     async Brandtap() {
         await this.tapBrand.click();
     }

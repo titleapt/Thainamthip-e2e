@@ -7,7 +7,7 @@ exports.CreateProduct = class CreateProduct {
         this.fieldNameProductEN =  page.getByTestId('name-en-product').getByPlaceholder('กรอกชื่อสินค้า')
         this.fieldNumberEAN = page.getByPlaceholder('กรอก EAN')
         this.selectBrand =  page.getByTestId('brand-id-product').getByRole('textbox')
-      //   this.selectOption = page.getByRole('option', { name: 'สินค้า' })
+        this.selectOption = page.getByRole('option', { name: 'สินค้า' })
         this.selectCategory1 =  page.getByText('อาหาร')
         this.selectCategory2 =  page.getByText('อาหารแห้ง')
         this.selectCategory3 =  page.getByText('บะหมี่กึ่งสำเร็จรูป')
@@ -15,7 +15,7 @@ exports.CreateProduct = class CreateProduct {
         this.selectProduct = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-landing/app-product-list/div[2]/div[2]/app-datatable/div[1]/table/tbody/tr[1]/td[6]/div/button[1]/img')
         this.deleteOptions =  page.getByTitle('Clear all')
     }
-    //pageObject สินค้า
+
 
     async chooseProduct(){
         await this.selectProduct.click();

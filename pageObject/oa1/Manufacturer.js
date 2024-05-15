@@ -17,7 +17,7 @@ exports.Manufacturer = class Manufacturer {
         this.deletebutton  = page.getByTestId('delete-button');
         this.apooveddelete = page.getByRole('button', { name: 'ยืนยัน' });
     }
-    //pageObject ผู้ผลิต
+
     async gotoManufacturer(){
         await this.ManufacturerTab.click();
 

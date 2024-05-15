@@ -1,10 +1,10 @@
 const { test, expect } = require("@playwright/test");
-const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
-const { TabCreategory } = require("../../pageObject/oa1/tab-Category");
-const { Manufacturer } = require("../../pageObject/oa1/Manufacturer");
-const { users } = require("../../data-test/data.json");
-const { TNTBrandOA } = require("../../pageObject/oa1/brand-oa1");
-const { CreateProduct } = require("../../pageObject/oa1/create-products");
+const { TNTLoginPage } = require("../../../pageObject/tnt-login-page");
+const { TabCreategory } = require("../../../pageObject/oa1/tab-category");
+const { Manufacturer } = require("../../../pageObject/oa1/Manufacturer");
+const { users } = require("../../../data-test/data.json");
+const { TNTBrandOA } = require("../../../pageObject/oa1/brand-oa1");
+const { CreateProduct } = require("../../../pageObject/oa1/create-products");
 
 
 const manufac_1 = {
@@ -167,7 +167,6 @@ test.describe("senario : Success Case", () => {
                 category_1.category_3_TH,
                 category_1.category_5_TH
             );
-            //   await setTimeout(500);
             await createProduct.pressButtonSumbit();
         });
         await test.step("กลับไปที่หน้าแรก", async () => {
@@ -176,7 +175,7 @@ test.describe("senario : Success Case", () => {
         });
     });
 
-    // CASE : Edit
+
     const edit_data1 = {
         Brandname: "เทสเตอร์ แบรนด์",
         BrandnameEN: "tester brand",

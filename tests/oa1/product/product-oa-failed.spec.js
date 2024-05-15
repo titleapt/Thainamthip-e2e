@@ -1,9 +1,9 @@
 const { test, expect } = require("@playwright/test");
-const { TNTLoginPage } = require("../../pageObject/tnt-login-page");
-const { Manufacturer } = require('../../pageObject/oa1/Manufacturer')
-const { TabCreategory } = require('../../pageObject/oa1/tab-Category');
-const { users } = require("../../data-test/data.json");
-const { TNTBrandOA } = require("../../pageObject/oa1/brand-oa1");
+const { TNTLoginPage } = require("../../../pageObject/tnt-login-page");
+const { Manufacturer } = require('../../../pageObject/oa1/Manufacturer')
+const { TabCreategory } = require('../../../pageObject/oa1/tab-category');
+const { users } = require("../../../data-test/data.json");
+const { TNTBrandOA } = require("../../../pageObject/oa1/brand-oa1");
 
 
 test.describe("senario : Failed Case", () => {
@@ -140,27 +140,6 @@ test.describe("senario : Failed Case", () => {
             await expect(page.getByTestId('nameEn')).toHaveText("ชื่อผู้ผลิตภาษาอังกฤษ*กรุณากรอกข้อมูล");
         });
     });
-
-    //ติดบัค
-    // test('Test case : กรณีลบหมวดหมู่ ไม่สำเร็จ เพราะยังมีสินค้าอยู่ในหมวดหมู่นั้น ', async ({ page }) => {
-    //     const tabCategory = new TabCreategory(page);
-    //     await test.step('Step 1: กดที่คำว่าหมวดหมู่', async () => {
-    //         await tabCategory.goToTabCategory();
-    //     });
-    //     await test.step('Step 2: ขยายจากระดับ 1 ไประดับ 2', async () => {
-    //         await tabCategory.expand2();
-    //     });
-    //     await test.step('Step 3: ขยายจากระดับ 2 ไประดับ 3', async () => {
-    //         await tabCategory.expand3();
-    //     });
-    //     await test.step('Step 4: กดลบจากระดับที่ 3', async () => {
-    //         await tabCategory.deleteCategorylv3();
-    //     });
-    // });
-
-
-
-
 
 
 });
