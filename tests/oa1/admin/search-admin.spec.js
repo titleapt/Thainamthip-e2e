@@ -236,20 +236,20 @@ test.describe('ผู้ใช้ต้องการใช้งานค้�
 
           await test.step("ค้นหาชื่อ", async () => {
             await admin.gotoTabAdmin();
-            await admin.fillInSearch("koko");
+            await admin.fillInSearch("Dome");
             await admin.chooseTabClose();
             await retailer.checkErrorTx("ไม่มีข้อมูล");
             await admin.chooseTabAll();
-            await expect(page.getByRole('cell', { name: "koko" }).first()).toBeVisible();
+            await expect(page.getByRole('cell', { name: "Dome" }).first()).toBeVisible();
           });
           await test.step("ค้นหานามสกุล", async () => {
             await admin.gotoTabAdmin();
             await admin.chooseTabOpen();
-            await admin.fillInSearch("kokoko");
+            await admin.fillInSearch("Dommy");
             await admin.chooseTabClose();
             await retailer.checkErrorTx("ไม่มีข้อมูล");
             await admin.chooseTabAll();
-            await expect(page.getByRole('cell', { name: "kokoko" }).first()).toBeVisible();
+            await expect(page.getByRole('cell', { name: "Dommy" }).first()).toBeVisible();
           });
           await test.step("ค้นหาหน้าที่", async () => {
             await admin.gotoTabAdmin();
@@ -263,20 +263,20 @@ test.describe('ผู้ใช้ต้องการใช้งานค้�
           await test.step("ค้นหาอีเมลล์", async () => {
             await admin.gotoTabAdmin();
             await admin.chooseTabOpen();
-            await admin.fillInSearch("koko@odds.team");
+            await admin.fillInSearch("dommy@odds.team");
             await admin.chooseTabClose();
             await retailer.checkErrorTx("ไม่มีข้อมูล");
             await admin.chooseTabAll();
-            await expect(page.getByRole('cell', { name: "koko@odds.team" }).first()).toBeVisible();
+            await expect(page.getByRole('cell', { name: "dommy@odds.team" }).first()).toBeVisible();
           });
           await test.step("ค้นหาหมายเลขโทรศัพท์มือถือ", async () => {
             await admin.gotoTabAdmin();
             await admin.chooseTabOpen();
-            await admin.fillInSearch("0999999999");
+            await admin.fillInSearch("0666666666");
             await admin.chooseTabClose();
             await retailer.checkErrorTx("ไม่มีข้อมูล");
             await admin.chooseTabAll();
-            await expect(page.getByRole('cell', { name: "0999999999" }).first()).toBeVisible();
+            await expect(page.getByRole('cell', { name: "0666666666" }).first()).toBeVisible();
           });
 
     })
