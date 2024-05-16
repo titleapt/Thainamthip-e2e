@@ -1,7 +1,6 @@
 exports.LoginPageAura = class LoginPageAura {
     constructor(page) {
         this.page = page;
-        this.buttonRetailer = page.getByRole('button', { name: 'notFound ร้านค้าปลีก ค้นหาและทำการสั่งซื้อสินค้าที่คุณต้องการ' })
         this.fieldPhoneNumber = page.getByLabel('หมายเลขโทรศัพท์มือถือ*')
         this.fieldPasswordAura = page.getByRole('textbox', { name: 'รหัสผ่าน' })
         this.buttonNext =  page.getByRole('button', { name: 'ถัดไป' })
@@ -59,10 +58,6 @@ exports.LoginPageAura = class LoginPageAura {
         console.log(result);
         return result;
     }
-
-    async pressButtonRetailer(){
-        await this.buttonRetailer.click();
-    } 
 
     async inputFieldPhonenumber(){
         await this.fieldPhoneNumber.fill("0538395074")

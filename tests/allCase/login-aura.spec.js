@@ -95,7 +95,6 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
     
     await test.step("ล็อคอินเข้าเว็ป Aura", async () => {
       await adminLogin.gotoLoginRetailerPage();
-      await loginAura.pressButtonRetailer();
       await loginAura.inputFieldPhonenumber();
       await loginAura.pressButtonNext();
       await loginAura.inputFieldPasswordAura();
