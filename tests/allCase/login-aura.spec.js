@@ -46,7 +46,6 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
       await createRetailer.fillMoblie(phoneNumber);
       const secNumber = await loginAura.randomPhoneNumber(10);
       await createRetailer.fillMoblieSec(secNumber);
-      await createRetailer.fillEmail(dataTest.email);
       await createRetailer.fillStoreInfo("TT-DS", "ร้านเบ็ดเตล็ด");
       await createRetailer.fillOpenTime("08", "01");
       await createRetailer.fillCloseTime("10", "01");
