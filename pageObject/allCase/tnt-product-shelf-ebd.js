@@ -1,4 +1,3 @@
-//product-shelf-ebd
 const { expect } = require("@playwright/test");
 
 exports.TNTEbdProductShelfPage = class TNTEbdProductShelfPage {

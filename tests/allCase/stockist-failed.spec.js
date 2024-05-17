@@ -1,4 +1,3 @@
-//stockist-failed
 const { test, expect } = require("@playwright/test");
 const { users } = require("../../data-test/data.json");
 const { TNTLoginPage } = require("../../pageObject/tnt-login-page");

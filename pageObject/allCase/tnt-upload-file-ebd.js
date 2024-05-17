@@ -1,4 +1,3 @@
-//upload-filed-ebd
 const { expect } = require("@playwright/test");
 
 exports.TNTuploadfilePage = class TNTuploadfilePage {

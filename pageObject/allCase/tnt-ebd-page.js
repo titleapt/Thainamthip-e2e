@@ -1,4 +1,3 @@
-//tnt-ebd-page
 const { expect } = require("@playwright/test");
 const { GenEmail } = require("../gen-email");
 

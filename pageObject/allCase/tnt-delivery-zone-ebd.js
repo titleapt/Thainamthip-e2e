@@ -1,4 +1,3 @@
-//deliveryzone-ebd
 const { expect } = require("@playwright/test");
 
 exports.TNTEbdDeliveryZonePage = class TNTEbdDeliveryZonePage {
