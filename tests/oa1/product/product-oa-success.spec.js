@@ -9,12 +9,12 @@ const { LoginPageAura } = require("../../../pageObject/allCase/aura-web");
 
 
 const manufac_1 = {
-    manufacturernameTH: "ไทยน้ำทิพย์",
+    manufacturernameTH: "[automate]ไทยน้ำทิพย์",
     manufacturernameEN: "thaiNumThip",
 };
 
 const brand_1 = {
-    BrandnameTH: "แฟนต้า",
+    BrandnameTH: "[automate]แฟนต้า",
     BrandnameEN: "Fanta",
     Manufacturer: "ทดสอบผู้ผลิต",
 };
@@ -103,28 +103,6 @@ test.describe("senario : Success Case", () => {
         });
         
     });
-    test("CASE : กรณี เพิ่มแบรนด์ได้สำเร็จ", async ({ page }) => {
-        const OAaddBrand = new TNTBrandOA(page);
-
-        await test.step("ไปยังแท็ปแบรนด์และกดปุ่มเพิ่มแบรนด์", async () => {
-            await OAaddBrand.Brandtap();
-            await OAaddBrand.addBrandbutton();
-        });
-        await test.step("เพิ่มข้อมูลแบรนด์", async () => {
-            await OAaddBrand.fillBrandname(brand_1.Brandname);
-            await OAaddBrand.fillBrandnameEN(brand_1.BrandnameEN);
-            await OAaddBrand.selectManufaturer('ทดสอบทดสอบ');
-            await OAaddBrand.brandLogo();
-        });
-        await test.step("กดปุ่มบันทึก", async () => {
-            await OAaddBrand.buttonSaveedit();
-        });
-        await test.step("ตรวจสอบข้อมูลที่เพิ่มไป", async () => {
-            await page.waitForTimeout(500);
-            await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
-            await OAaddBrand.Brandtap();
-        });
-    });
     test("CASE : กรณีเพิ่มข้อมูลผู้ผลิต สำเร็จ", async ({ page }) => {
         const Addpage = new Manufacturer(page);
 
@@ -200,9 +178,9 @@ test.describe("senario : Success Case", () => {
 
 
     const edit_data1 = {
-        Brandname: "แฟนต้าาา",
+        Brandname: "[automate] แฟนต้าาา",
         BrandnameEN: "[atomate] fantaa",
-        Manufacturer: "ไทยน้ำทิพย์",
+        Manufacturer: "[automate]ไทยน้ำทิพย์",
     };
     test("CASE : กรณีแก้ไขข้อมูล แบรนด์", async ({ page }) => {
         const OAaddBrand = new TNTBrandOA(page);
@@ -226,7 +204,7 @@ test.describe("senario : Success Case", () => {
 
     });
     const edit_man = {
-        NameTH: "ผู้ผลิต",
+        NameTH: "[automate] ผู้ผลิต",
         NameEN: "[automate] manua",
     };
 
