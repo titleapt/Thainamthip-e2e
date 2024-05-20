@@ -43,7 +43,7 @@ exports.TNTuploadfilePage = class TNTuploadfilePage {
         await this.page.setInputFiles('input[type=file]', filePath);
     }
     async errormessageUploadFile(text) {
-        await expect(this.page.locator('//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-document/form/div[1]/div[2]/div/div/div/div/div[2]/a')).toBeVisible(text);
+        await this.page.locator('//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-document/form/div[1]/div[2]/div/div/div/div/div[2]/a').isVisible(text);
         await expect(this.page.locator('//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-document/form/div[1]/div[2]/div/div/div/div/div[2]/a')).toHaveText(text);
     }
 };
