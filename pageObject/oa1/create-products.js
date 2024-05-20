@@ -7,7 +7,7 @@ exports.CreateProduct = class CreateProduct {
         this.fieldNameProductEN =  page.getByTestId('name-en-product').getByPlaceholder('กรอกชื่อสินค้า')
         this.fieldNumberEAN = page.getByPlaceholder('กรอก EAN')
         this.selectBrand =  page.getByTestId('brand-id-product').getByRole('textbox')
-        this.selectOption = page.getByRole('option', { name: 'สินค้า' })
+      //   this.selectOption = page.getByRole('option', { name: 'สินค้า' })
         this.selectCategory1 =  page.getByText('อาหาร')
         this.selectCategory2 =  page.getByText('อาหารแห้ง')
         this.selectCategory3 =  page.getByText('บะหมี่กึ่งสำเร็จรูป')
@@ -36,9 +36,21 @@ exports.CreateProduct = class CreateProduct {
     async fillInNameProductEN(nameEN){
         await this.fieldNameProductEN.fill(nameEN);
     }
+    async randomEBAN(length) {
+        const characters = "0123456789";
+        var result = '0'+"";
+        for (let i = 1; i < length; i++) {
+            result += characters.charAt(
+                Math.floor(Math.random() * characters.length)
+            );
+        }
+        console.log(result);
+        return result;
+    }
 
-    async fillInNumberEAN(numberEAN){
-        await this.fieldNumberEAN.fill(numberEAN);
+    async fillInNumberEAN(){
+        const EBAN = await this.randomEBAN(13);
+        await this.fieldNumberEAN.fill(EBAN);
     }
 
     async chooseBrand(b){
@@ -47,7 +59,7 @@ exports.CreateProduct = class CreateProduct {
     }
 
     async selectImg() {
-        await this.page.setInputFiles('input[type="file"]', 'data-test/image2.jpg')
+        await this.page.setInputFiles('input[type="file"]', 'data-test/test-picture-1.png')
       }
 
      async chooseCategory(a,b,c) {
