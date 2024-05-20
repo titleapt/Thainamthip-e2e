@@ -103,6 +103,28 @@ test.describe("senario : Success Case", () => {
         });
         
     });
+    test("CASE : กรณี เพิ่มแบรนด์ได้สำเร็จ", async ({ page }) => {
+        const OAaddBrand = new TNTBrandOA(page);
+
+        await test.step("ไปยังแท็ปแบรนด์และกดปุ่มเพิ่มแบรนด์", async () => {
+            await OAaddBrand.Brandtap();
+            await OAaddBrand.addBrandbutton();
+        });
+        await test.step("เพิ่มข้อมูลแบรนด์", async () => {
+            await OAaddBrand.fillBrandname(brand_1.Brandname);
+            await OAaddBrand.fillBrandnameEN(brand_1.BrandnameEN);
+            await OAaddBrand.selectManufaturer('ทดสอบทดสอบ');
+            await OAaddBrand.brandLogo();
+        });
+        await test.step("กดปุ่มบันทึก", async () => {
+            await OAaddBrand.buttonSaveedit();
+        });
+        await test.step("ตรวจสอบข้อมูลที่เพิ่มไป", async () => {
+            await page.waitForTimeout(500);
+            await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
+            await OAaddBrand.Brandtap();
+        });
+    });
     test("CASE : กรณีเพิ่มข้อมูลผู้ผลิต สำเร็จ", async ({ page }) => {
         const Addpage = new Manufacturer(page);
 
