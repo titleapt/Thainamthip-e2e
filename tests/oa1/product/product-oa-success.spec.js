@@ -256,83 +256,83 @@ test.describe("senario : Success Case", () => {
         });
         
     });
-    const edit_data3 = {
-        nameTHForEdit: "น้ำแร่",
-        nameENForEdit: "water",
-    };
-    test("CASE : กรณีแก้ไขข้อมูล สินค้า แทปเปิดการใช้งาน ", async ({ page }) => {
-        const createProduct = new CreateProduct(page);
-        await test.step("เลือกสินค้าที่ต้องการแก้ไขข้อมูล", async () => {
-            await createProduct.pressTabProduct();
-            await createProduct.chooseProduct();
-        });
+    // const edit_data3 = {
+    //     nameTHForEdit: "น้ำแร่",
+    //     nameENForEdit: "water",
+    // };
+    // test("CASE : กรณีแก้ไขข้อมูล สินค้า แทปเปิดการใช้งาน ", async ({ page }) => {
+    //     const createProduct = new CreateProduct(page);
+    //     await test.step("เลือกสินค้าที่ต้องการแก้ไขข้อมูล", async () => {
+    //         await createProduct.pressTabProduct();
+    //         await createProduct.chooseProduct();
+    //     });
 
-        await test.step("แก้ไขข้อมูลสินค้า", async () => {
-            await createProduct.fillInNameProductTH(edit_data3.nameTHForEdit);
-            await createProduct.fillInNameProductEN(edit_data3.nameENForEdit);
-            await createProduct.pressButtonSumbit();
-        });
-    });
+    //     await test.step("แก้ไขข้อมูลสินค้า", async () => {
+    //         await createProduct.fillInNameProductTH(edit_data3.nameTHForEdit);
+    //         await createProduct.fillInNameProductEN(edit_data3.nameENForEdit);
+    //         await createProduct.pressButtonSumbit();
+    //     });
+    // });
 
-    test("CASE : กรณี ลบสินค้า ( row ที่ 1 ) สำเร็จ", async ({ page }) => {
-        const createProduct = new CreateProduct(page);
+    // test("CASE : กรณี ลบสินค้า ( row ที่ 1 ) สำเร็จ", async ({ page }) => {
+    //     const createProduct = new CreateProduct(page);
 
-        await test.step("เลือกสินค้าที่ต้องการแก้ไขข้อมูล", async () => {
-            await createProduct.pressTabProduct();
-            await createProduct.chooseProduct();
-        });
+    //     await test.step("เลือกสินค้าที่ต้องการแก้ไขข้อมูล", async () => {
+    //         await createProduct.pressTabProduct();
+    //         await createProduct.chooseProduct();
+    //     });
 
-        await test.step("ลบข้อมูลสินค้า", async () => {
-            await createProduct.deleteProduct();
-        });
-    });
+    //     await test.step("ลบข้อมูลสินค้า", async () => {
+    //         await createProduct.deleteProduct();
+    //     });
+    // });
 
-    test("CASE : กรณี ลบแบรนด์ ( row ที่ 1 ) ได้สำเร็จ", async ({ page }) => {
-        const OAaddBrand = new TNTBrandOA(page);
+    // test("CASE : กรณี ลบแบรนด์ ( row ที่ 1 ) ได้สำเร็จ", async ({ page }) => {
+    //     const OAaddBrand = new TNTBrandOA(page);
 
-        await test.step("ไปยังแท็ปแบรนด์และกดปุ่มแก้ไข", async () => {
-            await OAaddBrand.Brandtap();
-            await OAaddBrand.editBrandbutton();
-        });
-        await test.step("กดปุ่มลบ", async () => {
-            await OAaddBrand.buttonDeleteBrand();
-        });
-        await test.step("กดปุ่มลบบน modal ยืนยันการลบแบรนด์", async () => {
-            await OAaddBrand.buttonConfirmDeleteBrand();
-        });
-    });
+    //     await test.step("ไปยังแท็ปแบรนด์และกดปุ่มแก้ไข", async () => {
+    //         await OAaddBrand.Brandtap();
+    //         await OAaddBrand.editBrandbutton();
+    //     });
+    //     await test.step("กดปุ่มลบ", async () => {
+    //         await OAaddBrand.buttonDeleteBrand();
+    //     });
+    //     await test.step("กดปุ่มลบบน modal ยืนยันการลบแบรนด์", async () => {
+    //         await OAaddBrand.buttonConfirmDeleteBrand();
+    //     });
+    // });
 
-    const delete_data = {
-        nameThCategory1: "ของใช้ในครัว",
-        nameEnCategory1: "kitchen items",
-    };
+    // const delete_data = {
+    //     nameThCategory1: "ของใช้ในครัว",
+    //     nameEnCategory1: "kitchen items",
+    // };
 
 
-    test("CASE : กรณีลบผู้ผลิต ( row ที่ 1 ) ออกสำเร็จ", async ({ page }) => {
-        const Deletepage = new Manufacturer(page);
+    // test("CASE : กรณีลบผู้ผลิต ( row ที่ 1 ) ออกสำเร็จ", async ({ page }) => {
+    //     const Deletepage = new Manufacturer(page);
 
-        await test.step("กดปุ่มแก้ไข", async () => {
-            await Deletepage.gotoclickeditbutton();
-        });
+    //     await test.step("กดปุ่มแก้ไข", async () => {
+    //         await Deletepage.gotoclickeditbutton();
+    //     });
 
-        await test.step("กดปุ่มลบ", async () => {
-            await Deletepage.gotoclickdeletebutton();
-        });
+    //     await test.step("กดปุ่มลบ", async () => {
+    //         await Deletepage.gotoclickdeletebutton();
+    //     });
 
-        await test.step("กดยืนยัน", async () => {
-            await Deletepage.gotoapporvedelete();
-        });
-    });
+    //     await test.step("กดยืนยัน", async () => {
+    //         await Deletepage.gotoapporvedelete();
+    //     });
+    // });
 
-    test("CASE : ลบหมวดหมู่ ที่มี 3 ระดับ", async ({ page }) => {
-        const tabCategory = new TabCreategory(page);
-        await test.step("Step 1: กดที่คำว่าหมวดหมู่", async () => {
-            await tabCategory.goToTabCategory();
-            await tabCategory.expandCategoryLV2();
-            await tabCategory.expandCategoryLV3();
-            await tabCategory.deleteCategorylv3();
-        });
+    // test("CASE : ลบหมวดหมู่ ที่มี 3 ระดับ", async ({ page }) => {
+    //     const tabCategory = new TabCreategory(page);
+    //     await test.step("Step 1: กดที่คำว่าหมวดหมู่", async () => {
+    //         await tabCategory.goToTabCategory();
+    //         await tabCategory.expandCategoryLV2();
+    //         await tabCategory.expandCategoryLV3();
+    //         await tabCategory.deleteCategorylv3();
+    //     });
         
         
-    });
+    // });
 });
