@@ -36,11 +36,11 @@ exports.TNTuploadfilePage = class TNTuploadfilePage {
     }
     async addUploadFileLargeSize() {
         const filePath = 'data-test/mock_id_card_large.jpg';
-        await this.page.setInputFiles('//*[@id="1"]', filePath);
+        await this.page.setInputFiles('input[type=file]', filePath);
     }
     async addUploadFileWrongType() {
         const filePath = 'data-test/wrong_type.gif';
-        await this.page.setInputFiles('//*[@id="1"]', filePath);
+        await this.page.setInputFiles('input[type=file]', filePath);
     }
     async errormessageUploadFile(text) {
         await expect(this.page.locator('//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-document/form/div[1]/div[2]/div/div/div/div/div[2]/a')).toBeVisible(text);
