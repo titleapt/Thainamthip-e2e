@@ -34,11 +34,11 @@ exports.TNTuploadfilePage = class TNTuploadfilePage {
         const filePath2 = 'data-test/Group 8.jpg';
         await this.page.setInputFiles('//*[@id="5"]', [filePath2, filePath, filePath2, filePath, filePath2]);
     }
-    async addUploadFileWrongType() {
+    async addUploadFileLargeSize() {
         const filePath = 'data-test/mock_id_card_large.jpg';
         await this.page.setInputFiles('//*[@id="1"]', filePath);
     }
-    async addUploadFileLargeSize() {
+    async addUploadFileWrongType() {
         const filePath = 'data-test/wrong_type.gif';
         await this.page.setInputFiles('//*[@id="1"]', filePath);
     }

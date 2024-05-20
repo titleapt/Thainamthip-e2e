@@ -344,13 +344,13 @@ test.describe("Case : All Failed case [ stockist ]", async () => {
       await tntEbd.checkboxSameAddress();
       await tntEbd.clickSaveButton();
       await enableEbdDocument.clickDocumenttab();
-      await enableEbdDocument.addUploadFileLargeSize();
+      await enableEbdDocument.addUploadFileWrongType();
       await enableEbdDocument.errormessageUploadFile('ประเภทไฟล์ไม่ถูกต้อง');
     })
     await test.step('อัพโหลดเอกสารที่ไฟล์มีขนาดใหญ่เกินไป', async () => {
       await enableEbdDeliveryZone.clickDeliveryZoneTab();
       await enableEbdDocument.clickDocumenttab();
-      await enableEbdDocument.addUploadFileWrongType();
+      await enableEbdDocument.addUploadFileLargeSize();
       await enableEbdDocument.errormessageUploadFile('ไฟล์มีขนาดใหญ่เกินไป');
       await tntEbd.gotoHomePage();
     })
