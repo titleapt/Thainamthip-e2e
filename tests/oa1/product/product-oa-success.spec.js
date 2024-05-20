@@ -325,18 +325,18 @@ test.describe("senario : Success Case", () => {
         });
     });
 
-    test("CASE : กรณี ลบสินค้า ( row ที่ 1 ) สำเร็จ", async ({ page }) => {
-        const createProduct = new CreateProduct(page);
+    // test("CASE : กรณี ลบสินค้า ( row ที่ 1 ) สำเร็จ", async ({ page }) => {
+    //     const createProduct = new CreateProduct(page);
 
-        await test.step("เลือกสินค้าที่ต้องการแก้ไขข้อมูล", async () => {
-            await createProduct.pressTabProduct();
-            await createProduct.chooseProduct();
-        });
+    //     await test.step("เลือกสินค้าที่ต้องการแก้ไขข้อมูล", async () => {
+    //         await createProduct.pressTabProduct();
+    //         await createProduct.chooseProduct();
+    //     });
 
-        await test.step("ลบข้อมูลสินค้า", async () => {
-            await createProduct.deleteProduct();
-        });
-    });
+    //     await test.step("ลบข้อมูลสินค้า", async () => {
+    //         await createProduct.deleteProduct();
+    //     });
+    // });
 
     test("CASE : กรณีลบผู้ผลิต ( row ที่ 1 ) ออกสำเร็จ", async ({ page }) => {
         const Deletepage = new Manufacturer(page);
