@@ -61,6 +61,9 @@ exports.TabCreategory = class TabCreategory {
     }
 
     async fillInNameLastElementLV2(nameThCategory2_2, nameEnCategory2_2){
+        // const allElementsLV2 = await this.page.locator('//div[class="d-flex flex-row"]').all();          //กรณีต้องนับ element
+        //     const elementCountLV2 = allElementsLV2.length; 
+
             await this.page.getByTestId('category_lv1-name').fill(nameThCategory2_2);
             await this.page.getByTestId('category_lv1-nameEN').fill(nameEnCategory2_2);
     }
@@ -80,6 +83,9 @@ exports.TabCreategory = class TabCreategory {
     }
 
     async fillInNameLastElementLV3(nameThCategory3_2, nameEnCategory3_2){
+        // const allElementsLV3 = await this.page.locator('//div[class="d-flex flex-row"]').all();
+        //     const elementCountLV3 = allElementsLV3.length;
+
             await this.page.getByTestId('category_lv2-name').fill(nameThCategory3_2);
             await this.page.getByTestId('category_lv2-nameEN').fill(nameEnCategory3_2);
     }
@@ -95,14 +101,17 @@ exports.TabCreategory = class TabCreategory {
     }
     async expand3(){
         await this.expandLV3.click();
-        await this.page.waitForTimeout(3000);
+        await this.page.waitForTimeout(1000);
     }
     async deleteCategorylv3(){
         await this.page.getByTestId('category_lv2-delete').click();
         await expect(this.page.getByRole('heading', { name: 'ยืนยันการลบหมวดหมู่' })).toHaveText('ยืนยันการลบหมวดหมู่');
         await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
-        await expect(this.page.getByRole('heading', { name: 'ไม่สามารถลบลบหมวดหมู่ได้' })).toHaveText('ไม่สามารถลบลบหมวดหมู่ได้');
-        await this.page.getByRole('button', { name: 'ยกเลิก' }).click();
+        await this.page.getByTestId('category_lv1-delete').click();
+        await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
+        await this.page.waitForTimeout(1000);
+        await this.page.getByTestId('category-delete').nth(2).click();
+        await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
     }
 
 
