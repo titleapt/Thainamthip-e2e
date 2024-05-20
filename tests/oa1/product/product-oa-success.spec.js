@@ -9,12 +9,12 @@ const { LoginPageAura } = require("../../../pageObject/allCase/aura-web");
 
 
 const manufac_1 = {
-    manufacturernameTH: "[automate]ไทยน้ำทิพย์",
+    manufacturernameTH: "ไทยน้ำทิพย์",
     manufacturernameEN: "thaiNumThip",
 };
 
 const brand_1 = {
-    BrandnameTH: "[automate]แฟนต้า",
+    BrandnameTH: "แฟนต้า",
     BrandnameEN: "Fanta",
     Manufacturer: "ทดสอบผู้ผลิต",
 };
@@ -178,9 +178,9 @@ test.describe("senario : Success Case", () => {
 
 
     const edit_data1 = {
-        Brandname: "[automate] แฟนต้าาา",
+        Brandname: "แฟนต้าาา",
         BrandnameEN: "[atomate] fantaa",
-        Manufacturer: "[automate]ไทยน้ำทิพย์",
+        Manufacturer: "ไทยน้ำทิพย์",
     };
     test("CASE : กรณีแก้ไขข้อมูล แบรนด์", async ({ page }) => {
         const OAaddBrand = new TNTBrandOA(page);
@@ -204,7 +204,7 @@ test.describe("senario : Success Case", () => {
 
     });
     const edit_man = {
-        NameTH: "[automate] ผู้ผลิต",
+        NameTH: "ผู้ผลิต",
         NameEN: "[automate] manua",
     };
 

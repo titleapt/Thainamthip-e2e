@@ -44,6 +44,7 @@ exports.Manufacturer = class Manufacturer {
     }
 
     async gotosubmit(){
+        await this.page.waitForTimeout(3000);
         await this.submit.click();
     }
 
