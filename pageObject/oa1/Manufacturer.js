@@ -38,9 +38,10 @@ exports.Manufacturer = class Manufacturer {
     }
 
     async gotoUploadPicture(){
-        const filePath = 'data-test/Namthip.png';
+        const filePath = 'data-test/test-picture-1.png';
         
         await this.page.setInputFiles('input[type=file]', filePath);
+        await this.page.waitForTimeout(3000);
     }
 
     async gotosubmit(){
@@ -50,7 +51,7 @@ exports.Manufacturer = class Manufacturer {
 
     async gotoeditLogo() {
         const element = await this.buttonDeleteImg.isVisible();
-        const filePath = 'data-test/Namthip.png';
+        const filePath = 'data-test/test-picture-1.png';
         if (element) {
             await this.buttonDeleteImg.click();
             await this.buttonDeleteOnModal.click();

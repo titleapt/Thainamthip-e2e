@@ -9,13 +9,13 @@ const { LoginPageAura } = require("../../../pageObject/allCase/aura-web");
 
 
 const manufac_1 = {
-    manufacturernameTH: "[automate]ไทยน้ำทิพย์",
-    manufacturernameEN: "thaiNumThip",
+    manufacturernameTH: "ไทยน้ำทิพย์",
+    manufacturernameEN: "thaiNumThip[automate]",
 };
 
 const brand_1 = {
-    BrandnameTH: "[automate]แฟนต้า",
-    BrandnameEN: "Fanta",
+    BrandnameTH: "แฟนต้า",
+    BrandnameEN: "Fanta [automate]",
     Manufacturer: "ทดสอบผู้ผลิต",
 };
 
@@ -33,7 +33,7 @@ const category_1 = {
 };
 
 const product_1 = {
-    nameTH: "[automate] นิวเนม",
+    nameTH: "นิวเนม",
     nameEN: "[automate] newname",
     numberEAN: "65432123432134",
     numberEANIsFailed: "65432",
@@ -124,10 +124,6 @@ test.describe("senario : Success Case", () => {
         await test.step("กดปุ่มบันทึก", async () => {
             await Addpage.gotosubmit();
         });
-        await test.step("กลับไปที่หน้าแรก", async () => {
-            await page.waitForTimeout(1000);
-            await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
-        });
     });
 
     test("CASE : กรณี เพิ่มแบรนด์ได้สำเร็จ", async ({ page }) => {
@@ -178,9 +174,9 @@ test.describe("senario : Success Case", () => {
 
 
     const edit_data1 = {
-        Brandname: "[automate] แฟนต้าาา",
+        Brandname: "แฟนต้าาา",
         BrandnameEN: "[atomate] fantaa",
-        Manufacturer: "[automate]ไทยน้ำทิพย์",
+        Manufacturer: "ไทยน้ำทิพย์",
     };
     test("CASE : กรณีแก้ไขข้อมูล แบรนด์", async ({ page }) => {
         const OAaddBrand = new TNTBrandOA(page);
@@ -204,7 +200,7 @@ test.describe("senario : Success Case", () => {
 
     });
     const edit_man = {
-        NameTH: "[automate] ผู้ผลิต",
+        NameTH: "ผู้ผลิตแก้ไข",
         NameEN: "[automate] manua",
     };
 
