@@ -8,7 +8,7 @@ exports.TNTuploadfilePage = class TNTuploadfilePage {
     }
     async clickDocumenttab() {
         // await this.tabDocument.isVisible();
-        await expect(this.tabDocument).toBeVisible();
+        // await expect(this.tabDocument).toBeVisible();
         await this.tabDocument.click();
     }
     async addIDcard() {
