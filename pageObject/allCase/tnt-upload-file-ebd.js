@@ -3,7 +3,7 @@ const { expect } = require("@playwright/test");
 exports.TNTuploadfilePage = class TNTuploadfilePage {
     constructor(page) {
         this.page = page;
-        this.tabDocument = page.locator(`(//app-tab-button[@class='ng-star-inserted']//button)[2]`);
+        this.tabDocument = page.getByText('เอกสารร้านค้า');
         this.buttonDelete = page.locator(`/html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-document/form/div[1]/div[2]/div/div/div/div/div/img`);
     }
     async clickDocumenttab() {
