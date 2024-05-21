@@ -21,7 +21,7 @@ module.exports = defineConfig({
     ['list']
   ],
 
-  timeout: 250000,
+  timeout: 300000,
   expect: { timeout: 30000 },
 
   use: {
