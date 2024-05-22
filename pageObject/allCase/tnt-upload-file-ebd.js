@@ -10,6 +10,7 @@ exports.TNTuploadfilePage = class TNTuploadfilePage {
         await this.tabDocument.isVisible();
         // await expect(this.tabDocument).toBeVisible();
         await this.tabDocument.click();
+        await this.page.waitForTimeout(1000);
     }
     async addIDcard() {
         const filePath = 'data-test/Fanta.png';
