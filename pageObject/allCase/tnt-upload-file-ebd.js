@@ -7,7 +7,7 @@ exports.TNTuploadfilePage = class TNTuploadfilePage {
         this.buttonDelete = page.locator(`/html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-document/form/div[1]/div[2]/div/div/div/div/div/img`);
     }
     async clickDocumenttab() {
-        // await this.tabDocument.isVisible();
+        await this.tabDocument.isVisible();
         // await expect(this.tabDocument).toBeVisible();
         await this.tabDocument.click();
     }
@@ -46,5 +46,6 @@ exports.TNTuploadfilePage = class TNTuploadfilePage {
     async errormessageUploadFile(text) {
         await this.page.locator('//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-document/form/div[1]/div[2]/div/div/div/div/div[2]/a').isVisible(text);
         await expect(this.page.locator('//html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-document/form/div[1]/div[2]/div/div/div/div/div[2]/a')).toHaveText(text);
+        // await expect(this.page.getByText(text)).toBeVisible();
     }
 };
