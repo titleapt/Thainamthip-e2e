@@ -7,10 +7,10 @@ exports.TNTuploadfilePage = class TNTuploadfilePage {
         this.buttonDelete = page.locator(`/html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-document/form/div[1]/div[2]/div/div/div/div/div/img`);
     }
     async clickDocumenttab() {
+        await this.page.waitForTimeout(1000);
         await this.tabDocument.isVisible();
         // await expect(this.tabDocument).toBeVisible();
         await this.tabDocument.click();
-        await this.page.waitForTimeout(1000);
     }
     async addIDcard() {
         const filePath = 'data-test/Fanta.png';
