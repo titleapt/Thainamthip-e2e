@@ -7,6 +7,7 @@ exports.TNTEbdProductShelfPage = class TNTEbdProductShelfPage {
         this.buttonDelete = page.locator(`/html/body/app-root/app-layout-main/div/div/div/app-update/app-form/app-form-document/form/div[1]/div[2]/div/div/div/div/div/img`);
     }
     async gotoTabProductShelf() {
+        await this.page.waitForTimeout(1000);
         await this.tabProductShelf.click();
     }
     async tabenable() {
