@@ -8,7 +8,7 @@ exports.TabCreategory = class TabCreategory {
         this.tabCategory = page.getByRole('button', { name: 'หมวดหมู่' });
         this.addNewCategory = page.getByTestId('add-category');
         this.confirmCreate = page.getByTestId('category-create');
-        this.expandLV2 = page.getByTestId('category-id').nth(1);  //expand ระดับ2 ของ row 3
+        this.expandLV2 = page.getByTestId('category-show');  //expand ระดับ2 ของ row 3
         this.addNewCategoryLV2 = page.getByTestId('add-category_lv1');
         this.fieldInputNameLV2th = page.getByTestId('category_lv1-name'); 
         this.fieldInputNameLV2en = page.getByTestId('category_lv1-nameEN');
@@ -51,7 +51,7 @@ exports.TabCreategory = class TabCreategory {
         const allElements1 = await this.page.locator('//div[@class="d-flex flex-row"]').all();
         const elementCount1 = allElements1.length;
 
-        await this.page.getByTestId('category-show').nth(elementCount1 - 1).click();
+        await this.expandLV2.nth(elementCount1 - 1).click();
         
     }
 
@@ -74,7 +74,7 @@ exports.TabCreategory = class TabCreategory {
     }
 
     async expandCategoryLV3(){ 
-        await this.page.getByTestId('category_lv1-id').click();
+        await this.expandLV3.click();
     }
 
     async addCategoryLV3(){
