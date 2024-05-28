@@ -14,22 +14,22 @@ const manufac_1 = {
 };
 
 const brand_1 = {
-    BrandnameTH: "แฟนต้า",
+    BrandnameTH: "แฟนต้า-e2e",
     BrandnameEN: "Fanta [automate]",
     Manufacturer: "ทดสอบผู้ผลิต",
 };
 
 const category_1 = {
-    category_1_TH: "เครื่องดื่มชูกำลัง",
-    category_1_EN: "Energy drink",
-    category_2_TH: "ไม่มีน้ำตาล",
-    category_2_EN: "no suger",
-    category_3_TH: "น้ำตาลต่ำ",
-    category_3_EN: "suger less",
-    category_4_TH: "มีน้ำตาล",
-    category_4_EN: "Sugar",
-    category_5_TH: "ไม่มีสารเคมี",
-    category_5_EN: "No chemistry",
+    category_1_TH: "เครื่องดื่มชูกำลัง-automated",
+    category_1_EN: "Energy drink-automated",
+    category_2_TH: "ไม่มีน้ำตาล-automated",
+    category_2_EN: "no suger-automated",
+    category_3_TH: "น้ำตาลต่ำ-automated",
+    category_3_EN: "suger less-automated",
+    category_4_TH: "มีน้ำตาล-automated",
+    category_4_EN: "Sugar-automated",
+    category_5_TH: "ไม่มีสารเคมี-automated",
+    category_5_EN: "No chemistry-automated",
 };
 
 const product_1 = {
@@ -50,285 +50,183 @@ test.describe("senario : Success Case", () => {
             users.adminOA1.password
         );
     });
-
-        test("CASE : สร้างหมวดหมู่ ถึงระดับ 3 สำเร็จ", async ({ page }) => {
-        const tabCategory = new TabCreategory(page);
-        await test.step("Step 1: กดที่คำว่าหมวดหมู่", async () => {
+    test('product OA success case', async ({ page }) => {
+        await test.step("CASE : สร้างหมวดหมู่ ถึงระดับ 3 สำเร็จ", async () => {
+            const tabCategory = new TabCreategory(page);
             await tabCategory.goToTabCategory();
-        });
-        await test.step("Step 2: กดเพิ่มหมวดหมู่", async () => {
             await tabCategory.CreateNewCategory();
-        });
-        await test.step("Step 3: กรอกชื่อหมวดหมู่ภาษาไทย + Eng ระดับที่1", async () => {
             await tabCategory.fillInLastElement(
                 category_1.category_1_TH,
                 category_1.category_1_EN
             );
-        });
-        await test.step("Step 4: กด icon ✓ เพื่อยืนยันสร้าง หมวดหมู่ระดับที่ 1", async () => {
             await tabCategory.confirmToCreateCategory();
-        });
-        await test.step("Step 5: กดขยายหมวดหมู่", async () => {
             await tabCategory.expandCategoryLV2();
-        });
-        await test.step("Step 6: กดเพิ่มหมวดหมู่ระดับที่ 2", async () => {
             await tabCategory.addCategoryLV2();
-        });
-        await test.step("Step 7: กรอกชื่อหมวดหมู่ภาษาไทย+อังกฤษ ระดับที่ 2", async () => {
             await tabCategory.fillInNameLastElementLV2(
                 category_1.category_3_TH,
                 category_1.category_3_EN
             );
-        });
-        await test.step("Step 8: กด icon ✓ เพื่อยืนยันสร้าง หมวดหมู่ระดับที่ 2", async () => {
             await tabCategory.confirmToCreateCategoryLV2();
-        });
-        await test.step("Step 9: กดขยายหมวดหมู่ที่เพิ่งสร้าง lv3", async () => {
             await tabCategory.expandCategoryLV3();
-        });
-        await test.step("Step 10: กดเพิ่มหมวดหมู่ระดับที่ 3", async () => {
             await tabCategory.addCategoryLV3();
-        });
-        await test.step("Step 11: กรอกชื่อหมวดหมู่ภาษาไทย+อังกฤษ ระดับที่ 3", async () => {
             await tabCategory.fillInNameLastElementLV3(
                 category_1.category_5_TH,
                 category_1.category_5_EN
             );
-        });
-        await test.step("Step 12: กด icon ✓ เพื่อยืนยันสร้าง หมวดหมู่ระดับที่ 3", async () => {
             await tabCategory.confirmToCreateCategoryLV3();
-        });
-        await test.step("Step 13: กลับไปที่หน้าแรก", async () => {
             await page.locator("div").filter({ hasText: /^สินค้า$/ }).click();
-        });
-        
-    });
-    test("CASE : กรณีเพิ่มข้อมูลผู้ผลิต สำเร็จ", async ({ page }) => {
-        const Addpage = new Manufacturer(page);
 
-        await test.step("กดแทป ผู้ผลิต", async () => {
+        });
+        await test.step("CASE : กรณีเพิ่มข้อมูลผู้ผลิต สำเร็จ", async () => {
+            const Addpage = new Manufacturer(page);
+
             await Addpage.gotoManufacturer();
-        });
-        await test.step("กดปุ่มเพิ่มผู้ผลิต", async () => {
             await Addpage.gotoClickCreateManufacturer();
-        });
-        await test.step("กรอกชื่อผู้ผลิตภาษาไทย", async () => {
             await Addpage.gotofillinManufacturerNameTH(manufac_1.manufacturernameTH);
-        });
-        await test.step("กรอกชื่อผู้ผลิตภาษาอังกฤษ", async () => {
             await Addpage.gotofillinManufacturerNameEN(manufac_1.manufacturernameEN);
-        });
-        await test.step("เพิ่มรูปโลโก้ผู้ผลิต", async () => {
             await Addpage.gotoUploadPicture();
-        });
-        await test.step("กดปุ่มบันทึก", async () => {
             await Addpage.gotosubmit();
         });
+
+        await test.step("CASE : กรณี เพิ่มแบรนด์ได้สำเร็จ", async () => {
+            const OAaddBrand = new TNTBrandOA(page);
+
+                await OAaddBrand.Brandtap();
+                await OAaddBrand.addBrandbutton();
+                await OAaddBrand.fillBrandname(brand_1.BrandnameTH);
+                await OAaddBrand.fillBrandnameEN(brand_1.BrandnameEN);
+                await OAaddBrand.selectManufaturer(manufac_1.manufacturernameTH);
+                await OAaddBrand.brandLogo();
+                await OAaddBrand.buttonSaveedit();
+                await page.waitForTimeout(500);
+                await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
+                await OAaddBrand.Brandtap();
+        });
+
+
+        await test.step("CASE : กรณีเพิ่ม สินค้า สำเร็จ", async () => {
+            const createProduct = new CreateProduct(page);
+
+                await createProduct.pressTabProduct();
+                await createProduct.pressButtonCreateProduct();
+                await createProduct.fillInNameProductTH(product_1.nameTH);
+                await createProduct.fillInNameProductEN(product_1.nameEN);
+                await createProduct.fillInNumberEAN();
+                await createProduct.chooseBrand(brand_1.BrandnameTH);
+                await createProduct.selectImg();
+                await page.waitForTimeout(3000);
+                await page.getByPlaceholder('คำอธิบายภาษาไทย (ไม่บังคับ)').fill('ทดสอบ คำอธิบายภาษาไทย');
+                await page.getByPlaceholder('คำอธิบายภาษาอังกฤษ (ไม่บังคับ)').fill('description eng');
+                await createProduct.chooseCategory(
+                    category_1.category_1_TH,
+                    category_1.category_3_TH,
+                    category_1.category_5_TH
+                );
+                await createProduct.pressButtonSumbit();
+        });
+
+
+        const edit_data1 = {
+            Brandname: "แฟนต้า-automated",
+            BrandnameEN: "[atomate] fantaa",
+            Manufacturer: "ไทยน้ำทิพย์",
+        };
+        await test.step("CASE : กรณีแก้ไขข้อมูล แบรนด์", async () => {
+            const OAaddBrand = new TNTBrandOA(page);
+                await OAaddBrand.Brandtap();
+                await OAaddBrand.editBrandbutton();
+                await OAaddBrand.fillBrandname(edit_data1.Brandname);
+                await OAaddBrand.fillBrandnameEN(edit_data1.BrandnameEN);
+                await OAaddBrand.selectManufaturer(edit_data1.Manufacturer);
+                await OAaddBrand.editbrandLogo();
+                await OAaddBrand.buttonSaveedit();
+                await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
+                await OAaddBrand.Brandtap();
+        });
+        const edit_man = {
+            NameTH: "ผู้ผลิตแก้ไข",
+            NameEN: "[automate] manua",
+        };
+
+        await test.step("CASE : กรณีแก้ไขข้อมูลผู้ผลิต", async () => {
+            const manufactor = new Manufacturer(page);
+                await manufactor.gotoManufacturer();
+                await manufactor.gotoclickeditbutton();
+                await manufactor.gotofillinManufacturerNameTH(edit_man.NameTH);
+                await manufactor.gotofillinManufacturerNameEN(edit_man.NameEN);
+                await manufactor.gotosubmit();
+                await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
+        });
+
+        const edit_data2 = {
+            nameCategotyTH: "น้ำดื่ม",
+            nameCategoryEN: "Drinks",
+        };
+        await test.step("CASE : กรณีแก้ไขข้อมูล หมวดหมู่", async () => {
+            const tabCategory = new TabCreategory(page);
+                await tabCategory.goToTabCategory();
+                await tabCategory.clickEditNameCategory();
+                await tabCategory.editNameCategory(
+                    edit_data2.nameCategotyTH,
+                    edit_data2.nameCategoryEN
+                );
+                await tabCategory.confirmToCreateCategory();
+                await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
+                await tabCategory.goToTabCategory();
+        });
+        const edit_data3 = {
+            nameTHForEdit: "น้ำแร่",
+            nameENForEdit: "water",
+        };
+        await test.step("CASE : กรณีแก้ไขข้อมูล สินค้า แทปเปิดการใช้งาน ", async () => {
+            const createProduct = new CreateProduct(page);
+                await createProduct.pressTabProduct();
+                await createProduct.chooseProduct();
+                await createProduct.fillInNameProductTH(edit_data3.nameTHForEdit);
+                await createProduct.fillInNameProductEN(edit_data3.nameENForEdit);
+                await createProduct.pressButtonSumbit();
+        });
+
+        // await test.step("CASE : กรณี ลบสินค้า ( row ที่ 1 ) สำเร็จ", async () => {
+        //     const createProduct = new CreateProduct(page);
+
+        //         await createProduct.pressTabProduct();
+        //         await createProduct.chooseProduct();
+        //         await createProduct.deleteProduct();
+        // });
+
+        // await test.step("CASE : กรณี ลบแบรนด์ ( row ที่ 1 ) ได้สำเร็จ", async () => {
+        //     const OAaddBrand = new TNTBrandOA(page);
+
+        //         await OAaddBrand.Brandtap();
+        //         await OAaddBrand.editBrandbutton();
+        //         await OAaddBrand.buttonDeleteBrand();
+        //         await OAaddBrand.buttonConfirmDeleteBrand();
+        // });
+
+        // const delete_data = {
+        //     nameThCategory1: "ของใช้ในครัว",
+        //     nameEnCategory1: "kitchen items",
+        // };
+
+
+        // await test.step("CASE : กรณีลบผู้ผลิต ( row ที่ 1 ) ออกสำเร็จ", async () => {
+        //     const Deletepage = new Manufacturer(page);
+
+        //         await Deletepage.gotoclickeditbutton();
+        //         await Deletepage.gotoclickdeletebutton();
+        //         await Deletepage.gotoapporvedelete();
+        // });
+
+        // await test.step("CASE : ลบหมวดหมู่ ที่มี 3 ระดับ", async () => {
+        //     const tabCategory = new TabCreategory(page);
+
+        //         await tabCategory.goToTabCategory();
+        //         await tabCategory.expandCategoryLV2();
+        //         await tabCategory.expandCategoryLV3();
+        //         await tabCategory.deleteCategorylv3();
+
+
+        // });
     });
-
-    test("CASE : กรณี เพิ่มแบรนด์ได้สำเร็จ", async ({ page }) => {
-        const OAaddBrand = new TNTBrandOA(page);
-
-        await test.step("ไปยังแท็ปแบรนด์และกดปุ่มเพิ่มแบรนด์", async () => {
-            await OAaddBrand.Brandtap();
-            await OAaddBrand.addBrandbutton();
-        });
-        await test.step("เพิ่มข้อมูลแบรนด์", async () => {
-            await OAaddBrand.fillBrandname(brand_1.BrandnameTH);
-            await OAaddBrand.fillBrandnameEN(brand_1.BrandnameEN);
-            await OAaddBrand.selectManufaturer(manufac_1.manufacturernameTH);
-            await OAaddBrand.brandLogo();
-        });
-        await test.step("กดปุ่มบันทึก", async () => {
-            await OAaddBrand.buttonSaveedit();
-        });
-        await test.step("ตรวจสอบข้อมูลที่เพิ่มไป", async () => {
-            await page.waitForTimeout(500);
-            await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
-            await OAaddBrand.Brandtap();
-        });
-    });
-   
- 
-    test("CASE : กรณีเพิ่ม สินค้า สำเร็จ", async ({ page }) => {
-        const createProduct = new CreateProduct(page);
-        await test.step("กรอกข้อมูลเพิ่มสินค้า", async () => {
-            await createProduct.pressTabProduct();
-            await createProduct.pressButtonCreateProduct();
-            await createProduct.fillInNameProductTH(product_1.nameTH);
-            await createProduct.fillInNameProductEN(product_1.nameEN);
-            await createProduct.fillInNumberEAN();
-            await createProduct.chooseBrand(brand_1.BrandnameTH);
-            await createProduct.selectImg();
-            await page.waitForTimeout(3000);
-            await page.getByPlaceholder('คำอธิบายภาษาไทย (ไม่บังคับ)').fill('ทดสอบ คำอธิบายภาษาไทย');
-            await page.getByPlaceholder('คำอธิบายภาษาอังกฤษ (ไม่บังคับ)').fill('description eng');
-            await createProduct.chooseCategory(
-                category_1.category_1_TH,
-                category_1.category_3_TH,
-                category_1.category_5_TH
-            );
-            await createProduct.pressButtonSumbit();
-        });
-    });
-
-
-    const edit_data1 = {
-        Brandname: "แฟนต้าาา",
-        BrandnameEN: "[atomate] fantaa",
-        Manufacturer: "ไทยน้ำทิพย์",
-    };
-    test("CASE : กรณีแก้ไขข้อมูล แบรนด์", async ({ page }) => {
-        const OAaddBrand = new TNTBrandOA(page);
-        await test.step("ไปยังแท็ปแบรนด์และกดปุ่มแก้ไข", async () => {
-            await OAaddBrand.Brandtap();
-            await OAaddBrand.editBrandbutton();
-        });
-        await test.step("แก้ไขข้อมูล", async () => {
-            await OAaddBrand.fillBrandname(edit_data1.Brandname);
-            await OAaddBrand.fillBrandnameEN(edit_data1.BrandnameEN);
-            await OAaddBrand.selectManufaturer(edit_data1.Manufacturer);
-            await OAaddBrand.editbrandLogo();
-        });
-        await test.step("กดปุ่มบันทึก", async () => {
-            await OAaddBrand.buttonSaveedit();
-        });
-        await test.step("กลับไปที่หน้าแรก", async () => {
-            await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
-            await OAaddBrand.Brandtap();
-        });
-
-    });
-    const edit_man = {
-        NameTH: "ผู้ผลิตแก้ไข",
-        NameEN: "[automate] manua",
-    };
-
-    test("CASE : กรณีแก้ไขข้อมูลผู้ผลิต", async ({ page }) => {
-        const manufactor = new Manufacturer(page);
-
-        await test.step("เลือกรายการที่ต้องการแก้ไข", async () => {
-            await manufactor.gotoclickeditbutton();
-        });
-        await test.step("แก้ไขชื่อผู้ผลิตภาษาไทย", async () => {
-            await manufactor.gotofillinManufacturerNameTH(edit_man.NameTH);
-        });
-        await test.step("แก้ไขชื่อผู้ผลิตภาษาอังกฤษ", async () => {
-            await manufactor.gotofillinManufacturerNameEN(edit_man.NameEN);
-        });
-
-        await test.step("กดบันทีก", async () => {
-            await manufactor.gotosubmit();
-        });
-        await test.step("กลับไปที่หน้าแรก", async () => {
-            await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
-        });
-    });
-
-    const edit_data2 = {
-        nameCategotyTH: "น้ำดื่ม",
-        nameCategoryEN: "Drinks",
-    };
-    test("CASE : กรณีแก้ไขข้อมูล หมวดหมู่", async ({ page }) => {
-        const tabCategory = new TabCreategory(page);
-        await test.step("Step 1: กดที่คำว่าหมวดหมู่", async () => {
-            await tabCategory.goToTabCategory();
-        });
-        await test.step("Step 2: กด icon ดินสอ", async () => {
-            await tabCategory.clickEditNameCategory();
-        });
-        await test.step("Step 3: กรอกชื่อใหม่ที่ต้องการแก้ไข", async () => {
-            await tabCategory.editNameCategory(
-                edit_data2.nameCategotyTH,
-                edit_data2.nameCategoryEN
-            );
-        });
-        await test.step("Step 4: กด icon ✓ เพื่อยืนยัน", async () => {
-            await tabCategory.confirmToCreateCategory();
-        });
-        await test.step("กลับไปที่หน้าแรก", async () => {
-            await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
-            await tabCategory.goToTabCategory();
-        });
-        
-    });
-    const edit_data3 = {
-        nameTHForEdit: "น้ำแร่",
-        nameENForEdit: "water",
-    };
-    test("CASE : กรณีแก้ไขข้อมูล สินค้า แทปเปิดการใช้งาน ", async ({ page }) => {
-        const createProduct = new CreateProduct(page);
-        await test.step("เลือกสินค้าที่ต้องการแก้ไขข้อมูล", async () => {
-            await createProduct.pressTabProduct();
-            await createProduct.chooseProduct();
-        });
-
-        await test.step("แก้ไขข้อมูลสินค้า", async () => {
-            await createProduct.fillInNameProductTH(edit_data3.nameTHForEdit);
-            await createProduct.fillInNameProductEN(edit_data3.nameENForEdit);
-            await createProduct.pressButtonSumbit();
-        });
-    });
-
-    // test("CASE : กรณี ลบสินค้า ( row ที่ 1 ) สำเร็จ", async ({ page }) => {
-    //     const createProduct = new CreateProduct(page);
-
-    //     await test.step("เลือกสินค้าที่ต้องการแก้ไขข้อมูล", async () => {
-    //         await createProduct.pressTabProduct();
-    //         await createProduct.chooseProduct();
-    //     });
-
-    //     await test.step("ลบข้อมูลสินค้า", async () => {
-    //         await createProduct.deleteProduct();
-    //     });
-    // });
-
-    // test("CASE : กรณี ลบแบรนด์ ( row ที่ 1 ) ได้สำเร็จ", async ({ page }) => {
-    //     const OAaddBrand = new TNTBrandOA(page);
-
-    //     await test.step("ไปยังแท็ปแบรนด์และกดปุ่มแก้ไข", async () => {
-    //         await OAaddBrand.Brandtap();
-    //         await OAaddBrand.editBrandbutton();
-    //     });
-    //     await test.step("กดปุ่มลบ", async () => {
-    //         await OAaddBrand.buttonDeleteBrand();
-    //     });
-    //     await test.step("กดปุ่มลบบน modal ยืนยันการลบแบรนด์", async () => {
-    //         await OAaddBrand.buttonConfirmDeleteBrand();
-    //     });
-    // });
-
-    // const delete_data = {
-    //     nameThCategory1: "ของใช้ในครัว",
-    //     nameEnCategory1: "kitchen items",
-    // };
-
-
-    // test("CASE : กรณีลบผู้ผลิต ( row ที่ 1 ) ออกสำเร็จ", async ({ page }) => {
-    //     const Deletepage = new Manufacturer(page);
-
-    //     await test.step("กดปุ่มแก้ไข", async () => {
-    //         await Deletepage.gotoclickeditbutton();
-    //     });
-
-    //     await test.step("กดปุ่มลบ", async () => {
-    //         await Deletepage.gotoclickdeletebutton();
-    //     });
-
-    //     await test.step("กดยืนยัน", async () => {
-    //         await Deletepage.gotoapporvedelete();
-    //     });
-    // });
-
-    // test("CASE : ลบหมวดหมู่ ที่มี 3 ระดับ", async ({ page }) => {
-    //     const tabCategory = new TabCreategory(page);
-    //     await test.step("Step 1: กดที่คำว่าหมวดหมู่", async () => {
-    //         await tabCategory.goToTabCategory();
-    //         await tabCategory.expandCategoryLV2();
-    //         await tabCategory.expandCategoryLV3();
-    //         await tabCategory.deleteCategorylv3();
-    //     });
-        
-        
-    // });
 });

@@ -5,7 +5,7 @@ const { expect } = require('@playwright/test');
 exports.Manufacturer = class Manufacturer {
     constructor(page) {
         this.page = page;
-        this.ManufacturerTab = page.getByRole('button', { name: 'ผู้ผลิต', exact: true });
+        this.ManufacturerTab = page.locator(`//html/body/app-root/app-layout-main/div/div/div/app-landing/div/div/app-tab-button[1]`);
         this.AddManufacturer = page.getByTestId('add-manufacturer-button');
         this.ManufacturerNameTH = page.locator('id=name');
         this.ManufacturerNameEN = page.locator('id=nameEN');

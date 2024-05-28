@@ -55,7 +55,7 @@ exports.CreateProduct = class CreateProduct {
 
     async chooseBrand(b){
         await this.selectBrand.click();
-        await this.page.getByRole('option', { name: b }).click();
+        await this.page.getByRole('option', { name: b }).click({force : true});
     }
 
     async selectImg() {
