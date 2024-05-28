@@ -35,30 +35,26 @@ jobs:
         run: allure generate allure-results/ -o allure-report/
         if: always()
 
-
-     
-      - name: Notify Discord on Success (Optional)
-        env:
-         DISCORD_USERNAME: E2E Tests (Playwright)
-         DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7
-        uses: Ilshidur/action-discord@master
-        if: success()
-        with:
-          DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - ✅ Success", "description": "All tests passed successfully!", "color": 3066993 "sender": "thai-nam-thip-e2e"}]'  # Green color for success
-
-      - name: Notify Discord on Failure (Optional)
+      - name: Discord notification success
+        if: ${{ success() }}
         env:
           DISCORD_USERNAME: E2E Tests (Playwright)
           DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7
+          DISCORD_EMBEDS: '[{"type":"rich","title":"E2E Tests (Playwright) - ✅ Success","description":"","color": 8049692,"fields":[{"name":"Status", "value": "Success","inline":true},{"name":"Commit","value":"${{github.sha}}","inline":true},{"name":"Message","value":${{toJSON(github.event.head_commit.message)}}}],"author":{"name":"${{github.actor}}","icon_url":"${{github.event.sender.avatar_url}}"},"url":"https://github.com/oddsteam/thai-nam-thip-e2e/actions/runs/${{github.run_id}}"}]'
         uses: Ilshidur/action-discord@master
-        if: failure()
-        with:
-          DISCORD_EMBED: '[{"type": "rich", "title": "E2E Tests (Playwright) - ❌ Failed", "description": "Some tests failed! Check the Allure report for details.", "color": 16711680 "sender": "thai-nam-thip-e2e"}]'  # Red color for failure
+      
+      - name: Discord notification failure
+        if: ${{ failure() }}
+        env:
+          DISCORD_USERNAME: E2E Tests (Playwright)
+          DISCORD_WEBHOOK: https://discord.com/api/webhooks/1237303896691441696/6WOdfJEVeMqP-uLAKum8qo9pmtNE-c_i7SGTaB6j2H-eGZt8WryAnuA0SsYOXTa6m6q7
+          DISCORD_EMBEDS: '[{"type":"rich","title":"E2E Tests (Playwright) - ❌ Failed","description":"","color":"13702443","fields":[{"name":"Status", "value": "Failed","inline":true},{"name":"Commit","value":"${{github.sha}}","inline":true},{"name":"Message","value":${{toJSON(github.event.head_commit.message)}}}],"author":{"name":"${{github.actor}}","icon_url":"${{github.event.sender.avatar_url}}"},"url":"https://github.com/oddsteam/thai-nam-thip-e2e/actions/runs/${{github.run_id}}"}]'
+        uses: Ilshidur/action-discord@master
 
-      - name: Upload Allure Report as artifact (Optional)  # Assuming this is the upload step
+      - name: Upload Allure Report as artifact (Optional)
         uses: actions/upload-artifact@v4
-        if: always()  # Upload report on success or failure
+        if: always()
         with:
-           name: allure-report  # Change if desired
-           path: allure-report/  # Change path if allure report folder differs
-           retention-days: 30  # This line should be here
+           name: allure-report
+           path: allure-report/
+           retention-days: 30 
