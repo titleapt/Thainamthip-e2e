@@ -51,8 +51,8 @@ test.describe('ผู้ใช้ต้องการใช้งานค้�
           });
           await test.step("ค้นหาอีเมลล์ที่มีอยู่ในระบบ", async () => {
             await admin.gotoTabAdmin();
-            await admin.fillInSearch("test@example.com");
-            await expect(page.getByRole('cell', { name: "test@example.com" }).first()).toBeVisible();
+            await admin.fillInSearch("t@example.com");
+            await expect(page.getByRole('cell', { name: "t@example.com" }).first()).toBeVisible();
           });
           await test.step("ค้นหาอีเมลล์ที่ไม่มีอยู่ในระบบ", async () => {
             await admin.gotoTabAdmin();
@@ -123,8 +123,8 @@ test.describe('ผู้ใช้ต้องการใช้งานค้�
           await test.step("ค้นหาอีเมลล์ที่มีอยู่ในระบบ", async () => {
             await admin.gotoTabAdmin();
             await admin.chooseTabClose();
-            await admin.fillInSearch("26lk@odds.team");
-            await expect(page.getByRole('cell', { name: "26lk@odds.team" }).first()).toBeVisible();
+            await admin.fillInSearch("test@example.com");
+            await expect(page.getByRole('cell', { name: "test@example.com" }).first()).toBeVisible();
           });
           await test.step("ค้นหาอีเมลล์ที่ไม่มีอยู่ในระบบ", async () => {
             await admin.gotoTabAdmin();
@@ -198,8 +198,8 @@ test.describe('ผู้ใช้ต้องการใช้งานค้�
           await test.step("ค้นหาอีเมลล์ที่มีอยู่ในระบบ", async () => {
             await admin.gotoTabAdmin();
             await admin.chooseTabAll();
-            await admin.fillInSearch("26lk@odds.team");
-            await expect(page.getByRole('cell', { name: "26lk@odds.team" }).first()).toBeVisible();
+            await admin.fillInSearch("t@example.com");
+            await expect(page.getByRole('cell', { name: "t@example.com" }).first()).toBeVisible();
           });
           await test.step("ค้นหาอีเมลล์ที่ไม่มีอยู่ในระบบ", async () => {
             await admin.gotoTabAdmin();
