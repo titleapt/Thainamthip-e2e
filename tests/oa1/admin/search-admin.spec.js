@@ -254,11 +254,11 @@ test.describe('ผู้ใช้ต้องการใช้งานค้�
           await test.step("ค้นหาหน้าที่", async () => {
             await admin.gotoTabAdmin();
             await admin.chooseTabOpen();
-            await admin.fillInSearch("OA");
+            await admin.fillInSearch("eRD");
             await admin.chooseTabClose();
-            await expect(page.getByRole('cell', { name: "OA" }).first()).toBeVisible();
+            await expect(page.getByRole('cell', { name: "eRD" }).first()).toBeVisible();
             await admin.chooseTabAll();
-            await expect(page.getByRole('cell', { name: "OA" }).first()).toBeVisible();
+            await expect(page.getByRole('cell', { name: "eRD" }).first()).toBeVisible();
           });
           await test.step("ค้นหาอีเมลล์", async () => {
             await admin.gotoTabAdmin();
