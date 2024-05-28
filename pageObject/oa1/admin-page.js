@@ -95,4 +95,7 @@ exports.AdminPage = class AdminPage {
      async fillInSearch(search){
         await this.fieldSearch.fill(search);
      }
+     async backHomepageAdmin(){
+        await this.page.goto('https://admin.aura-dev.site/product/manufacturer');
+     }
 }
