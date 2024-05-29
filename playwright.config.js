@@ -13,11 +13,11 @@ module.exports = defineConfig({
 
   reporter: [
     ['html'],
-    ['allure-playwright', {
-      details: true,
-      outputDir: 'allure-results',
-      suiteTitle: false
-    }],
+    // ['allure-playwright', {
+    //   details: true,
+    //   outputDir: 'allure-results',
+    //   suiteTitle: false
+    // }],
     ['list']
   ],
 

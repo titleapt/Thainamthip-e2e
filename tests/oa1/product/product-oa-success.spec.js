@@ -7,6 +7,7 @@ const { TNTBrandOA } = require("../../../pageObject/oa1/brand-oa1");
 const { CreateProduct } = require("../../../pageObject/oa1/create-products");
 const { LoginPageAura } = require("../../../pageObject/allCase/aura-web");
 const { GenCatagory } = require("../../../pageObject/oa1/gen-catagory")
+const { GenBrand } = require("../../../pageObject/oa1/gen-brand")
 
 const manufac_1 = {
     manufacturernameTH: "ไทยน้ำทิพย์",
@@ -52,31 +53,40 @@ test.describe("senario : Success Case", () => {
     });
     test('product OA success case', async ({ page }) => {
         const genNameCatagory = new GenCatagory(page);
-        const genNumberTH = await genNameCatagory.randomNumberTH(2);
-        const genNumberEN = await genNameCatagory.randomNumberEN(2);
+        const genNumberTH1 = await genNameCatagory.randomNumberTH(2);
+        const genNumberTH2 = await genNameCatagory.randomNumberTH(2);
+        const genNumberTH3 = await genNameCatagory.randomNumberTH(2);
+
+        const genNumberEN1 = await genNameCatagory.randomNumberEN(2);
+        const genNumberEN2 = await genNameCatagory.randomNumberEN(2);
+        const genNumberEN3 = await genNameCatagory.randomNumberEN(2);
+        
+        const genBrandNumber = new GenBrand(page);
+        const genBrandNumberTH = await genBrandNumber.randomBrandNumberTH(2);
+        const genBrandNumberEN = await genBrandNumber.randomBrandNumberEN(2);
 
         await test.step("CASE : สร้างหมวดหมู่ ถึงระดับ 3 สำเร็จ", async () => {
             const tabCategory = new TabCreategory(page);
             await tabCategory.goToTabCategory();
             await tabCategory.CreateNewCategory();
             await tabCategory.fillInLastElement(
-                genNumberTH,
-                genNumberEN
+                genNumberTH1,
+                genNumberEN1
             );
 
             await tabCategory.confirmToCreateCategory();
             await tabCategory.expandCategoryLV2();
             await tabCategory.addCategoryLV2();
             await tabCategory.fillInNameLastElementLV2(
-                genNumberTH,
-                genNumberEN
+                genNumberTH2,
+                genNumberEN2
             );
             await tabCategory.confirmToCreateCategoryLV2();
             await tabCategory.expandCategoryLV3();
             await tabCategory.addCategoryLV3();
             await tabCategory.fillInNameLastElementLV3(
-                genNumberTH,
-                genNumberEN
+                genNumberTH3,
+                genNumberEN3
             );
             await tabCategory.confirmToCreateCategoryLV3();
             await page.locator("div").filter({ hasText: /^สินค้า$/ }).click();
@@ -98,8 +108,10 @@ test.describe("senario : Success Case", () => {
 
                 await OAaddBrand.Brandtap();
                 await OAaddBrand.addBrandbutton();
-                await OAaddBrand.fillBrandname(brand_1.BrandnameTH);
-                await OAaddBrand.fillBrandnameEN(brand_1.BrandnameEN);
+
+                // await OAaddBrand.fillBrandname(brand_1.BrandnameTH);
+                await OAaddBrand.fillBrandname(genBrandNumberTH);
+                await OAaddBrand.fillBrandnameEN(genBrandNumberEN);
                 await OAaddBrand.selectManufaturer(manufac_1.manufacturernameTH);
                 await OAaddBrand.brandLogo();
                 await OAaddBrand.buttonSaveedit();
@@ -117,15 +129,15 @@ test.describe("senario : Success Case", () => {
                 await createProduct.fillInNameProductTH(product_1.nameTH);
                 await createProduct.fillInNameProductEN(product_1.nameEN);
                 await createProduct.fillInNumberEAN();
-                await createProduct.chooseBrand(brand_1.BrandnameTH);
+                await createProduct.chooseBrand(genBrandNumberTH);
                 await createProduct.selectImg();
                 await page.waitForTimeout(3000);
                 await page.getByPlaceholder('คำอธิบายภาษาไทย (ไม่บังคับ)').fill('ทดสอบ คำอธิบายภาษาไทย');
                 await page.getByPlaceholder('คำอธิบายภาษาอังกฤษ (ไม่บังคับ)').fill('description eng');
                 await createProduct.chooseCategory(
-                    genNumberTH,
-                    genNumberTH,
-                    genNumberTH
+                    genNumberTH1,
+                    genNumberTH2,
+                    genNumberTH3
                 );
                 await createProduct.pressButtonSumbit();
         });
