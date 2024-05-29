@@ -6,7 +6,7 @@ const { users } = require("../../../data-test/data.json");
 const { TNTBrandOA } = require("../../../pageObject/oa1/brand-oa1");
 const { CreateProduct } = require("../../../pageObject/oa1/create-products");
 const { LoginPageAura } = require("../../../pageObject/allCase/aura-web");
-
+const { GenCatagory } = require("../../../pageObject/oa1/gen-catagory")
 
 const manufac_1 = {
     manufacturernameTH: "ไทยน้ำทิพย์",
@@ -53,25 +53,30 @@ test.describe("senario : Success Case", () => {
     test('product OA success case', async ({ page }) => {
         await test.step("CASE : สร้างหมวดหมู่ ถึงระดับ 3 สำเร็จ", async () => {
             const tabCategory = new TabCreategory(page);
+            const genNameCatagory = new GenCatagory(page);
+            const genNumberTH = await genNameCatagory.randomNumberTH(1);
+            const genNumberEN = await genNameCatagory.randomNumberEN(1);
+
             await tabCategory.goToTabCategory();
             await tabCategory.CreateNewCategory();
             await tabCategory.fillInLastElement(
-                category_1.category_1_TH,
-                category_1.category_1_EN
+                genNumberTH,
+                genNumberEN
             );
+
             await tabCategory.confirmToCreateCategory();
             await tabCategory.expandCategoryLV2();
             await tabCategory.addCategoryLV2();
             await tabCategory.fillInNameLastElementLV2(
-                category_1.category_3_TH,
-                category_1.category_3_EN
+                genNumberTH,
+                genNumberEN
             );
             await tabCategory.confirmToCreateCategoryLV2();
             await tabCategory.expandCategoryLV3();
             await tabCategory.addCategoryLV3();
             await tabCategory.fillInNameLastElementLV3(
-                category_1.category_5_TH,
-                category_1.category_5_EN
+                genNumberTH,
+                genNumberEN
             );
             await tabCategory.confirmToCreateCategoryLV3();
             await page.locator("div").filter({ hasText: /^สินค้า$/ }).click();
