@@ -13,11 +13,11 @@ module.exports = defineConfig({
 
   reporter: [
     ['html'],
-    // ['allure-playwright', {
-    //   details: true,
-    //   outputDir: 'allure-results',
-    //   suiteTitle: false
-    // }],
+    ['allure-playwright', {
+      details: true,
+      outputDir: 'allure-results',
+      suiteTitle: false
+    }],
     ['list']
   ],
 
@@ -28,7 +28,7 @@ module.exports = defineConfig({
     actionTimeout: 30_000,
     navigationTimeout: 30_000,
     testIdAttribute: "data-testid",  // Playwright default is "data-testid"
-    headless: false,
+    headless: true,
     viewport: { width: 768, height: 1000 },
     baseURL: '',
     trace: "on-first-retry",
