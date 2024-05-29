@@ -8,7 +8,6 @@ exports.GenCatagory = class Gencatagory {
                 Math.floor(Math.random() * characters.length)
             );
         }
-        console.log(result);
         return "หมวดหมู่ที่"+result+"-อัตโนมัติ";
     }
     async randomNumberEN(length) {
@@ -19,7 +18,6 @@ exports.GenCatagory = class Gencatagory {
                 Math.floor(Math.random() * characters.length)
             );
         }
-        console.log(result);
         return "Catagory"+result+"-automate";
     }
 }

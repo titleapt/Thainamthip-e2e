@@ -51,12 +51,12 @@ test.describe("senario : Success Case", () => {
         );
     });
     test('product OA success case', async ({ page }) => {
+        const genNameCatagory = new GenCatagory(page);
+        const genNumberTH = await genNameCatagory.randomNumberTH(2);
+        const genNumberEN = await genNameCatagory.randomNumberEN(2);
+
         await test.step("CASE : สร้างหมวดหมู่ ถึงระดับ 3 สำเร็จ", async () => {
             const tabCategory = new TabCreategory(page);
-            const genNameCatagory = new GenCatagory(page);
-            const genNumberTH = await genNameCatagory.randomNumberTH(1);
-            const genNumberEN = await genNameCatagory.randomNumberEN(1);
-
             await tabCategory.goToTabCategory();
             await tabCategory.CreateNewCategory();
             await tabCategory.fillInLastElement(
@@ -123,9 +123,9 @@ test.describe("senario : Success Case", () => {
                 await page.getByPlaceholder('คำอธิบายภาษาไทย (ไม่บังคับ)').fill('ทดสอบ คำอธิบายภาษาไทย');
                 await page.getByPlaceholder('คำอธิบายภาษาอังกฤษ (ไม่บังคับ)').fill('description eng');
                 await createProduct.chooseCategory(
-                    category_1.category_1_TH,
-                    category_1.category_3_TH,
-                    category_1.category_5_TH
+                    genNumberTH,
+                    genNumberTH,
+                    genNumberTH
                 );
                 await createProduct.pressButtonSumbit();
         });
