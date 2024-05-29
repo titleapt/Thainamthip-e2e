@@ -108,8 +108,7 @@ test.describe("senario : Success Case", () => {
 
                 await OAaddBrand.Brandtap();
                 await OAaddBrand.addBrandbutton();
-
-                // await OAaddBrand.fillBrandname(brand_1.BrandnameTH);
+                
                 await OAaddBrand.fillBrandname(genBrandNumberTH);
                 await OAaddBrand.fillBrandnameEN(genBrandNumberEN);
                 await OAaddBrand.selectManufaturer(manufac_1.manufacturernameTH);
