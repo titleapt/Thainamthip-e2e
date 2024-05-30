@@ -1,3 +1,5 @@
+const { expect } = require("@playwright/test");
+
 exports.CreateProduct = class CreateProduct {
     constructor(page) {
         this.page = page;
@@ -14,6 +16,10 @@ exports.CreateProduct = class CreateProduct {
         this.buttonSumbit = page.getByTestId('save-product')
         this.selectProduct = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-landing/app-product-list/div[2]/div[2]/app-datatable/div[1]/table/tbody/tr[1]/td[6]/div/button[1]/img')
         this.deleteOptions =  page.getByTitle('Clear all')
+        this.EBANFirstRow = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-landing/app-product-list/div[2]/div[2]/app-datatable/div[1]/table/tbody/tr[1]')
+    }
+    async CheckEBANFirstRow(a){
+        await expect(this.EBANFirstRow).toContainText(a);
     }
 
 
@@ -48,14 +54,14 @@ exports.CreateProduct = class CreateProduct {
         return result;
     }
 
-    async fillInNumberEAN(){
-        const EBAN = await this.randomEBAN(13);
+    async fillInNumberEAN(EBAN){
+        // const EBAN = await this.randomEBAN(13);
         await this.fieldNumberEAN.fill(EBAN);
     }
 
     async chooseBrand(b){
         await this.selectBrand.click();
-        await this.page.getByRole('option', { name: b }).click({force : true});
+        await this.page.getByRole('option', { name: b }).click();
     }
 
     async selectImg() {

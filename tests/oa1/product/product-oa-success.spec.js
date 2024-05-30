@@ -60,7 +60,7 @@ test.describe("senario : Success Case", () => {
         const genNumberEN1 = await genNameCatagory.randomNumberEN(3);
         const genNumberEN2 = await genNameCatagory.randomNumberEN(3);
         const genNumberEN3 = await genNameCatagory.randomNumberEN(3);
-        
+
         const genBrandNumber = new GenBrand(page);
         const genBrandNumberTH = await genBrandNumber.randomBrandNumberTH(3);
         const genBrandNumberEN = await genBrandNumber.randomBrandNumberEN(3);
@@ -106,39 +106,41 @@ test.describe("senario : Success Case", () => {
         await test.step("CASE : กรณี เพิ่มแบรนด์ได้สำเร็จ", async () => {
             const OAaddBrand = new TNTBrandOA(page);
 
-                await OAaddBrand.Brandtap();
-                await OAaddBrand.addBrandbutton();
-                
-                await OAaddBrand.fillBrandname(genBrandNumberTH);
-                await OAaddBrand.fillBrandnameEN(genBrandNumberEN);
-                await OAaddBrand.selectManufaturer(manufac_1.manufacturernameTH);
-                await OAaddBrand.brandLogo();
-                await OAaddBrand.buttonSaveedit();
-                await page.waitForTimeout(500);
-                await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
-                await OAaddBrand.Brandtap();
+            await OAaddBrand.Brandtap();
+            await OAaddBrand.addBrandbutton();
+
+            await OAaddBrand.fillBrandname(genBrandNumberTH);
+            await OAaddBrand.fillBrandnameEN(genBrandNumberEN);
+            await OAaddBrand.selectManufaturer(manufac_1.manufacturernameTH);
+            await OAaddBrand.brandLogo();
+            await OAaddBrand.buttonSaveedit();
+            await page.waitForTimeout(500);
+            await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
+            await OAaddBrand.Brandtap();
         });
 
 
         await test.step("CASE : กรณีเพิ่ม สินค้า สำเร็จ", async () => {
             const createProduct = new CreateProduct(page);
 
-                await createProduct.pressTabProduct();
-                await createProduct.pressButtonCreateProduct();
-                await createProduct.fillInNameProductTH(product_1.nameTH);
-                await createProduct.fillInNameProductEN(product_1.nameEN);
-                await createProduct.fillInNumberEAN();
-                await createProduct.chooseBrand(genBrandNumberTH);
-                await createProduct.selectImg();
-                await page.waitForTimeout(3000);
-                await page.getByPlaceholder('คำอธิบายภาษาไทย (ไม่บังคับ)').fill('ทดสอบ คำอธิบายภาษาไทย');
-                await page.getByPlaceholder('คำอธิบายภาษาอังกฤษ (ไม่บังคับ)').fill('description eng');
-                await createProduct.chooseCategory(
-                    genNumberTH1,
-                    genNumberTH2,
-                    genNumberTH3
-                );
-                await createProduct.pressButtonSumbit();
+            await createProduct.pressTabProduct();
+            await createProduct.pressButtonCreateProduct();
+            await createProduct.fillInNameProductTH(product_1.nameTH);
+            await createProduct.fillInNameProductEN(product_1.nameEN);
+            const EBAN = await createProduct.randomEBAN(13);
+            await createProduct.fillInNumberEAN(EBAN);
+            await createProduct.chooseBrand(genBrandNumberTH);
+            await createProduct.selectImg();
+            await page.waitForTimeout(3000);
+            await page.getByPlaceholder('คำอธิบายภาษาไทย (ไม่บังคับ)').fill('ทดสอบ คำอธิบายภาษาไทย');
+            await page.getByPlaceholder('คำอธิบายภาษาอังกฤษ (ไม่บังคับ)').fill('description eng');
+            await createProduct.chooseCategory(
+                genNumberTH1,
+                genNumberTH2,
+                genNumberTH3
+            );
+            await createProduct.pressButtonSumbit();
+            await createProduct.CheckEBANFirstRow(EBAN);
         });
 
 
@@ -149,15 +151,15 @@ test.describe("senario : Success Case", () => {
         };
         await test.step("CASE : กรณีแก้ไขข้อมูล แบรนด์", async () => {
             const OAaddBrand = new TNTBrandOA(page);
-                await OAaddBrand.Brandtap();
-                await OAaddBrand.editBrandbutton();
-                await OAaddBrand.fillBrandname(edit_data1.Brandname);
-                await OAaddBrand.fillBrandnameEN(edit_data1.BrandnameEN);
-                await OAaddBrand.selectManufaturer(edit_data1.Manufacturer);
-                await OAaddBrand.editbrandLogo();
-                await OAaddBrand.buttonSaveedit();
-                await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
-                await OAaddBrand.Brandtap();
+            await OAaddBrand.Brandtap();
+            await OAaddBrand.editBrandbutton();
+            await OAaddBrand.fillBrandname(edit_data1.Brandname);
+            await OAaddBrand.fillBrandnameEN(edit_data1.BrandnameEN);
+            await OAaddBrand.selectManufaturer(edit_data1.Manufacturer);
+            await OAaddBrand.editbrandLogo();
+            await OAaddBrand.buttonSaveedit();
+            await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
+            await OAaddBrand.Brandtap();
         });
         const edit_man = {
             NameTH: "ผู้ผลิตแก้ไข",
@@ -166,12 +168,12 @@ test.describe("senario : Success Case", () => {
 
         await test.step("CASE : กรณีแก้ไขข้อมูลผู้ผลิต", async () => {
             const manufactor = new Manufacturer(page);
-                await manufactor.gotoManufacturer();
-                await manufactor.gotoclickeditbutton();
-                await manufactor.gotofillinManufacturerNameTH(edit_man.NameTH);
-                await manufactor.gotofillinManufacturerNameEN(edit_man.NameEN);
-                await manufactor.gotosubmit();
-                await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
+            await manufactor.gotoManufacturer();
+            await manufactor.gotoclickeditbutton();
+            await manufactor.gotofillinManufacturerNameTH(edit_man.NameTH);
+            await manufactor.gotofillinManufacturerNameEN(edit_man.NameEN);
+            await manufactor.gotosubmit();
+            await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
         });
 
         const edit_data2 = {
@@ -180,15 +182,15 @@ test.describe("senario : Success Case", () => {
         };
         await test.step("CASE : กรณีแก้ไขข้อมูล หมวดหมู่", async () => {
             const tabCategory = new TabCreategory(page);
-                await tabCategory.goToTabCategory();
-                await tabCategory.clickEditNameCategory();
-                await tabCategory.editNameCategory(
-                    edit_data2.nameCategotyTH,
-                    edit_data2.nameCategoryEN
-                );
-                await tabCategory.confirmToCreateCategory();
-                await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
-                await tabCategory.goToTabCategory();
+            await tabCategory.goToTabCategory();
+            await tabCategory.clickEditNameCategory();
+            await tabCategory.editNameCategory(
+                edit_data2.nameCategotyTH,
+                edit_data2.nameCategoryEN
+            );
+            await tabCategory.confirmToCreateCategory();
+            await page.locator('div').filter({ hasText: /^สินค้า$/ }).click();
+            await tabCategory.goToTabCategory();
         });
         const edit_data3 = {
             nameTHForEdit: "น้ำแร่",
@@ -196,11 +198,11 @@ test.describe("senario : Success Case", () => {
         };
         await test.step("CASE : กรณีแก้ไขข้อมูล สินค้า แทปเปิดการใช้งาน ", async () => {
             const createProduct = new CreateProduct(page);
-                await createProduct.pressTabProduct();
-                await createProduct.chooseProduct();
-                await createProduct.fillInNameProductTH(edit_data3.nameTHForEdit);
-                await createProduct.fillInNameProductEN(edit_data3.nameENForEdit);
-                await createProduct.pressButtonSumbit();
+            await createProduct.pressTabProduct();
+            await createProduct.chooseProduct();
+            await createProduct.fillInNameProductTH(edit_data3.nameTHForEdit);
+            await createProduct.fillInNameProductEN(edit_data3.nameENForEdit);
+            await createProduct.pressButtonSumbit();
         });
 
         // await test.step("CASE : กรณี ลบสินค้า ( row ที่ 1 ) สำเร็จ", async () => {
