@@ -7,7 +7,7 @@ const { users } = require("../../data-test/data.json");
 test.describe("Case : Retiler สามารถ Login Aura ได้ สำเร็จ", async () => {
   test("User สามารถสร้างร้านค้าได้ => Login OTP ครั้งแรกสำเร็จ", async ({ page }) => {
     const dataTest = {
-      ShopName: "AllShopTest-2",
+      ShopName: "Aura : ",
       firstName: "Jame",
       lastName: "smith",
       idTax: "1320701349693",
@@ -25,6 +25,9 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
       billsubdistrict: "คลองมะเดื่อ",
       billaddress: "49/3 หมู่ 3",
     };
+    const loginAura = new LoginPageAura(page)
+    const storeNum = await loginAura.randomPhoneNumber(3);
+
     await test.step(" CASE : ERD เพิ่มข้อมูลร้านค้า  สำเร็จโดยเลือก สถานะเป็น Approve และกรอก ข้อมูลครบถ้วน", async () => {
       const adminLogin = new TNTLoginPage(page);
       await adminLogin.gotoLoginAdminPage();
@@ -35,7 +38,7 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
       const createRetailer = new TNTCreateRetail(page);
       await createRetailer.gotoCreateRePage();
       await createRetailer.selectApprove();
-      await createRetailer.fillShopNme(dataTest.ShopName);
+      await createRetailer.fillShopNme(dataTest.ShopName+storeNum);
       await createRetailer.fillFirstNme(dataTest.firstName);
       await createRetailer.fillLastNme(dataTest.lastName);
 

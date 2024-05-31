@@ -8,8 +8,8 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
     test("User สามารถสร้างร้านค้าได้ => Login OTP ครั้งแรกสำเร็จ", async ({
         page,
     }) => {
-      const dataTest = {
-        ShopName: "AllShopTest-3",
+      const dataTest1 = {
+        ShopName: "Uploadfilefailed-1",
         firstName: "Jame",
         lastName: "smith",
         idTax: "1320304040300",
@@ -26,6 +26,26 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
         billpoCode: "74110",
         billsubdistrict: "คลองมะเดื่อ",
         billaddress: "49/3 หมู่ 3",
+    };
+
+    const dataTest2 = {
+      ShopName: "Uploadfilefailed-2",
+      firstName: "Jame",
+      lastName: "smith",
+      idTax: "1320304040300",
+      email: "user1@odds.team",
+      cusType: "TT-DS",
+      storeType: "ร้านเบ็ดเตล็ด",
+      openHours: "01",
+      openMin: "01",
+      closeH: "08",
+      closeM: "08",
+      postCode: "74110",
+      subdistrict: "ตลาดกระทุ่มแบน",
+      address: "39/3",
+      billpoCode: "74110",
+      billsubdistrict: "คลองมะเดื่อ",
+      billaddress: "49/3 หมู่ 3",
     };
         const adminLogin = new TNTLoginPage(page);
         await adminLogin.gotoLoginAdminPage();
@@ -71,26 +91,26 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
 
           await retailer.addRetailer();
           await retailer.chooseStatusPending();
-          await retailer.fillStoreName(dataTest.ShopName);
-          await retailer.fillName(dataTest.firstName);
-          await retailer.fillSurname(dataTest.lastName);
-          await retailer.fillTaxNumber(dataTest.idTax);
+          await retailer.fillStoreName(dataTest1.ShopName);
+          await retailer.fillName(dataTest1.firstName);
+          await retailer.fillSurname(dataTest1.lastName);
+          await retailer.fillTaxNumber(dataTest1.idTax);
 
           const loginAura = new LoginPageAura(page);
           const phoneNumber = await loginAura.randomPhoneNumber(10);
           await retailer.fillMobileNo(phoneNumber);
           const secNumber = await loginAura.randomPhoneNumber(10);
           await retailer.fillSecondMobile(secNumber);
-          await retailer.fillEmail(dataTest.email);
+          await retailer.fillEmail(dataTest1.email);
           await retailer.fillStoreInfo("TT-DS", "ร้านเบ็ดเตล็ด");
           await retailer.fillOpenTime("08", "01");
           await retailer.fillCloseTime("10", "01");
           await retailer.fillDayWork("อา");
           await retailer.fillDayWork("อ");
 
-          await retailer.fillPostCode(dataTest.postCode);
-          await retailer.chooseSubdistrict(dataTest.subdistrict);
-          await retailer.fillAddress(dataTest.address);
+          await retailer.fillPostCode(dataTest1.postCode);
+          await retailer.chooseSubdistrict(dataTest1.subdistrict);
+          await retailer.fillAddress(dataTest1.address);
 
           await retailer.checkBlockAddress();
           await retailer.pressButtonSubmit();
@@ -109,21 +129,21 @@ test.describe("ตรวจสอบ case ไม่สำเร็จทั้�
 
         await retailer.addRetailer();
         await retailer.chooseStatusPending();
-        await retailer.fillStoreName(dataTest.ShopName);
-        await retailer.fillName(dataTest.firstName);
-        await retailer.fillSurname(dataTest.lastName);
-        await retailer.fillTaxNumber(dataTest.idTax);
+        await retailer.fillStoreName(dataTest2.ShopName);
+        await retailer.fillName(dataTest2.firstName);
+        await retailer.fillSurname(dataTest2.lastName);
+        await retailer.fillTaxNumber(dataTest2.idTax);
 
         const loginAura = new LoginPageAura(page);
         const phoneNumber = await loginAura.randomPhoneNumber(10);
         await retailer.fillMobileNo(phoneNumber);
         const secNumber = await loginAura.randomPhoneNumber(10);
         await retailer.fillSecondMobile(secNumber);
-        await retailer.fillEmail(dataTest.email);
+        await retailer.fillEmail(dataTest2.email);
 
-        await retailer.fillPostCode(dataTest.postCode);
-        await retailer.chooseSubdistrict(dataTest.subdistrict);
-        await retailer.fillAddress(dataTest.address);
+        await retailer.fillPostCode(dataTest2.postCode);
+        await retailer.chooseSubdistrict(dataTest2.subdistrict);
+        await retailer.fillAddress(dataTest2.address);
 
         await retailer.checkBlockAddress();
         await retailer.pressButtonSubmit();
