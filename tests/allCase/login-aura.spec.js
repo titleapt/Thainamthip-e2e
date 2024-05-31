@@ -67,7 +67,8 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
 
       await adminLogin.gotoLoginRetailerPage();
 
-      await page.getByLabel("หมายเลขโทรศัพท์มือถือ*").fill(phoneNumber);
+      // await page.getByLabel("หมายเลขโทรศัพท์มือถือ*").fill(phoneNumber);
+      await page.locator('id=phoneNumber').fill(phoneNumber);
       await page.getByRole("button", { name: "ถัดไป" }).click();
       await page.waitForTimeout(3000);
       await loginAura.fillOTPByNum(phoneNumber);
