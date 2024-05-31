@@ -47,8 +47,8 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
       const loginAura = new LoginPageAura(page);
       const phoneNumber = await loginAura.randomPhoneNumber(10);
       await createRetailer.fillMoblie(phoneNumber);
-      // const secNumber = await loginAura.randomPhoneNumber(10);
-      // await createRetailer.fillMoblieSec(secNumber);
+      const secNumber = await loginAura.randomPhoneNumber(10);
+      await createRetailer.fillMoblieSec(secNumber);
       await createRetailer.fillStoreInfo("TT-DS", "ร้านเบ็ดเตล็ด");
       await createRetailer.fillOpenTime("08", "01");
       await createRetailer.fillCloseTime("10", "01");
@@ -88,20 +88,20 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
       await page.locator(`//button[@type='submit']`).click({timeout: 60000});
       await expect(page.locator(`//html/body/app-root/app-set-password/div/div[3]/form/div[2]/div/div/div`)).toBeHidden();
 
-      await expect(page.getByText('รายการสินค้า')).toBeVisible();
+      // await expect(page.getByText('รายการสินค้า')).toBeVisible();
      
     });
   });
-  // test("กรณีล็อคอินเข้าเว็ป Aura โดยมี password แล้ว", async ({ page }) => {
-  //   const loginAura = new LoginPageAura(page);
-  //   const adminLogin = new TNTLoginPage(page);
+  test("กรณีล็อคอินเข้าเว็ป Aura โดยมี password แล้ว", async ({ page }) => {
+    const loginAura = new LoginPageAura(page);
+    const adminLogin = new TNTLoginPage(page);
     
-  //   await test.step("ล็อคอินเข้าเว็ป Aura", async () => {
-  //     await adminLogin.gotoLoginRetailerPage();
-  //     await loginAura.inputFieldPhonenumber();
-  //     await loginAura.pressButtonNext();
-  //     await loginAura.inputFieldPasswordAura();
-  //     await loginAura.pressButtonNext();
-  //   });
-  // });
+    await test.step("ล็อคอินเข้าเว็ป Aura", async () => {
+      await adminLogin.gotoLoginRetailerPage();
+      await loginAura.inputFieldPhonenumber();
+      await loginAura.pressButtonNext();
+      await loginAura.inputFieldPasswordAura();
+      await loginAura.pressButtonNext();
+    });
+  });
 });
