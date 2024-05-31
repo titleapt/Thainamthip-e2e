@@ -52,6 +52,8 @@ test.describe("senario : Success Case", () => {
         );
     });
     test('product OA success case', async ({ page }) => {
+        await console.log("Run Product-OA-success +1")
+        
         const genNameCatagory = new GenCatagory(page);
         const genNumberTH1 = await genNameCatagory.randomNumberTH(3);
         const genNumberTH2 = await genNameCatagory.randomNumberTH(3);

@@ -8,7 +8,6 @@ exports.GenBrand = class GenBrand {
                 Math.floor(Math.random() * characters.length)
             );
         }
-        console.log("gen brand:"+result)
         return "แฟนต้า"+result+"-e2e";
     }
     async randomBrandNumberEN(length) {

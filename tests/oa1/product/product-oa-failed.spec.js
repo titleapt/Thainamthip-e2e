@@ -18,6 +18,8 @@ test.describe("senario : Failed Case", () => {
     });
 
     test('product OA failed', async ({page}) => {
+        await console.log("Run Product-OA-Failed +1")
+        
         const OAhomepage = new AdminPage(page);
         await test.step('Case : ผู้ใช้ไม่สามารถ เพิ่มแบรนด์ได้ กรณีที่ ผู้ใช้ ไม่กรอกข้อมูล แล้วกดบันทึก', async () => {
             const OAaddBrand = new TNTBrandOA(page);
