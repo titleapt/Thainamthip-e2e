@@ -10,7 +10,7 @@ test.describe("ตรวจสอบ case ที่สำเร็จ", async ()
         page,
     }) => {
         const dataTest = {
-            ShopName: "AllShopTest-3",
+            ShopName: "ร้าน Pending : ",
             firstName: "Jame",
             lastName: "smith",
             idTax: "1320304040300",
@@ -34,17 +34,23 @@ test.describe("ตรวจสอบ case ที่สำเร็จ", async ()
             users.adminERD.username,
             users.adminERD.password
         );
+
         const retailer = new TNTErdPage(page);
+        const loginAura = new LoginPageAura(page);
+
+        const storeNum = await loginAura.randomPhoneNumber(3);
+
         await test.step(" User เพิ่มร้านค้าโดยเลือกสถานะเป็นรอดำเนินการ / ดราฟท์", async () => {
 
             await retailer.addRetailer();
             await retailer.chooseStatusPending();
-            await retailer.fillStoreName(dataTest.ShopName);
+
+            await retailer.fillStoreName(dataTest.ShopName+storeNum);
+
             await retailer.fillName(dataTest.firstName);
             await retailer.fillSurname(dataTest.lastName);
             await retailer.fillTaxNumber(dataTest.idTax);
 
-            const loginAura = new LoginPageAura(page);
             const phoneNumber = await loginAura.randomPhoneNumber(10);
             await retailer.fillMobileNo(phoneNumber);
             const secNumber = await loginAura.randomPhoneNumber(10);
@@ -71,13 +77,14 @@ test.describe("ตรวจสอบ case ที่สำเร็จ", async ()
             await uploadfile.uploadStorePicture();
             await uploadfile.uploadPORPOR20();
             await uploadfile.buttonsubmit();
+            await page.waitForTimeout(3000);
             await retailer.backToHomePage();
         });
 
         await test.step("User แก้ไขร้านค้าที่แท็ปสถานะรอดำเนินการ", async () => {
             const retailer = new TNTErdPage(page);
             const testData01 = {
-                storeName: "PendingShop",
+                storeName: "Pendingถูกแก้ไข :",
                 name: "อิ้งอิ้ง",
                 surname: "อิ้งอิ้งอิ้ง",
                 color: "GRAPHITE",
@@ -93,7 +100,8 @@ test.describe("ตรวจสอบ case ที่สำเร็จ", async ()
             };
 
             await retailer.chooseID();
-            await retailer.fillStoreName(testData01.storeName);
+            await retailer.fillStoreName(testData01.storeName + storeNum);
+
             await retailer.fillName(testData01.name);
             await retailer.fillSurname(testData01.surname);
             await retailer.fillTaxNumber(testData01.taxNumber);
@@ -109,6 +117,7 @@ test.describe("ตรวจสอบ case ที่สำเร็จ", async ()
             await retailer.fillAddress(testData01.address);
             await retailer.checkBlockAddress();
             await retailer.pressButtonSubmit();
+            await page.waitForTimeout(3000);
         });
         await test.step("User แก้ไขร้านค้าที่แท็ปสถานะรอดำเนินการ โดยเปลี่ยนสถานะเป็นปฏิเสธ", async () => {
             const retailer = new TNTErdPage(page);
@@ -119,12 +128,13 @@ test.describe("ตรวจสอบ case ที่สำเร็จ", async ()
             await retailer.pressButtonComfirmReject();
             await retailer.pressButtonSubmit();
             await retailer.backToHomePage();
+            await page.waitForTimeout(1000);
         });
 
         await test.step("User แก้ไขร้านค้าที่แท็ปสถานะปฏิเสธ", async () => {
             const retailer = new TNTErdPage(page);
             const testData02 = {
-                storeName: "RejectShop-1",
+                storeName: "ร้าน Pending => Reject :",
                 name: "ปฎิเสธ",
                 surname: "นะคะ",
                 taxNumber: "1234848383838",
@@ -139,7 +149,8 @@ test.describe("ตรวจสอบ case ที่สำเร็จ", async ()
             };
             await retailer.gotoRejectedTab();
             await retailer.chooseID();
-            await retailer.fillStoreName(testData02.storeName);
+            await retailer.fillStoreName(testData02.storeName+storeNum);
+
             await retailer.fillName(testData02.name);
             await retailer.fillSurname(testData02.surname);
             await retailer.fillTaxNumber(testData02.taxNumber);
@@ -160,10 +171,17 @@ test.describe("ตรวจสอบ case ที่สำเร็จ", async ()
             await retailer.fillPostCode(testData02.postCode);
             await retailer.chooseSubdistrict(testData02.subdistrict);
             await retailer.fillAddress(testData02.address);
+            await page.waitForTimeout(1000)
             await retailer.pressButtonSubmit();
+            await page.waitForTimeout(1000);
             await retailer.backToHomePage();
         });
         await test.step("User แก้ไขร้านค้าที่แท็ปปฏิเสธ โดยเปลี่ยนสถานะเป็นอนุมัติ", async () => {
+            const testData025 = {
+                postCode: "74110",
+                subdistrict: "ท่าไม้",
+                address: "25/1",
+            };
             const retailer = new TNTErdPage(page);
             await retailer.gotoRejectedTab();
             await retailer.chooseID();
@@ -172,13 +190,21 @@ test.describe("ตรวจสอบ case ที่สำเร็จ", async ()
             await retailer.chooseaApproveCategory();
             await retailer.fillApproveComment();
             await retailer.pressButtonComfirmApprove();
+
+            await retailer.fillPostCode(testData025.postCode);
+            await retailer.chooseSubdistrict(testData025.subdistrict);
+            await retailer.fillAddress(testData025.address);
+            await retailer.checkBlockAddress();
+
+            await retailer.pressButtonSubmit();
+            await page.waitForTimeout(3000)
             await retailer.backToHomePage();
         });
 
         await test.step("User แก้ไขร้านค้าที่แท็ปอนุมัติ", async () => {
             const retailer = new TNTErdPage(page);
             const testData03 = {
-                storeName: "Approve-1",
+                storeName: "Final approve Store:",
                 name: "อนุมัติ",
                 surname: "แล้วค่ะ",
                 taxNumber: "1239495843022",
@@ -191,9 +217,12 @@ test.describe("ตรวจสอบ case ที่สำเร็จ", async ()
                 subdistrict: "คันนายาว",
                 address: "902",
             };
+            
             await retailer.gotoApproveTab();
             await retailer.chooseID();
-            await retailer.fillStoreName(testData03.storeName);
+
+            await retailer.fillStoreName(testData03.storeName+storeNum);
+
             await retailer.fillName(testData03.name);
             await retailer.fillSurname(testData03.surname);
             await retailer.fillTaxNumber(testData03.taxNumber);
@@ -204,7 +233,7 @@ test.describe("ตรวจสอบ case ที่สำเร็จ", async ()
             await retailer.fillSecondMobile(secNumber);
             await retailer.fillEmail(testData03.email);
 
-            await retailer.fillStoreInfo("TT-DSD", "ร้านเบ็ดเตล็ด");
+            await retailer.fillStoreInfo(testData03.cusType, testData03.storeType);
             await retailer.fillOpenTime("03", "09");
             await retailer.fillCloseTime("09","09");
             await retailer.fillDayWork("อา");
@@ -214,6 +243,9 @@ test.describe("ตรวจสอบ case ที่สำเร็จ", async ()
             await retailer.fillPostCode(testData03.postCode);
             await retailer.chooseSubdistrict(testData03.subdistrict);
             await retailer.fillAddress(testData03.address);
+            await page.waitForTimeout(1000);
+            await retailer.checkBlockAddress();
+            await page.waitForTimeout(1000);
             await retailer.checkBlockAddress();
             await retailer.pressButtonSubmit();
             await retailer.backToHomePage();

@@ -129,7 +129,7 @@ exports.TNTErdPage = class TTErdPage {
       }
       async chooseSubdistrict(subdistrict) {
         await this.selectFieldSubdistrict.click();
-        await this.page.getByRole('option', { name: subdistrict})
+        await this.page.getByRole('option', { name: subdistrict}).click();
       }
       async fillAddress(address) {
         await this.fieldAddress.fill(address);
