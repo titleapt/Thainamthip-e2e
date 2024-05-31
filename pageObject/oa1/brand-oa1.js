@@ -77,6 +77,7 @@ exports.TNTBrandOA = class TNTBrandOA {
     }
     async errormessageEditBrand_Suppliers(text) {
         await expect(this.validateError_Suppliers).toHaveText(text);
+        console.log("product oa1 error file ")
     }
     async errormessageEditBrand_brandNameTH(text) {
         await expect(this.validateError_brandNameTH).toHaveText(text);
