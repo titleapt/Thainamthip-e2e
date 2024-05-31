@@ -74,150 +74,150 @@ test.describe("ตรวจสอบ case ที่สำเร็จ", async ()
             await retailer.backToHomePage();
         });
 
-        // await test.step("User แก้ไขร้านค้าที่แท็ปสถานะรอดำเนินการ", async () => {
-        //     const retailer = new TNTErdPage(page);
-        //     const testData01 = {
-        //         storeName: "PendingShop",
-        //         name: "อิ้งอิ้ง",
-        //         surname: "อิ้งอิ้งอิ้ง",
-        //         color: "GRAPHITE",
-        //         taxNumber: "1234321234562",
-        //         cusType: "TT-DSD",
-        //         storeType: "สถานศึกษา",
-        //         mobileNo: "09403943049",
-        //         secondMobile: "0652361671",
-        //         email: "ink@odds.team",
-        //         postCode: "10900",
-        //         subdistrict: "ลาดยาว",
-        //         address: "19/88",
-        //     };
+        await test.step("User แก้ไขร้านค้าที่แท็ปสถานะรอดำเนินการ", async () => {
+            const retailer = new TNTErdPage(page);
+            const testData01 = {
+                storeName: "PendingShop",
+                name: "อิ้งอิ้ง",
+                surname: "อิ้งอิ้งอิ้ง",
+                color: "GRAPHITE",
+                taxNumber: "1234321234562",
+                cusType: "TT-DSD",
+                storeType: "สถานศึกษา",
+                mobileNo: "09403943049",
+                secondMobile: "0652361671",
+                email: "ink@odds.team",
+                postCode: "10900",
+                subdistrict: "ลาดยาว",
+                address: "19/88",
+            };
 
-        //     await retailer.chooseID();
-        //     await retailer.fillStoreName(testData01.storeName);
-        //     await retailer.fillName(testData01.name);
-        //     await retailer.fillSurname(testData01.surname);
-        //     await retailer.fillTaxNumber(testData01.taxNumber);
-        //     const loginAura = new LoginPageAura(page);
-        //     const phoneNumber = await loginAura.randomPhoneNumber(10);
-        //     await retailer.fillMobileNo(phoneNumber);
-        //     const secNumber = await loginAura.randomPhoneNumber(10);
-        //     await retailer.fillSecondMobile(secNumber);
-        //     await retailer.fillEmail(testData01.email);
+            await retailer.chooseID();
+            await retailer.fillStoreName(testData01.storeName);
+            await retailer.fillName(testData01.name);
+            await retailer.fillSurname(testData01.surname);
+            await retailer.fillTaxNumber(testData01.taxNumber);
+            const loginAura = new LoginPageAura(page);
+            const phoneNumber = await loginAura.randomPhoneNumber(10);
+            await retailer.fillMobileNo(phoneNumber);
+            const secNumber = await loginAura.randomPhoneNumber(10);
+            await retailer.fillSecondMobile(secNumber);
+            await retailer.fillEmail(testData01.email);
 
-        //     await retailer.fillPostCode(testData01.postCode);
-        //     await retailer.chooseSubdistrict(testData01.subdistrict);
-        //     await retailer.fillAddress(testData01.address);
-        //     await retailer.checkBlockAddress();
-        //     await retailer.pressButtonSubmit();
-        // });
-        // await test.step("User แก้ไขร้านค้าที่แท็ปสถานะรอดำเนินการ โดยเปลี่ยนสถานะเป็นปฏิเสธ", async () => {
-        //     const retailer = new TNTErdPage(page);
-        //     await retailer.chooseID();
-        //     await retailer.chooseStatusReject();
-        //     await retailer.chooseRejectCategory();
-        //     await retailer.chooseSubRejectCategory();
-        //     await retailer.pressButtonComfirmReject();
-        //     await retailer.pressButtonSubmit();
-        //     await retailer.backToHomePage();
-        // });
+            await retailer.fillPostCode(testData01.postCode);
+            await retailer.chooseSubdistrict(testData01.subdistrict);
+            await retailer.fillAddress(testData01.address);
+            await retailer.checkBlockAddress();
+            await retailer.pressButtonSubmit();
+        });
+        await test.step("User แก้ไขร้านค้าที่แท็ปสถานะรอดำเนินการ โดยเปลี่ยนสถานะเป็นปฏิเสธ", async () => {
+            const retailer = new TNTErdPage(page);
+            await retailer.chooseID();
+            await retailer.chooseStatusReject();
+            await retailer.chooseRejectCategory();
+            await retailer.chooseSubRejectCategory();
+            await retailer.pressButtonComfirmReject();
+            await retailer.pressButtonSubmit();
+            await retailer.backToHomePage();
+        });
 
-        // await test.step("User แก้ไขร้านค้าที่แท็ปสถานะปฏิเสธ", async () => {
-        //     const retailer = new TNTErdPage(page);
-        //     const testData02 = {
-        //         storeName: "RejectShop-1",
-        //         name: "ปฎิเสธ",
-        //         surname: "นะคะ",
-        //         taxNumber: "1234848383838",
-        //         cusType: "TT-DS",
-        //         storeType: "ซุ้มอาหาร",
-        //         mobileNo: "0904003004",
-        //         secondMobile: "0652361677",
-        //         email: "user3@odds.team",
-        //         postCode: "10230",
-        //         subdistrict: "คันนายาว",
-        //         address: "902",
-        //     };
-        //     await retailer.gotoRejectedTab();
-        //     await retailer.chooseID();
-        //     await retailer.fillStoreName(testData02.storeName);
-        //     await retailer.fillName(testData02.name);
-        //     await retailer.fillSurname(testData02.surname);
-        //     await retailer.fillTaxNumber(testData02.taxNumber);
-        //     const loginAura = new LoginPageAura(page);
-        //     const phoneNumber = await loginAura.randomPhoneNumber(10);
-        //     await retailer.fillMobileNo(phoneNumber);
-        //     const secNumber = await loginAura.randomPhoneNumber(10);
-        //     await retailer.fillSecondMobile(secNumber);
-        //     await retailer.fillEmail(testData02.email);
-        //     await retailer.fillStoreInfo("TT-DSD", "ร้านอาหาร");
-        //     await retailer.fillOpenTime("10", "05");
-        //     await retailer.fillCloseTime("05", "05");
-        //     await retailer.fillDayWork("ศ");
-        //     await retailer.fillDayWork("อา");
-        //     await retailer.fillDayWork("พ");
-        //     await retailer.fillDayWork("พฤ");
+        await test.step("User แก้ไขร้านค้าที่แท็ปสถานะปฏิเสธ", async () => {
+            const retailer = new TNTErdPage(page);
+            const testData02 = {
+                storeName: "RejectShop-1",
+                name: "ปฎิเสธ",
+                surname: "นะคะ",
+                taxNumber: "1234848383838",
+                cusType: "TT-DS",
+                storeType: "ซุ้มอาหาร",
+                mobileNo: "0904003004",
+                secondMobile: "0652361677",
+                email: "user3@odds.team",
+                postCode: "10230",
+                subdistrict: "คันนายาว",
+                address: "902",
+            };
+            await retailer.gotoRejectedTab();
+            await retailer.chooseID();
+            await retailer.fillStoreName(testData02.storeName);
+            await retailer.fillName(testData02.name);
+            await retailer.fillSurname(testData02.surname);
+            await retailer.fillTaxNumber(testData02.taxNumber);
+            const loginAura = new LoginPageAura(page);
+            const phoneNumber = await loginAura.randomPhoneNumber(10);
+            await retailer.fillMobileNo(phoneNumber);
+            const secNumber = await loginAura.randomPhoneNumber(10);
+            await retailer.fillSecondMobile(secNumber);
+            await retailer.fillEmail(testData02.email);
+            await retailer.fillStoreInfo("TT-DSD", "ร้านอาหาร");
+            await retailer.fillOpenTime("10", "05");
+            await retailer.fillCloseTime("05", "05");
+            await retailer.fillDayWork("ศ");
+            await retailer.fillDayWork("อา");
+            await retailer.fillDayWork("พ");
+            await retailer.fillDayWork("พฤ");
 
-        //     await retailer.fillPostCode(testData02.postCode);
-        //     await retailer.chooseSubdistrict(testData02.subdistrict);
-        //     await retailer.fillAddress(testData02.address);
-        //     await retailer.pressButtonSubmit();
-        //     await retailer.backToHomePage();
-        // });
-        // await test.step("User แก้ไขร้านค้าที่แท็ปปฏิเสธ โดยเปลี่ยนสถานะเป็นอนุมัติ", async () => {
-        //     const retailer = new TNTErdPage(page);
-        //     await retailer.gotoRejectedTab();
-        //     await retailer.chooseID();
+            await retailer.fillPostCode(testData02.postCode);
+            await retailer.chooseSubdistrict(testData02.subdistrict);
+            await retailer.fillAddress(testData02.address);
+            await retailer.pressButtonSubmit();
+            await retailer.backToHomePage();
+        });
+        await test.step("User แก้ไขร้านค้าที่แท็ปปฏิเสธ โดยเปลี่ยนสถานะเป็นอนุมัติ", async () => {
+            const retailer = new TNTErdPage(page);
+            await retailer.gotoRejectedTab();
+            await retailer.chooseID();
 
-        //     await retailer.chooseStatusApprove();
-        //     await retailer.chooseaApproveCategory();
-        //     await retailer.fillApproveComment();
-        //     await retailer.pressButtonComfirmApprove();
-        //     await retailer.backToHomePage();
-        // });
+            await retailer.chooseStatusApprove();
+            await retailer.chooseaApproveCategory();
+            await retailer.fillApproveComment();
+            await retailer.pressButtonComfirmApprove();
+            await retailer.backToHomePage();
+        });
 
-        // await test.step("User แก้ไขร้านค้าที่แท็ปอนุมัติ", async () => {
-        //     const retailer = new TNTErdPage(page);
-        //     const testData03 = {
-        //         storeName: "Approve-1",
-        //         name: "อนุมัติ",
-        //         surname: "แล้วค่ะ",
-        //         taxNumber: "1239495843022",
-        //         cusType: "TT-DS",
-        //         storeType: "ซุ้มอาหาร",
-        //         mobileNo: "0904003004",
-        //         secondMobile: "0652361677",
-        //         email: "user3@odds.team",
-        //         postCode: "10230",
-        //         subdistrict: "คันนายาว",
-        //         address: "902",
-        //     };
-        //     await retailer.gotoApproveTab();
-        //     await retailer.chooseID();
-        //     await retailer.fillStoreName(testData03.storeName);
-        //     await retailer.fillName(testData03.name);
-        //     await retailer.fillSurname(testData03.surname);
-        //     await retailer.fillTaxNumber(testData03.taxNumber);
-        //     const loginAura = new LoginPageAura(page);
-        //     const phoneNumber = await loginAura.randomPhoneNumber(10);
-        //     await retailer.fillMobileNo(phoneNumber);
-        //     const secNumber = await loginAura.randomPhoneNumber(10);
-        //     await retailer.fillSecondMobile(secNumber);
-        //     await retailer.fillEmail(testData03.email);
+        await test.step("User แก้ไขร้านค้าที่แท็ปอนุมัติ", async () => {
+            const retailer = new TNTErdPage(page);
+            const testData03 = {
+                storeName: "Approve-1",
+                name: "อนุมัติ",
+                surname: "แล้วค่ะ",
+                taxNumber: "1239495843022",
+                cusType: "TT-DS",
+                storeType: "ซุ้มอาหาร",
+                mobileNo: "0904003004",
+                secondMobile: "0652361677",
+                email: "user3@odds.team",
+                postCode: "10230",
+                subdistrict: "คันนายาว",
+                address: "902",
+            };
+            await retailer.gotoApproveTab();
+            await retailer.chooseID();
+            await retailer.fillStoreName(testData03.storeName);
+            await retailer.fillName(testData03.name);
+            await retailer.fillSurname(testData03.surname);
+            await retailer.fillTaxNumber(testData03.taxNumber);
+            const loginAura = new LoginPageAura(page);
+            const phoneNumber = await loginAura.randomPhoneNumber(10);
+            await retailer.fillMobileNo(phoneNumber);
+            const secNumber = await loginAura.randomPhoneNumber(10);
+            await retailer.fillSecondMobile(secNumber);
+            await retailer.fillEmail(testData03.email);
 
-        //     await retailer.fillStoreInfo("TT-DSD", "ร้านเบ็ดเตล็ด");
-        //     await retailer.fillOpenTime("03", "09");
-        //     await retailer.fillCloseTime("09","09");
-        //     await retailer.fillDayWork("อา");
-        //     await retailer.fillDayWork("พ");
-        //     await retailer.fillDayWork("พฤ");
+            await retailer.fillStoreInfo("TT-DSD", "ร้านเบ็ดเตล็ด");
+            await retailer.fillOpenTime("03", "09");
+            await retailer.fillCloseTime("09","09");
+            await retailer.fillDayWork("อา");
+            await retailer.fillDayWork("พ");
+            await retailer.fillDayWork("พฤ");
 
-        //     await retailer.fillPostCode(testData03.postCode);
-        //     await retailer.chooseSubdistrict(testData03.subdistrict);
-        //     await retailer.fillAddress(testData03.address);
-        //     await retailer.checkBlockAddress();
-        //     await retailer.pressButtonSubmit();
-        //     await retailer.backToHomePage();
-        // });
+            await retailer.fillPostCode(testData03.postCode);
+            await retailer.chooseSubdistrict(testData03.subdistrict);
+            await retailer.fillAddress(testData03.address);
+            await retailer.checkBlockAddress();
+            await retailer.pressButtonSubmit();
+            await retailer.backToHomePage();
+        });
         
     });
 });
