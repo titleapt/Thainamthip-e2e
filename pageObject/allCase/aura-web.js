@@ -55,7 +55,6 @@ exports.LoginPageAura = class LoginPageAura {
                 Math.floor(Math.random() * characters.length)
             );
         }
-        console.log(result);
         return result;
     }
 
