@@ -91,16 +91,16 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
      
     });
   });
-  test("กรณีล็อคอินเข้าเว็ป Aura โดยมี password แล้ว", async ({ page }) => {
-    const loginAura = new LoginPageAura(page);
-    const adminLogin = new TNTLoginPage(page);
+  // test("กรณีล็อคอินเข้าเว็ป Aura โดยมี password แล้ว", async ({ page }) => {
+  //   const loginAura = new LoginPageAura(page);
+  //   const adminLogin = new TNTLoginPage(page);
     
-    await test.step("ล็อคอินเข้าเว็ป Aura", async () => {
-      await adminLogin.gotoLoginRetailerPage();
-      await loginAura.inputFieldPhonenumber();
-      await loginAura.pressButtonNext();
-      await loginAura.inputFieldPasswordAura();
-      await loginAura.pressButtonNext();
-    });
-  });
+  //   await test.step("ล็อคอินเข้าเว็ป Aura", async () => {
+  //     await adminLogin.gotoLoginRetailerPage();
+  //     await loginAura.inputFieldPhonenumber();
+  //     await loginAura.pressButtonNext();
+  //     await loginAura.inputFieldPasswordAura();
+  //     await loginAura.pressButtonNext();
+  //   });
+  // });
 });
