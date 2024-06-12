@@ -17,7 +17,7 @@ exports.Manufacturer = class Manufacturer {
         this.deletebutton = page.getByTestId('delete-button');
         this.apooveddelete = page.getByRole('button', { name: 'ยืนยัน' });
     }
-    async randomBrand(length) {
+    async randomManNumber(length) {
         const characters = "0123456789";
         var result = '0'+"";
         for (let i = 1; i < length; i++) {
@@ -87,9 +87,10 @@ exports.Manufacturer = class Manufacturer {
         await this.apooveddelete.click();
     }
     async deleteManByName(name) {
-        const rowCount = await this.page.locator('table tbody tr');
+        const rowCount = await this.page.locator('table tbody tr').count();
+        console.log('number of mauafac: '+rowCount)
 
-        for (let i = 0; i < 10; i++) {
+        for (let i = 0; i < rowCount; i++) {
             const totalRow = this.page.locator('table tbody tr').nth(i).locator('td');
             const allTextintr = await totalRow.nth(2).allInnerTexts();
             if (allTextintr == name) {

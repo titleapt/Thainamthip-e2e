@@ -93,9 +93,9 @@ exports.TNTBrandOA = class TNTBrandOA {
   
     async deleteBrandByName(name) {
         const rowCount = await this.page.locator('table tbody tr').count();
-        console.log(rowCount)
+        console.log('number of brand: '+rowCount)
 
-        for (let i = 0; i < 10; i++) {
+        for (let i = 0; i < rowCount; i++) {
             const totalRow = this.page.locator('table tbody tr').nth(i).locator('td');
             const allTextintr = await totalRow.nth(2).allInnerTexts();
             if (allTextintr == name) {

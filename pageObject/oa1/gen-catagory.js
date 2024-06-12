@@ -1,6 +1,6 @@
 exports.GenCatagory = class Gencatagory {
 
-    async randomNumberTH(length) {
+    async randomNumberCat(length) {
         const characters = "0123456789";
         var result = "";
         for (let i = 0; i < length; i++) {
@@ -8,16 +8,6 @@ exports.GenCatagory = class Gencatagory {
                 Math.floor(Math.random() * characters.length)
             );
         }
-        return "หมวดหมู่ที่"+result+"-อัตโนมัติ";
-    }
-    async randomNumberEN(length) {
-        const characters = "0123456789";
-        var result = "";
-        for (let i = 0; i < length; i++) {
-            result += characters.charAt(
-                Math.floor(Math.random() * characters.length)
-            );
-        }
-        return "Catagory"+result+"-automate";
+        return result;
     }
 }

@@ -83,9 +83,6 @@ exports.TabCreategory = class TabCreategory {
     }
 
     async fillInNameLastElementLV3(nameThCategory3_2, nameEnCategory3_2){
-        // const allElementsLV3 = await this.page.locator('//div[class="d-flex flex-row"]').all();
-        //     const elementCountLV3 = allElementsLV3.length;
-
             await this.page.getByTestId('category_lv2-name').fill(nameThCategory3_2);
             await this.page.getByTestId('category_lv2-nameEN').fill(nameEnCategory3_2);
     }
@@ -110,12 +107,10 @@ exports.TabCreategory = class TabCreategory {
         await this.page.getByTestId('category_lv1-delete').click();
         await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
         await this.page.waitForTimeout(1000);
-        // await this.page.getByTestId('category-delete').nth(2).click();
-        // await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
     }
     async deleteCatByName(name) {
         const rowCount = await this.page.locator('app-landing app-category form div.ng-untouched.ng-pristine.ng-valid ').count();
-        console.log(rowCount)
+        console.log('number of category: '+rowCount)
         for (let i = 1; i < rowCount; i++) {
             const catagoryTH = await this.page.locator('//html/body/app-root/app-layout-main/div/div/div/app-landing/app-category/div/div/form/div/div[1]/div[2]/div['+i+']/div/div/div/div[1]/input[2]').inputValue();
             if (catagoryTH == name) {

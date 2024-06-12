@@ -4,7 +4,7 @@ const { chromium } = require('@playwright/test');
 exports.TNTLoginPage = class TNTLoginPage {
     constructor(page) {
         this.page = page;
-        this.textTitlePageName = page.getByText('เข้าสู่ระบบ');
+        this.textTitlePageName = page.getByText('Sign in');
         this.fieldUsername = page.locator('id=username');
         this.fieldPassword = page.locator('id=password');
         this.buttonLogIn = page.locator('//*[@id="kc-form-login"]/div/div/div[3]/div/button');

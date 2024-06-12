@@ -43,10 +43,10 @@ exports.CreateProduct = class CreateProduct {
         await this.fieldNameProductEN.fill(nameEN);
     }
     async deleteProductByEAN(EAN) {
-        const rowCount = await this.page.locator('table tbody tr');
-        console.log(rowCount)
+        const rowCount = await this.page.locator('table tbody tr').count();
+        console.log('number of product in table: '+rowCount)
 
-        for (let i = 0; i < 10; i++) {
+        for (let i = 0; i < rowCount; i++) {
             const totalRow = this.page.locator('table tbody tr').nth(i).locator('td');
             const allTextintr = await totalRow.nth(1).allInnerTexts();
             if (allTextintr == EAN) {
