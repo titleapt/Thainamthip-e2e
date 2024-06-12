@@ -30,7 +30,7 @@ exports.TabCreategory = class TabCreategory {
     }
 
     async CreateNewCategory(){
-        await this.page.waitForTimeout(5000);
+        await this.page.waitForTimeout(1000);
         await this.addNewCategory.click();    
     }
 
@@ -56,7 +56,7 @@ exports.TabCreategory = class TabCreategory {
     }
 
     async addCategoryLV2(){
-        await this.page.waitForTimeout(5000);
+        await this.page.waitForTimeout(1000);
         await this.addNewCategoryLV2.click();
     }
 
@@ -78,7 +78,7 @@ exports.TabCreategory = class TabCreategory {
     }
 
     async addCategoryLV3(){
-        await this.page.waitForTimeout(5000);
+        await this.page.waitForTimeout(1000);
         await this.addNewCategoryLV3.click();
     }
 
@@ -103,15 +103,30 @@ exports.TabCreategory = class TabCreategory {
         await this.expandLV3.click();
         await this.page.waitForTimeout(1000);
     }
-    async deleteCategorylv3(){
+    async deleteFirstCategorylv3and2(){
         await this.page.getByTestId('category_lv2-delete').click();
         await expect(this.page.getByRole('heading', { name: 'ยืนยันการลบหมวดหมู่' })).toHaveText('ยืนยันการลบหมวดหมู่');
         await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
         await this.page.getByTestId('category_lv1-delete').click();
         await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
         await this.page.waitForTimeout(1000);
-        await this.page.getByTestId('category-delete').nth(2).click();
-        await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
+        // await this.page.getByTestId('category-delete').nth(2).click();
+        // await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
+    }
+    async deleteCatByName(name) {
+        const rowCount = await this.page.locator('app-landing app-category form div.ng-untouched.ng-pristine.ng-valid ').count();
+        console.log(rowCount)
+        for (let i = 1; i < rowCount; i++) {
+            const catagoryTH = await this.page.locator('//html/body/app-root/app-layout-main/div/div/div/app-landing/app-category/div/div/form/div/div[1]/div[2]/div['+i+']/div/div/div/div[1]/input[2]').inputValue();
+            if (catagoryTH == name) {
+                await this.page.locator('//html/body/app-root/app-layout-main/div/div/div/app-landing/app-category/div/div/form/div/div[1]/div[2]/div['+i+']/div/div/div/div[2]/img[3]').click();
+                await this.page.getByTestId('category_lv1-show').click();
+                await this.deleteFirstCategorylv3and2();
+                await this.page.locator('//html/body/app-root/app-layout-main/div/div/div/app-landing/app-category/div/div/form/div/div[1]/div[2]/div['+i+']/div/div/div/div[2]/img[2]').click();
+                await this.page.getByRole('button', { name: 'ยืนยัน' }).click();
+
+            }
+        }
     }
 
 

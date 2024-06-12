@@ -14,38 +14,49 @@ exports.Manufacturer = class Manufacturer {
         this.buttonDeleteImg = page.locator('//*[@id="logoUrl"]/app-input-logo-image/div/div/div/div/div/div/img');
         this.buttonDeleteOnModal = page.locator(`//html/body/ngb-modal-window/div/div/app-modal-message/div[2]/div[4]/div[2]/button`);
         this.editbutton = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-landing/app-manufacturer-list/div[2]/div[2]/app-datatable/div[1]/table/tbody/tr[1]/td[4]/div/button[1]')
-        this.deletebutton  = page.getByTestId('delete-button');
+        this.deletebutton = page.getByTestId('delete-button');
         this.apooveddelete = page.getByRole('button', { name: 'ยืนยัน' });
     }
+    async randomBrand(length) {
+        const characters = "0123456789";
+        var result = '0'+"";
+        for (let i = 1; i < length; i++) {
+            result += characters.charAt(
+                Math.floor(Math.random() * characters.length)
+            );
+        }
+        console.log(result);
+        return result;
+    }
 
-    async gotoManufacturer(){
+    async gotoManufacturer() {
         await this.ManufacturerTab.click();
 
     }
-    async gotoClickCreateManufacturer(){
+    async gotoClickCreateManufacturer() {
         await this.AddManufacturer.click();
 
     }
 
-    async gotofillinManufacturerNameTH(manufacturernameTH){
+    async gotofillinManufacturerNameTH(manufacturernameTH) {
         await this.ManufacturerNameTH.fill(manufacturernameTH);
 
     }
 
-    async gotofillinManufacturerNameEN(manufacturernameEN){
+    async gotofillinManufacturerNameEN(manufacturernameEN) {
         await this.ManufacturerNameEN.fill(manufacturernameEN);
 
     }
 
-    async gotoUploadPicture(){
+    async gotoUploadPicture() {
         const filePath = 'data-test/test-picture-1.png';
-        
+
         await this.page.setInputFiles('input[type=file]', filePath);
-        await this.page.waitForTimeout(3000);
+        await this.page.waitForTimeout(1000);
     }
 
-    async gotosubmit(){
-        await this.page.waitForTimeout(3000);
+    async gotosubmit() {
+        await this.page.waitForTimeout(1000);
         await this.submit.click();
     }
 
@@ -56,28 +67,43 @@ exports.Manufacturer = class Manufacturer {
             await this.buttonDeleteImg.click();
             await this.buttonDeleteOnModal.click();
             await this.page.setInputFiles('input[type=file]', filePath);
-            await this.page.waitForTimeout(3000);
+            await this.page.waitForTimeout(1000);
         } else {
             await this.page.setInputFiles('input[type=file]', filePath);
-            await this.page.waitForTimeout(3000);
-        }
-        }
-
-        async gotoclickeditbutton() {
-            await this.editbutton.click();
-    
-        }
-    
-        async gotoclickdeletebutton() {
-            await this.deletebutton.click();
-        }
-        
-        async gotoapporvedelete() {
-            await this.apooveddelete.click();
+            await this.page.waitForTimeout(1000);
         }
     }
 
-        
-    
-  
+    async gotoclickeditbutton() {
+        await this.editbutton.click();
+
+    }
+
+    async gotoclickdeletebutton() {
+        await this.deletebutton.click();
+    }
+
+    async gotoapporvedelete() {
+        await this.apooveddelete.click();
+    }
+    async deleteManByName(name) {
+        const rowCount = await this.page.locator('table tbody tr');
+
+        for (let i = 0; i < 10; i++) {
+            const totalRow = this.page.locator('table tbody tr').nth(i).locator('td');
+            const allTextintr = await totalRow.nth(2).allInnerTexts();
+            if (allTextintr == name) {
+                await totalRow.nth(3).locator('button.btn-shelf.ng-star-inserted').click();
+                // await this.gotoclickeditbutton();
+                await this.gotoclickdeletebutton();
+                await this.gotoapporvedelete();
+
+            }
+        }
+    }
+}
+
+
+
+
 

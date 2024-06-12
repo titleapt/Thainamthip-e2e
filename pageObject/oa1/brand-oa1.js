@@ -66,10 +66,10 @@ exports.TNTBrandOA = class TNTBrandOA {
             await this.buttonDeleteImg.click();
             await this.buttonDeleteOnModal.click();
             await this.page.setInputFiles('input[type=file]', filePath2);
-            await this.page.waitForTimeout(3000);
+            await this.page.waitForTimeout(1000);
         } else {
             await this.page.setInputFiles('input[type=file]', filePath2);
-            await this.page.waitForTimeout(3000);
+            await this.page.waitForTimeout(1000);
         } await expect(this.page.locator(`//*[@id="logoUrl"]/app-input-logo-image/div/div/div/div/p`)).toHaveText('LOGO');
     }
     async buttonSaveedit() {
@@ -89,5 +89,23 @@ exports.TNTBrandOA = class TNTBrandOA {
     }
     async buttonConfirmDeleteBrand() {
         await this.buttonConfirmDelete.click();
+    }
+  
+    async deleteBrandByName(name) {
+        const rowCount = await this.page.locator('table tbody tr').count();
+        console.log(rowCount)
+
+        for (let i = 0; i < 10; i++) {
+            const totalRow = this.page.locator('table tbody tr').nth(i).locator('td');
+            const allTextintr = await totalRow.nth(2).allInnerTexts();
+            if (allTextintr == name) {
+                await totalRow.nth(4).locator('button.btn-shelf.ng-star-inserted').click();
+                this.buttonDeleteBrand();
+                this.buttonConfirmDeleteBrand();
+                // continue;
+
+            }
+        }
+
     }
 }

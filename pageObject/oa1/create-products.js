@@ -3,7 +3,7 @@ const { expect } = require("@playwright/test");
 exports.CreateProduct = class CreateProduct {
     constructor(page) {
         this.page = page;
-        this.tabProduct = page.getByRole('button', { name: 'สินค้า' })
+        this.tabProduct = page.locator('//html/body/app-root/app-layout-main/div/div/div/app-landing/div/div/app-tab-button[4]')
         this.buttonCreateProduct = page.getByRole('link', { name: 'เพิ่มสินค้า' })
         this.fieldNameProductTH = page.getByTestId('name-product').getByPlaceholder('กรอกชื่อสินค้า')
         this.fieldNameProductEN =  page.getByTestId('name-en-product').getByPlaceholder('กรอกชื่อสินค้า')
@@ -41,6 +41,21 @@ exports.CreateProduct = class CreateProduct {
 
     async fillInNameProductEN(nameEN){
         await this.fieldNameProductEN.fill(nameEN);
+    }
+    async deleteProductByEAN(EAN) {
+        const rowCount = await this.page.locator('table tbody tr');
+        console.log(rowCount)
+
+        for (let i = 0; i < 10; i++) {
+            const totalRow = this.page.locator('table tbody tr').nth(i).locator('td');
+            const allTextintr = await totalRow.nth(1).allInnerTexts();
+            if (allTextintr == EAN) {
+                await totalRow.nth(5).locator('button.btn-shelf.ng-star-inserted').click();
+                this.deleteProduct();
+
+            }
+        }
+
     }
     async randomEBAN(length) {
         const characters = "0123456789";
