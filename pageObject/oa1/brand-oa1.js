@@ -102,9 +102,9 @@ exports.TNTBrandOA = class TNTBrandOA {
                 await totalRow.nth(4).locator('button.btn-shelf.ng-star-inserted').click();
                 this.buttonDeleteBrand();
                 this.buttonConfirmDeleteBrand();
-                // continue;
-
+                await expect(await totalRow.nth(2)).not.toContainText(name);
             }
+            await expect(await totalRow.nth(2)).not.toContainText(name);
         }
 
     }

@@ -95,11 +95,11 @@ exports.Manufacturer = class Manufacturer {
             const allTextintr = await totalRow.nth(2).allInnerTexts();
             if (allTextintr == name) {
                 await totalRow.nth(3).locator('button.btn-shelf.ng-star-inserted').click();
-                // await this.gotoclickeditbutton();
                 await this.gotoclickdeletebutton();
                 await this.gotoapporvedelete();
-
+                await expect(totalRow.nth(2)).not.toContainText(name);
             }
+            await expect(totalRow.nth(2)).not.toContainText(name);
         }
     }
 }

@@ -50,10 +50,12 @@ exports.CreateProduct = class CreateProduct {
             const totalRow = this.page.locator('table tbody tr').nth(i).locator('td');
             const allTextintr = await totalRow.nth(1).allInnerTexts();
             if (allTextintr == EAN) {
+                await expect(await totalRow.nth(1)).toContainText(EAN);
                 await totalRow.nth(5).locator('button.btn-shelf.ng-star-inserted').click();
-                this.deleteProduct();
-
+                await this.deleteProduct();
+                await expect(await totalRow.nth(1)).not.toContainText(EAN);
             }
+            await expect(await totalRow.nth(1)).not.toContainText(EAN);
         }
 
     }

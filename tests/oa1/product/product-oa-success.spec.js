@@ -96,10 +96,8 @@ test.describe("senario : Success Case", () => {
 
         await test.step("CASE : กรณี เพิ่มแบรนด์ได้สำเร็จ", async () => {
             const OAaddBrand = new TNTBrandOA(page);
-
             await OAaddBrand.Brandtap();
             await OAaddBrand.addBrandbutton();
-
             await OAaddBrand.fillBrandname(brandCreating.BrandnameTH);
             await OAaddBrand.fillBrandnameEN(brandCreating.BrandnameEN);
             await OAaddBrand.selectManufaturer(manufac_1.manufacturernameTH);
