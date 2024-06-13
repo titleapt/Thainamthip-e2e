@@ -25,14 +25,17 @@ jobs:
       - name: Install Playwright (if not cached)
         run: npx playwright install --with-deps
 
-      - name: Install Allure CLI
-        run: npm install -g allure-commandline
+      - name: Install Allure Report command-line tool
+        run: npm install --save-dev allure-commandline
 
-      - name: Run Playwright tests with Allure reporter
-        run: npx playwright test --reporter=allure-playwright
+      - name: Install the Allure Playwright adapter
+        run: npm install --save-dev allure-playwright
+
+      - name: Run Playwright tests
+        run: npx playwright test
 
       - name: Generate Allure Report (optional)
-        run: allure generate allure-results/ -o allure-report/
+        run: npx allure serve allure-results
         if: always()
 
       - name: Discord notification success
