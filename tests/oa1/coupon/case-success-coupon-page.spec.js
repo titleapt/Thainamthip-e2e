@@ -2,7 +2,6 @@ const { test } = require("@playwright/test");
 const { CouponPage } = require("../../../pageObject/oa1/coupon");
 const { TNTLoginPage } = require("../../../pageObject/tnt-login-page");
 const { users } = require("../../../data-test/data.json");
-//case success
 test.describe("ผู้ใช้ต้องการใช้งานที่แท็ปคูปอง", async () => {
 test("ผู้ใช้ต้องการใช้งานที่แท็ปคูปอง", async ({page}) => {
     await test.step("Role OA ล็อคอินเข้าหน้าเว็ป", async () => {

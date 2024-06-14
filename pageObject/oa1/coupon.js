@@ -1,5 +1,5 @@
 const { expect } = require("@playwright/test");
-//pageObject
+
 exports.CouponPage = class CouponPage {
     constructor(page) {
         this.page = page;

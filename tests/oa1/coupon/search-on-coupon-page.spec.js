@@ -4,7 +4,6 @@ const { TNTLoginPage } = require("../../../pageObject/tnt-login-page");
 const { users } = require("../../../data-test/data.json");
 const { AdminPage } = require("../../../pageObject/oa1/admin-page");
 const { TNTErdPage } = require("../../../pageObject/allCase/tnt-erd-page");
-//case search
 test.describe("ผู้ใช้ต้องการใช้งานที่แท็ปคูปอง", async () => {
     test('กรณีค้นหาที่แท็ปเปิดการใช้งาน', async ({ page }) => {
         const OACouponPage = new CouponPage(page)

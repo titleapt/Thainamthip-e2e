@@ -3,7 +3,6 @@ const { CouponPage } = require("../../../pageObject/oa1/coupon");
 const { TNTLoginPage } = require("../../../pageObject/tnt-login-page");
 const { users } = require("../../../data-test/data.json");
 const { TNTErdPage } = require("../../../pageObject/allCase/tnt-erd-page");
-//case fail
 test.describe('เพิ่มคูปองไม่สำเร็จ' , async() => {
 
 
