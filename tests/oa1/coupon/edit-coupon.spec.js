@@ -45,12 +45,12 @@ test.describe("ผู้ใช้ต้องการใช้งานที�
         await test.step("กรณี เปิด toggle", async () => {
 
             await adminOA.chooseTabClose();
-            await coupon.chooseCouponOfToggleForClose();
+            await coupon.clickToggle();
         });
         await test.step("กรณี ปิด toggle", async () => {
 
             await adminOA.chooseTabOpen();
-            await coupon.chooseCouponofToggleForOpen();
+            await coupon.clickToggle();
         });
     });
 
