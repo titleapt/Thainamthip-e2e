@@ -124,8 +124,8 @@ test.describe('ผู้ใช้ต้องการใช้งานค้�
           await test.step("ค้นหาอีเมลล์ที่มีอยู่ในระบบ", async () => {
             await admin.gotoTabAdmin();
             await admin.chooseTabClose();
-            await admin.fillInSearch("3wwl@odds.team");
-            await expect(page.getByRole('cell', { name: "3wwl@odds.team" }).first()).toBeVisible();
+            await admin.fillInSearch("pakkawat8911@gmail.com");
+            await expect(page.getByRole('cell', { name: "pakkawat8911@gmail.com" }).first()).toBeVisible();
           });
           await test.step("ค้นหาอีเมลล์ที่ไม่มีอยู่ในระบบ", async () => {
             await admin.gotoTabAdmin();
