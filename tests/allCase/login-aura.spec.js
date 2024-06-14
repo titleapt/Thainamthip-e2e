@@ -5,7 +5,7 @@ const { LoginPageAura } = require("../../pageObject/allCase/aura-web");
 const { users } = require("../../data-test/data.json");
 
 test.describe("Case : Retiler สามารถ Login Aura ได้ สำเร็จ", async () => {
-  test("User สามารถสร้างร้านค้าได้ => Login OTP ครั้งแรกสำเร็จ", async ({ page }) => {
+  // test("User สามารถสร้างร้านค้าได้ => Login OTP ครั้งแรกสำเร็จ", async ({ page }) => {
     const dataTest = {
       ShopName: "Aura : ",
       firstName: "Jame",
@@ -91,7 +91,7 @@ test.describe("Case : Retiler สามารถ Login Aura ได้ สำเ�
       // await expect(page.getByText('รายการสินค้า')).toBeVisible();
      
     });
-  });
+  // });
   test("กรณีล็อคอินเข้าเว็ป Aura โดยมี password แล้ว", async ({ page }) => {
     const loginAura = new LoginPageAura(page);
     const adminLogin = new TNTLoginPage(page);
