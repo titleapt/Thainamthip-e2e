@@ -105,6 +105,7 @@ exports.CouponPage = class CouponPage {
         await this.fieldDiscountBath.fill(bath);
     }
     async selectStartDate() {
+        await this.page.waitForTimeout(1000);
         await this.fieldStartDate.click();
     }
     async fillMonth(month) {
