@@ -21,6 +21,7 @@ test.describe("ผู้ใช้ต้องการใช้งานที�
 
             await coupon.gotoTabCoupon();
             await coupon.chooseCouponEditByStatus('ใช้ได้');
+            await page.waitForTimeout(1000);
             await coupon.selectEndDate();
             await coupon.fillMonth("10");
             await coupon.fillYear("2025");

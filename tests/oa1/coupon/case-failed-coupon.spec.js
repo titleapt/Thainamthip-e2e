@@ -56,6 +56,7 @@ test.describe('เพิ่มคูปองไม่สำเร็จ' , asyn
             await coupon.selectRadioPercent();
             await coupon.fillIdCoupon("TESTFAILED1");
             await coupon.fillMinimumOrder("5");
+            await page.waitForTimeout(1000);
             await coupon.selectStartDate();
             await coupon.fillMonth("7");
             await coupon.fillYear("2024");
@@ -87,6 +88,7 @@ test.describe('เพิ่มคูปองไม่สำเร็จ' , asyn
             await coupon.fillMinimumOrder("5");
             await coupon.selectRadioPercent();
             await coupon.fillDiscountPercentMaxBath("1000");
+            await page.waitForTimeout(1000);
             await coupon.selectStartDate();
             await coupon.fillMonth("7");
             await coupon.fillYear("2024");
@@ -116,6 +118,7 @@ test.describe('เพิ่มคูปองไม่สำเร็จ' , asyn
         await coupon.fillIdCoupon("TEST1");
         await coupon.fillMinimumOrder("3");
         await coupon.selectRadioCerrency();
+        await page.waitForTimeout(1000);
         await coupon.selectStartDate();
         await coupon.fillMonth("7");
         await coupon.fillYear("2025");
@@ -147,6 +150,7 @@ test.describe('เพิ่มคูปองไม่สำเร็จ' , asyn
             await coupon.selectRadioPercent();
             await coupon.fillDiscountPercent("10");
             await coupon.fillDiscountPercentMaxBath("1000");
+            await page.waitForTimeout(1000);
             await coupon.selectStartDate();
             await coupon.fillMonth("7");
             await coupon.fillYear("2025");
@@ -177,6 +181,7 @@ test.describe('เพิ่มคูปองไม่สำเร็จ' , asyn
             await coupon.selectRadioPercent();
             await coupon.fillDiscountPercent("10");
             await coupon.fillDiscountPercentMaxBath("1000");
+            await page.waitForTimeout(1000);
             await coupon.selectStartDate();
             await coupon.fillMonth("7");
             await coupon.fillYear("2025");
@@ -207,6 +212,7 @@ test.describe('เพิ่มคูปองไม่สำเร็จ' , asyn
             await coupon.selectRadioPercent();
             await coupon.fillDiscountPercent("10");
             await coupon.fillDiscountPercentMaxBath("1000");
+            await page.waitForTimeout(1000);
             await coupon.selectStartDate();
             await coupon.fillMonth("7");
             await coupon.fillYear("2025");
